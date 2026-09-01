@@ -249,38 +249,16 @@ async function loadMarketplaceData() {
                 });
             }
 
+            // Invalidate caching before sorting to respect favorited status changes
+            if (typeof clearAlgorithmCache === 'function') {
+                clearAlgorithmCache();
+            }
+
             filterMarketplace();
         }).catch(err => console.warn("Dashboard secondary fetch notice:", err));
 
     } catch (err) {
         console.error("Error loading dashboard marketplace data:", err);
-    }
-}
-
-        // Process global likes
-        globalLikesCount = {};
-        if (globalLikesRes.data) {
-            globalLikesRes.data.forEach(l => { globalLikesCount[l.listing_id] = (globalLikesCount[l.listing_id] || 0) + 1; });
-        }
-
-        // Invalidate caching before sorting to respect favorited status changes
-        if (typeof clearAlgorithmCache === 'function') {
-            clearAlgorithmCache();
-        }
-
-        if (typeof calculateShopScore === 'function') {
-            allMarketplaceShops.sort((a, b) => calculateShopScore(b, allMarketplaceReviews, userFavoriteShops) - calculateShopScore(a, allMarketplaceReviews, userFavoriteShops));
-        }
-        
-        if (typeof calculateBespokeScore === 'function') {
-            allMarketplaceListings.sort((a, b) => calculateBespokeScore(b, allMarketplaceShops, allMarketplaceReviews, globalLikesCount, userFavoriteShops) - calculateBespokeScore(a, allMarketplaceShops, allMarketplaceReviews, globalLikesCount, userFavoriteShops));
-        }
-
-        renderMarketplaceShops(allMarketplaceShops);
-        renderMarketplaceListings(allMarketplaceListings);
-    } catch (err) {
-        console.error("Error loading marketplace data:", err);
-        if (shopsContainer) shopsContainer.innerHTML = `<p style="color:red; text-align:center;">Failed to load shops.</p>`;
     }
 }
 
@@ -430,7 +408,9 @@ function getListingCardHtml(list) {
                             <span class="price-tag" style="color: var(--brand-gold); font-weight: 700; font-size: 1.1em;">${list.price ? 'Ksh ' + parseFloat(list.price).toLocaleString() : 'Negotiable'}</span>
                         `}
                     </div>
-                    <a href="../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}" class="card-btn" onclick="event.stopPropagation(); trackListingView('${list.id || ''}', '../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}'); return false;">Inquire Now <i class="fas fa-envelope"></i></a>
+                    <div>
+                        <a href="../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}" class="card-btn" onclick="event.stopPropagation(); trackListingView('${list.id || ''}', '../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}'); return false;">Inquire <i class="fas fa-envelope"></i></a>
+                    </div>
                 </div>
             </div>
         </div>`;
@@ -1346,9 +1326,15 @@ window.openListingModal = function(listingId) {
         window.location.href = `../../views/manager/shop.html${queryParams}`;
     };
 
-    const visitBtn = document.getElementById('modal-visit-shop-btn');
-    if (visitBtn) {
-        visitBtn.href = `../../views/manager/shop.html?id=${list.shop_id}&listing=${list.id}`;
+    window.currentModalListingId = list.id;
+    const tryonBtn = document.getElementById('modal-tryon-btn');
+    if (tryonBtn) {
+        tryonBtn.onclick = function() {
+            closeListingModal();
+            setTimeout(() => {
+                if (typeof open3DTryOnModal === 'function') open3DTryOnModal(list.id);
+            }, 150);
+        };
     }
 
     const overlay = document.getElementById('listing-modal-overlay');

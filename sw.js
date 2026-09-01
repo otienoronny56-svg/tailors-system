@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tailors-cache-v3001';
+const CACHE_NAME = 'tailors-cache-v3020';
 
 const urlsToCache = [
   '/about.html',
@@ -74,6 +74,8 @@ const urlsToCache = [
   '/js/features/payments.js',
   '/js/features/admin-settings.js',
   '/js/features/dashboard-marketplace.js',
+  '/js/features/tryon-engine.js',
+  '/js/ui/tryon-modal.js',
   '/js/features/tailors-directory.js',
   '/js/utils/helpers.js',
   '/js/utils/kra-tax.js',

@@ -1468,13 +1468,7 @@
                 <!-- Creations Grid (0ms instant perceived loading with 8 Shimmer Skeleton cards) -->
                 <div class="content-grid" id="listings-grid">
                     <div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
-                    <div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
-                    <div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
-                    <div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
-                    <div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
-                    <div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
-                    <div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
-                    <div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
+<div class="card listing-card skeleton-card"><div class="skeleton-img shimmer"></div><div class="card-body"><div class="skeleton-title shimmer"></div><div class="skeleton-sub shimmer"></div><div class="skeleton-price shimmer"></div></div></div>
                 </div>
 
                 <!-- Shops Grid -->
@@ -1495,8 +1489,10 @@
     </footer>
 
     <!-- ===== SCRIPTS ===== -->
-    <script src="../../js/core/config.js?v=1785670808938"></script>
-    <script src="../../js/core/algorithm.js"></script>
+    <script src="../../js/core/config.js?v=3010"></script>
+    <script src="../../js/core/algorithm.js?v=3010"></script>
+    <script src="../../js/features/tryon-engine.js?v=3010"></script>
+    <script src="../../js/ui/tryon-modal.js?v=3010"></script>
     <script>
         var supabaseClient = window.supabaseClient || null;
         let allShops = [];
@@ -2197,8 +2193,10 @@
                                 ` : `
                                     <span class="price-tag" style="white-space: normal !important;">${list.price ? 'Ksh ' + parseFloat(list.price).toLocaleString() : 'Negotiable'}</span>
                                 `}
+                                <div style="display:flex; width: 100%; gap: 6px; margin-top: 8px;">
+                                    <a href="../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}" class="card-btn" style="flex: 1; justify-content: center; padding: 7px 10px; font-size: 0.82em;" onclick="event.stopPropagation(); trackListingView('${list.id || ''}', '../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}'); return false;">Inquire <i class="fas fa-envelope"></i></a>
+                                </div>
                             </div>
-                            <a href="../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}" class="card-btn" style="width: 100%; justify-content: center; padding: 6px 10px; font-size: 0.8em;" onclick="event.stopPropagation(); trackListingView('${list.id || ''}', '../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}'); return false;">Inquire Now <i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                 </div>`;
@@ -2781,154 +2779,6 @@
                 document.getElementById('modal-shop-avatar').innerHTML = avatarIconHtml;
                 document.getElementById('modal-shop-name').textContent = shopName;
 
-                // Handle Sizing
-                const sizingSection = document.getElementById('modal-listing-sizing-section');
-                const sizeSelect = document.getElementById('modal-listing-size');
-                const heightContainer = document.getElementById('modal-listing-height-container');
-                const heightSelect = document.getElementById('modal-listing-height');
-                const attachCheckbox = document.getElementById('modal-attach-measurements');
-                
-                // Reset sizing form
-                sizeSelect.innerHTML = '<option value="">Select Size...</option>';
-                heightSelect.innerHTML = '<option value="">Select Height...</option>';
-                attachCheckbox.checked = false;
-                
-                let hasSizing = false;
-                if (list.size_charts && list.size_charts.size_data) {
-                    hasSizing = true;
-                    // Populate sizes (keys of size_data, or from a structured array if it is one)
-                    let sizes = [];
-                    try {
-                        const sizeData = typeof list.size_charts.size_data === 'string' ? JSON.parse(list.size_charts.size_data) : list.size_charts.size_data;
-                        if (Array.isArray(sizeData)) {
-                            sizes = sizeData.map(s => s.size_name || s.size);
-                        } else {
-                            sizes = Object.keys(sizeData);
-                        }
-                    } catch (e) { console.error(e); }
-                    
-                    sizes.forEach(size => {
-                        if (size && size !== 'size_name' && size !== 'size') {
-                            sizeSelect.innerHTML += `<option value="${size}">${size}</option>`;
-                        }
-                    });
-                    
-                    // Populate heights if available
-                    let heights = [];
-                    try {
-                        const heightData = typeof list.size_charts.height_categories === 'string' ? JSON.parse(list.size_charts.height_categories) : list.size_charts.height_categories;
-                        heights = Array.isArray(heightData) ? heightData : (heightData ? Object.keys(heightData) : []);
-                    } catch (e) { console.error(e); }
-                    
-                    if (heights && heights.length > 0) {
-                        heightContainer.style.display = 'block';
-                        heights.forEach(h => {
-                            let hName = typeof h === 'object' ? h.name : h;
-                            if(hName) {
-                                heightSelect.innerHTML += `<option value="${hName}">${hName}</option>`;
-                            }
-                        });
-                    } else {
-                        heightContainer.style.display = 'none';
-                    }
-                }
-                
-                sizingSection.style.display = hasSizing ? 'block' : 'none';
-
-                const inquireBtn = document.getElementById('modal-inquire-btn');
-                
-                function updateInquireHref() {
-                    let href = `../../views/manager/shop.html?id=${list.shop_id}&inquire=${list.id}`;
-                    if (hasSizing) {
-                        const selSize = sizeSelect.value;
-                        const selHeight = heightSelect.value;
-                        const attach = attachCheckbox.checked;
-                        
-                        if (selSize) href += `&sz=${encodeURIComponent(selSize)}`;
-                        if (selHeight) href += `&ht=${encodeURIComponent(selHeight)}`;
-                        if (attach) href += `&attach=true`;
-                    }
-                    inquireBtn.href = href;
-                }
-                
-                sizeSelect.onchange = updateInquireHref;
-                heightSelect.onchange = updateInquireHref;
-                attachCheckbox.onchange = updateInquireHref;
-                
-                updateInquireHref(); // Initial set
-                
-                inquireBtn.onclick = function(e) {
-                    trackListingView(list.id, inquireBtn.href);
-                };
-
-                const visitBtn = document.getElementById('modal-visit-shop-btn');
-                if (visitBtn) {
-                    visitBtn.href = `../../views/manager/shop.html?id=${list.shop_id}&listing=${list.id}`;
-                }
-
-                const overlay = document.getElementById('listing-modal-overlay');
-                overlay.classList.add('active');
-            };
-
-            window.closeListingModal = function() {
-                const overlay = document.getElementById('listing-modal-overlay');
-                overlay.classList.remove('active');
-            };
-
-            // Close on outside click
-            document.addEventListener('DOMContentLoaded', () => {
-                const modal = document.getElementById('listing-modal-overlay');
-                if (modal) {
-                    modal.addEventListener('click', function(e) {
-                        if (e.target === this) {
-                            closeListingModal();
-                        }
-                    });
-                }
-            });
-
-        })();
-
-        // Gallery navigation functions (needed since dashboard-marketplace.js is not loaded on this page)
-        window.navigateModalGallery = function(direction) {
-            if (!window.currentGalleryImages || window.currentGalleryImages.length <= 1) return;
-            window.currentGalleryIndex = (window.currentGalleryIndex + direction + window.currentGalleryImages.length) % window.currentGalleryImages.length;
-            const currentUrl = window.currentGalleryImages[window.currentGalleryIndex];
-            const imgEl = document.getElementById('modal-listing-image');
-            const blurEl = document.getElementById('modal-listing-image-blur');
-            if (imgEl) imgEl.src = currentUrl;
-            if (blurEl) blurEl.src = currentUrl;
-            document.querySelectorAll('.modal-thumb-dot').forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === window.currentGalleryIndex);
-            });
-        };
-
-        window.setModalGalleryImage = function(index) {
-            if (!window.currentGalleryImages || !window.currentGalleryImages[index]) return;
-            window.currentGalleryIndex = index;
-            const currentUrl = window.currentGalleryImages[index];
-            const imgEl = document.getElementById('modal-listing-image');
-            const blurEl = document.getElementById('modal-listing-image-blur');
-            if (imgEl) imgEl.src = currentUrl;
-            if (blurEl) blurEl.src = currentUrl;
-            document.querySelectorAll('.modal-thumb-dot').forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === index);
-            });
-        };
-    </script>
-
-    <!-- Listing Details Modal -->
-    <div id="listing-modal-overlay" class="listing-modal-overlay">
-        <div class="listing-modal-content">
-            <button class="listing-modal-close" onclick="closeListingModal()"><i class="fas fa-times"></i></button>
-            <div class="listing-modal-image-container">
-                <img id="modal-listing-image-blur" class="listing-modal-image-blur" src="" alt="Blur Backdrop">
-                <img id="modal-listing-image" class="listing-modal-image" src="" alt="Listing Image" style="object-fit: contain; z-index: 1;">
-                
-                <button id="modal-gallery-prev" class="gallery-nav-btn prev" onclick="navigateModalGallery(-1)" title="Previous photo"><i class="fas fa-chevron-left"></i></button>
-                <button id="modal-gallery-next" class="gallery-nav-btn next" onclick="navigateModalGallery(1)" title="Next photo"><i class="fas fa-chevron-right"></i></button>
-                
-                <div id="modal-gallery-thumbnails" class="modal-gallery-thumbnails"></div>
             </div>
             <div class="listing-modal-details">
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -2973,7 +2823,10 @@
                     <a id="modal-visit-shop-btn" href="#" style="background: rgba(255,255,255,0.05); padding: 5px 12px; border-radius: 8px; font-size: 0.78em; font-weight: 600; color: var(--brand-gold); text-decoration: none; border: 1px solid rgba(212, 175, 55, 0.2); transition: all 0.2s; white-space: nowrap;" onmouseover="this.style.background='rgba(212, 175, 55, 0.1)';" onmouseout="this.style.background='rgba(255,255,255,0.05)';">Visit Shop <i class="fas fa-arrow-right"></i></a>
                 </div>
                 
-                <a id="modal-inquire-btn" href="#" style="text-align: center; margin-top: 6px; padding: 10px 20px; font-weight: 800; font-size: 0.92em; display: block; border-radius: 10px; background: linear-gradient(135deg, var(--brand-gold) 0%, #f3e5ab 50%, var(--brand-gold) 100%); color: #060c18; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3); transition: all 0.3s ease; flex-shrink: 0;" onmouseover="this.style.transform='translateY(-2px) scale(1.02)'; this.style.boxShadow='0 10px 24px rgba(212, 175, 55, 0.5)';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 6px 18px rgba(212, 175, 55, 0.3)';">Inquire About This <i class="fas fa-paper-plane" style="margin-left: 6px;"></i></a>
+                <button id="modal-tryon-btn" type="button" style="width: 100%; text-align: center; margin-top: 10px; padding: 10px 18px; font-weight: 700; font-size: 0.90em; border-radius: 10px; background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--brand-gold); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;" onmouseover="this.style.background='rgba(212, 175, 55, 0.25)';" onmouseout="this.style.background='rgba(212, 175, 55, 0.12)';">
+                    <i class="fas fa-wand-magic-sparkles"></i> Try On with My Measurements
+                </button>
+                <a id="modal-inquire-btn" href="#" style="text-align: center; margin-top: 8px; padding: 10px 20px; font-weight: 800; font-size: 0.92em; display: block; border-radius: 10px; background: linear-gradient(135deg, var(--brand-gold) 0%, #f3e5ab 50%, var(--brand-gold) 100%); color: #060c18; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3); transition: all 0.3s ease; flex-shrink: 0;" onmouseover="this.style.transform='translateY(-2px) scale(1.02)'; this.style.boxShadow='0 10px 24px rgba(212, 175, 55, 0.5)';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 6px 18px rgba(212, 175, 55, 0.3)';">Inquire About This <i class="fas fa-paper-plane" style="margin-left: 6px;"></i></a>
             </div>
         </div>
     </div>
