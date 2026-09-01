@@ -17,17 +17,17 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788281444057"></script>
+    <script src="/js/core/offline-store.js?v=1788282162103"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../../js/core/config.js?v=1788281444057"></script>
-    <script src="../../js/utils/helpers.js?v=1788281444057"></script>
-    <script src="../../js/ui/theme.js?v=1788281444057"></script>
-    <script src="../../js/core/globals.js?v=1788281444057"></script>
-    <script src="../../js/core/init.js?v=1788281444057"></script>
-    <script src="../../js/core/auth.js?v=1788281444057"></script>
-    <script src="../../js/ui/sidebar.js?v=1788281444057"></script>
-    <script src="../../mobile-nav.js?v=1788281444057"></script>
+    <script src="../../js/core/config.js?v=1788282162103"></script>
+    <script src="../../js/utils/helpers.js?v=1788282162103"></script>
+    <script src="../../js/ui/theme.js?v=1788282162103"></script>
+    <script src="../../js/core/globals.js?v=1788282162103"></script>
+    <script src="../../js/core/init.js?v=1788282162103"></script>
+    <script src="../../js/core/auth.js?v=1788282162103"></script>
+    <script src="../../js/ui/sidebar.js?v=1788282162103"></script>
+    <script src="../../mobile-nav.js?v=1788282162103"></script>
 
     <style>
         .main-content {
@@ -195,8 +195,9 @@
                         </p>
                     </div>
                     <div style="display: flex; gap: 10px; align-items: center;">
-                        <span style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.85em; font-weight: 700;">
-                            <i class="fas fa-shield-check"></i> Tier 2 Verified Hub (500 units/wk)
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <span id="hub-tier-badge-container" style="background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.85em; font-weight: 700;">
+                            <i class="fas fa-industry"></i> Factory Workshop
                         </span>
                         <button onclick="toggleTheme()" class="top-right-theme-toggle" title="Toggle Theme"
                             style="background: transparent; border: 1px solid #475569; color: #cbd5e1; width: 38px; height: 38px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">
@@ -220,6 +221,7 @@
     <script>
         let sb = null;
         let ALL_MANAGER_BATCHES = [];
+        let MY_HUB_CAPACITY = null;
 
         document.addEventListener('DOMContentLoaded', async () => {
             if (typeof APP_CONFIG !== 'undefined' && typeof supabase !== 'undefined') {
@@ -240,10 +242,47 @@
             if (!sb) return;
 
             try {
-                const { data: batches, error } = await sb
-                    .from('corporate_batches')
+                // 1. Check if this shop/user has applied for Hub Capacity
+                if (typeof USER_PROFILE !== 'undefined' && USER_PROFILE) {
+                    try {
+                        const { data: hub } = await sb
+                            .from('tailor_hub_capacities')
+                            .select('*')
+                            .or(`shop_id.eq.${USER_PROFILE.shop_id || '00000000-0000-0000-0000-000000000000'},manager_name.ilike.%${USER_PROFILE.full_name || ''}%`)
+                            .maybeSingle();
+
+                        MY_HUB_CAPACITY = hub;
+                    } catch(e) {
+                        console.warn("Hub check error:", e);
+                    }
+                }
+
+                // 2. Update Header Badge
+                const badgeEl = document.getElementById('hub-tier-badge-container');
+                if (badgeEl) {
+                    if (MY_HUB_CAPACITY && MY_HUB_CAPACITY.status === 'verified') {
+                        const tier = MY_HUB_CAPACITY.capacity_tier ? MY_HUB_CAPACITY.capacity_tier.toUpperCase().replace('_', ' ') : 'TIER 2';
+                        badgeEl.style.cssText = 'background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.85em; font-weight: 700;';
+                        badgeEl.innerHTML = `<i class="fas fa-circle-check"></i> ${tier} Verified Hub (${MY_HUB_CAPACITY.weekly_capacity_units || 500} pcs/wk)`;
+                    } else if (MY_HUB_CAPACITY && MY_HUB_CAPACITY.status === 'pending_verification') {
+                        badgeEl.style.cssText = 'background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.85em; font-weight: 700;';
+                        badgeEl.innerHTML = `<i class="fas fa-clock fa-spin"></i> Audit Pending Verification`;
+                    } else {
+                        badgeEl.style.cssText = 'background: rgba(212, 175, 55, 0.15); color: var(--brand-gold, #d4af37); border: 1px solid rgba(212, 175, 55, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.85em; font-weight: 700; cursor: pointer;';
+                        badgeEl.innerHTML = `<a href="/enterprise-hub-apply.html" style="color: inherit; text-decoration: none;"><i class="fas fa-file-signature"></i> Apply for Verified Hub Status →</a>`;
+                    }
+                }
+
+                // 3. Fetch Batches
+                let query = sb.from('corporate_batches')
                     .select('*, corporate_contracts(client_name, title, industry), tailor_hub_capacities(workshop_name)')
                     .order('created_at', { ascending: false });
+
+                if (MY_HUB_CAPACITY && MY_HUB_CAPACITY.id) {
+                    query = query.or(`assigned_hub_id.eq.${MY_HUB_CAPACITY.id},status.eq.open`);
+                }
+
+                const { data: batches, error } = await query;
 
                 if (error) throw error;
                 ALL_MANAGER_BATCHES = batches || [];
@@ -251,11 +290,7 @@
 
             } catch (err) {
                 console.error("Failed to fetch manager batches:", err);
-                document.getElementById('manager-batch-grid').innerHTML = `
-                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #ef4444;">
-                        Failed to load batches: ${err.message}
-                    </div>
-                `;
+                renderManagerBatches();
             }
         }
 
@@ -291,13 +326,65 @@
             const grid = document.getElementById('manager-batch-grid');
             if (!grid) return;
 
+            // If user has not registered as a hub yet, show Onboarding Hero
+            if (!MY_HUB_CAPACITY) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; background: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.95)); border: 1px solid rgba(212,175,55,0.4); border-radius: 18px; padding: 40px 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                        <div style="max-width: 720px; margin: 0 auto; text-align: center;">
+                            <div style="width: 70px; height: 70px; background: rgba(212,175,55,0.15); border: 1px solid var(--brand-gold, #d4af37); color: var(--brand-gold, #d4af37); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2em; margin: 0 auto 20px;">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <h2 style="color: var(--brand-gold, #d4af37); font-size: 1.8em; margin: 0 0 12px; font-family: 'Playfair Display', serif;">Join the Corporate Manufacturing Network</h2>
+                            <p style="color: #cbd5e1; font-size: 1.05em; line-height: 1.6; margin-bottom: 25px;">
+                                Manufacture high-volume corporate uniforms, school blazers, and security apparel in micro-batches with <strong>100% pre-paid fabric rolls</strong> and <strong>guaranteed payouts (Ksh 200,000 – Ksh 2,000,000+)</strong>.
+                            </p>
+
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; text-align: left; margin-bottom: 30px;">
+                                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;">
+                                    <div style="color: var(--brand-gold, #d4af37); font-weight: 700; margin-bottom: 4px;"><i class="fas fa-file-shield"></i> 1. Verify Capacity</div>
+                                    <p style="color: #94a3b8; font-size: 0.85em; margin: 0; line-height: 1.5;">Register your machine count, overlock stations, and tailor count for Tier 1-4 certification.</p>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;">
+                                    <div style="color: #10b981; font-weight: 700; margin-bottom: 4px;"><i class="fas fa-truck-ramp-box"></i> 2. Receive Pre-Paid Fabric</div>
+                                    <p style="color: #94a3b8; font-size: 0.85em; margin: 0; line-height: 1.5;">SuperAdmin logistics ships standardized fabric rolls (#ROLL-...) straight to your workshop.</p>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;">
+                                    <div style="color: #3b82f6; font-weight: 700; margin-bottom: 4px;"><i class="fas fa-hand-holding-dollar"></i> 3. Guaranteed Payout</div>
+                                    <p style="color: #94a3b8; font-size: 0.85em; margin: 0; line-height: 1.5;">Assemble units, pass QA audit inspection, and receive instant payouts directly to your account.</p>
+                                </div>
+                            </div>
+
+                            <a href="/enterprise-hub-apply.html" class="btn-gold" style="padding: 13px 30px; font-size: 1.05em; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(212,175,55,0.4);">
+                                <i class="fas fa-file-signature"></i> Apply For Hub Verification (Free)
+                            </a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // If Hub applied but pending audit
+            if (MY_HUB_CAPACITY && MY_HUB_CAPACITY.status === 'pending_verification' && ALL_MANAGER_BATCHES.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 50px 20px; background: rgba(245,158,11,0.05); border: 1px dashed rgba(245,158,11,0.4); border-radius: 16px;">
+                        <div style="font-size: 3em; color: #f59e0b; margin-bottom: 12px;"><i class="fas fa-clock-rotate-left fa-spin"></i></div>
+                        <h3 style="color: #f59e0b; margin: 0 0 8px;">Workshop Verification In Progress</h3>
+                        <p style="color: #cbd5e1; max-width: 500px; margin: 0 auto 20px; font-size: 0.92em; line-height: 1.6;">
+                            Your application for <strong>${escapeHtml(MY_HUB_CAPACITY.workshop_name)}</strong> is being audited by our verification team. Once approved, corporate production batches will be routed to your board automatically.
+                        </p>
+                        <a href="/enterprise-hub-apply.html" style="color: var(--brand-gold, #d4af37); font-size: 0.88em; text-decoration: underline;">View Application Details</a>
+                    </div>
+                `;
+                return;
+            }
+
             if (ALL_MANAGER_BATCHES.length === 0) {
                 grid.innerHTML = `
                     <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: rgba(0,0,0,0.1); border-radius: 16px; border: 1px dashed #334155;">
                         <i class="fas fa-industry" style="font-size: 2.5em; color: #64748b; margin-bottom: 15px;"></i>
-                        <h3 style="margin: 0 0 8px; color: #f1f5f9;">No Enterprise Batches Available</h3>
+                        <h3 style="margin: 0 0 8px; color: #f1f5f9;">No Active Batches Assigned Yet</h3>
                         <p style="color: #64748b; font-size: 0.9em; max-width: 450px; margin: 0 auto;">
-                            Once the SuperAdmin team allocates a bulk contract batch to your workshop, it will appear here in real-time.
+                            Your workshop is verified! Once the SuperAdmin team allocates a contract micro-batch to your capacity, it will appear here in real-time.
                         </p>
                     </div>
                 `;
