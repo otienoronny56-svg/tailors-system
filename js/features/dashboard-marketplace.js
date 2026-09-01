@@ -1338,12 +1338,22 @@ window.openListingModal = function(listingId) {
     }
 
     const overlay = document.getElementById('listing-modal-overlay');
-    overlay.classList.add('active');
+    if (overlay) {
+        overlay.classList.add('active');
+        if (!history.state || history.state.modalOpen !== 'listing-modal') {
+            history.pushState({ modalOpen: 'listing-modal' }, '');
+        }
+    }
 };
 
-window.closeListingModal = function() {
+window.closeListingModal = function(fromPopState = false) {
     const overlay = document.getElementById('listing-modal-overlay');
-    overlay.classList.remove('active');
+    if (overlay && overlay.classList.contains('active')) {
+        overlay.classList.remove('active');
+        if (!fromPopState && history.state && history.state.modalOpen === 'listing-modal') {
+            history.back();
+        }
+    }
 };
 
 document.getElementById('listing-modal-overlay')?.addEventListener('click', function(e) {
@@ -1354,6 +1364,10 @@ document.getElementById('listing-modal-overlay')?.addEventListener('click', func
 
 
 window.addEventListener('popstate', (event) => {
+    const overlay = document.getElementById('listing-modal-overlay');
+    if (overlay && overlay.classList.contains('active')) {
+        closeListingModal(true);
+    }
     const catName = event.state?.category || '';
     const select = document.getElementById('marketplace-category-filter');
     if (select) {

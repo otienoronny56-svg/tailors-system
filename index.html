@@ -164,7 +164,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase Client -->
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788256783107"></script>
+    <script src="/js/core/offline-store.js?v=1788257051193"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <script src="/js/core/config.js"></script>
     <script src="/js/core/init.js"></script>
@@ -3359,7 +3359,7 @@
     </footer>
 
     <!-- ===== SCRIPTS ===== -->
-    <script src="js/core/config.js?v=1788256783107"></script>
+    <script src="js/core/config.js?v=1788257051193"></script>
     <script src="js/core/algorithm.js"></script>
     <script>
         // Header scroll effect
@@ -3997,13 +3997,30 @@
             };
 
             const overlay = document.getElementById('listing-modal-overlay');
-            overlay.classList.add('active');
+            if (overlay) {
+                overlay.classList.add('active');
+                if (!history.state || history.state.modalOpen !== 'listing-modal') {
+                    history.pushState({ modalOpen: 'listing-modal' }, '');
+                }
+            }
         };
 
-        window.closeListingModal = function() {
+        window.closeListingModal = function(fromPopState = false) {
             const overlay = document.getElementById('listing-modal-overlay');
-            if (overlay) overlay.classList.remove('active');
+            if (overlay && overlay.classList.contains('active')) {
+                overlay.classList.remove('active');
+                if (!fromPopState && history.state && history.state.modalOpen === 'listing-modal') {
+                    history.back();
+                }
+            }
         };
+
+        window.addEventListener('popstate', function(e) {
+            const overlay = document.getElementById('listing-modal-overlay');
+            if (overlay && overlay.classList.contains('active')) {
+                closeListingModal(true);
+            }
+        });
 
         window.navigateModalGallery = function(direction) {
             if (!window.currentGalleryImages || window.currentGalleryImages.length <= 1) return;
