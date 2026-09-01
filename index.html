@@ -156,6 +156,49 @@
     }
     </script>
 
+    
+    <!-- JSON-LD Structured Data — FAQPage for High SEO Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I order custom-made bespoke suits or dresses on Stitch & Styles Kenya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Browse verified master tailors and designers across Nairobi, Mombasa, and Kisumu. Upload your measurements or request an in-person measurement session, choose luxury wools or African fabrics, and track your garment assembly in real-time from cutting to delivery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Stitch & Styles Kenya handle bulk corporate uniforms and institutional apparel manufacturing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Stitch & Styles operates an enterprise manufacturing network slicing large volume contracts (50 to 5,000+ units) across verified industrial workshop hubs in Kenya with standardized wholesale mill fabrics, 10-12 SPI stitch audits, and guaranteed turnaround."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my payment safe when ordering custom garments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Stitch & Styles Kenya integrates secure M-Pesa automated billing and milestone releases. Tailors receive payments upon passing quality assurance milestones, ensuring you get exactly what you ordered."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I order red carpet, gala, and wedding bridal party attire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. Our marketplace connects you with elite couturiers specializing in black-tie tuxedos, emerald and gold brocade jackets, traditional African dowry wedding attire (Ruracio/Koito), and custom evening gowns."
+          }
+        }
+      ]
+    }
+    </script>
+
     <!-- Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
@@ -164,7 +207,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase Client -->
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788281444057"></script>
+    <script src="/js/core/offline-store.js?v=1788294876558"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <script src="/js/core/config.js"></script>
     <script src="/js/core/init.js"></script>
@@ -2708,6 +2751,127 @@
             color: #111827;
             border-color: var(--gold);
         }
+    
+        /* ===== LUXURY SHOWCASE & CORPORATE WEAR SECTIONS ===== */
+        .showcase-banner-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(3, 7, 18, 0.95) 100%);
+            border: 1px solid var(--gold-border);
+            border-radius: 24px;
+            padding: 45px;
+            margin: 60px 8% 80px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        [data-theme="light"] .showcase-banner-grid {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        .showcase-banner-grid.reverse {
+            grid-template-columns: 0.9fr 1.1fr;
+        }
+
+        .showcase-visual-wrap {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-glass);
+            height: 420px;
+        }
+
+        .showcase-visual-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: brightness(0.95) contrast(1.05);
+        }
+
+        .showcase-visual-wrap:hover .showcase-visual-img {
+            transform: scale(1.04);
+        }
+
+        .showcase-visual-badge {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-light);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .showcase-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 24px 0 30px;
+        }
+
+        .showcase-pillar-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 16px;
+            transition: var(--transition-smooth);
+        }
+
+        [data-theme="light"] .showcase-pillar-item {
+            background: rgba(15, 23, 42, 0.02);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+
+        .showcase-pillar-item:hover {
+            border-color: var(--gold-border);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .showcase-pillar-item h5 {
+            color: var(--text-main);
+            font-size: 0.95em;
+            font-weight: 700;
+            margin: 0 0 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .showcase-pillar-item p {
+            color: var(--text-muted);
+            font-size: 0.82em;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 960px) {
+            .showcase-banner-grid,
+            .showcase-banner-grid.reverse {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+                margin: 40px 5%;
+            }
+            .showcase-visual-wrap {
+                height: 280px;
+                order: -1;
+            }
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
 </head>
@@ -3056,6 +3220,148 @@
         </div>
     </div>
 
+    
+    <!-- ===== RED CARPET & GALA COUTURE SHOWCASE ===== -->
+    <div class="showcase-banner-grid" id="events-couture-section">
+        <div>
+            <span class="section-eyebrow"><i class="fas fa-gem" style="color: var(--gold);"></i> Red Carpet &amp; Gala Couture</span>
+            <h2 class="section-heading" style="font-size: clamp(1.8em, 3.5vw, 2.4em); margin-bottom: 12px;">
+                Exquisite <em>Eventwear</em> &amp; Bespoke Evening Fashion
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.98em; line-height: 1.7; margin-bottom: 20px;">
+                From high-society black-tie galas and luxury weddings to traditional cultural ceremonies (Ruracio &amp; Koito), connect with Kenya's premier couture designers. Hand-stitched brocade tuxedos, regal emerald velvet jackets, and bespoke evening gowns crafted to perfection.
+            </p>
+
+            <div class="showcase-pillars-grid">
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-crown" style="color: var(--gold);"></i> Gala &amp; Black-Tie</h5>
+                    <p>Bespoke velvet dinner jackets, gold-threaded brocade, and tailored tuxedos.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-heart" style="color: #ec4899;"></i> Bridal &amp; Entourage</h5>
+                    <p>Coordinated 3-piece groomsmen suits and bespoke bridesmaid couture sets.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-feather-pointed" style="color: #10b981;"></i> Traditional Ceremonies</h5>
+                    <p>Authentic modern African luxury wear for Ruracio, Koito, and heritage galas.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-wand-magic-sparkles" style="color: #60a5fa;"></i> Red Carpet Tailoring</h5>
+                    <p>Custom red-carpet statement dresses with precision corsetry and crystal beading.</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                <a href="views/client/marketplace.html?category=dresses" class="btn-hero-primary" style="padding: 12px 24px; font-size: 0.92em;">
+                    <i class="fas fa-sparkles"></i> Explore Event Couturiers
+                </a>
+                <a href="views/client/marketplace.html?category=suits" class="btn-hero-secondary" style="padding: 12px 24px; font-size: 0.92em;">
+                    <i class="fas fa-user-tie"></i> Custom Gala Tuxedos
+                </a>
+            </div>
+        </div>
+
+        <div class="showcase-visual-wrap">
+            <img src="./assets/events_gala_fashion.jpg" alt="East African couple in bespoke evening gala attire in natural golden hour sunlight" class="showcase-visual-img" loading="lazy">
+            <div class="showcase-visual-badge">
+                <i class="fas fa-sun" style="color: #f59e0b;"></i> Natural Lighting &bull; Gala Couture 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CORPORATE WEAR & BULK MANUFACTURING SHOWCASE ===== -->
+    <div class="showcase-banner-grid reverse" id="corporate-manufacturing-section">
+        <div class="showcase-visual-wrap">
+            <img src="./assets/corporate_wear_showcase.jpg" alt="Kenyan corporate executives in tailored corporate suits and blazers in modern sunlit Nairobi atrium" class="showcase-visual-img" loading="lazy">
+            <div class="showcase-visual-badge">
+                <i class="fas fa-industry" style="color: #10b981;"></i> Enterprise Manufacturing &bull; 50 to 5,000+ pcs
+            </div>
+        </div>
+
+        <div>
+            <span class="section-eyebrow"><i class="fas fa-building-shield" style="color: #3b82f6;"></i> Industrial Apparel Network</span>
+            <h2 class="section-heading" style="font-size: clamp(1.8em, 3.5vw, 2.4em); margin-bottom: 12px;">
+                Corporate Uniforms &amp; <em>Mass Apparel</em> Manufacturing
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.98em; line-height: 1.7; margin-bottom: 20px;">
+                Kenya's single-contract distributed manufacturing network. We aggregate the capacity of verified industrial workshop hubs across Nairobi to fulfill massive corporate uniforms, hotel staff attire, security tactical uniforms, and clinical hospital scrubs with 100% pre-paid fabric rolls and rigid 10–12 SPI quality control.
+            </p>
+
+            <div class="showcase-pillars-grid">
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-hotel" style="color: #d4af37;"></i> Hospitality &amp; Resorts</h5>
+                    <p>Executive double-breasted chef coats, front-of-house vests, and aprons.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-briefcase" style="color: #60a5fa;"></i> Corporate &amp; Banking</h5>
+                    <p>Structured executive blazers, tailored slacks, and custom company ties.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-shield-halved" style="color: #f59e0b;"></i> Security &amp; Tactical</h5>
+                    <p>Reinforced combat patrol trousers, heavy-duty parkas, and security epaulettes.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-user-doctor" style="color: #10b981;"></i> Medical &amp; Clinical</h5>
+                    <p>Antimicrobial hospital scrubs, doctor lab coats, and sterile theater sets.</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                <a href="corporate-uniforms.html" class="btn-hero-primary" style="padding: 12px 24px; font-size: 0.92em; background: linear-gradient(135deg, #10b981, #059669);">
+                    <i class="fas fa-file-contract"></i> Enterprise Quoting &amp; Slicing
+                </a>
+                <a href="enterprise-hub-apply.html" class="btn-hero-secondary" style="padding: 12px 24px; font-size: 0.92em;">
+                    <i class="fas fa-industry"></i> Apply as Manufacturing Hub
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MASTER ARTISAN CRAFTSMANSHIP & ATELIER SHOWCASE ===== -->
+    <div class="showcase-banner-grid" id="craftsmanship-section">
+        <div>
+            <span class="section-eyebrow"><i class="fas fa-scissors" style="color: var(--gold);"></i> Master Craftsmanship</span>
+            <h2 class="section-heading" style="font-size: clamp(1.8em, 3.5vw, 2.4em); margin-bottom: 12px;">
+                Inside the <em>Artisan Atelier</em>: The Art of Bespoke
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.98em; line-height: 1.7; margin-bottom: 20px;">
+                Every bespoke piece on Stitch &amp; Styles Kenya begins with hand-chalked patterns and individual anatomical body measurements. Our master tailors inspect fabric grainlines, construct canvas interlinings for natural drape, and hand-press each lapel roll under strict 10–12 stitches-per-inch standards.
+            </p>
+
+            <div class="showcase-pillars-grid">
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-ruler-combined" style="color: var(--gold);"></i> 28-Point Measurement</h5>
+                    <p>Digital measurement profile saved once and applied across all verified shops.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-layer-group" style="color: #38bdf8;"></i> Floating Canvas Chest</h5>
+                    <p>Natural horsehair chest canvas that molds to your posture over time.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-magnifying-glass-chart" style="color: #10b981;"></i> 3-Tier QA Inspection</h5>
+                    <p>CAD pattern verification, seam tolerance tests (+/- 0.5cm), and stitch density audit.</p>
+                </div>
+                <div class="showcase-pillar-item">
+                    <h5><i class="fas fa-shield-heart" style="color: #c084fc;"></i> M-Pesa Escrow Release</h5>
+                    <p>100% milestone protection so funds are only released when your fit is approved.</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                <a href="views/client/marketplace.html" class="btn-hero-primary" style="padding: 12px 24px; font-size: 0.92em;">
+                    <i class="fas fa-compass"></i> Find a Verified Master Tailor
+                </a>
+            </div>
+        </div>
+
+        <div class="showcase-visual-wrap">
+            <img src="./assets/artisan_tailor_workshop.jpg" alt="Master Kenyan tailor hand-measuring and chalking wool fabric on wooden workshop bench in bright morning natural sunlight" class="showcase-visual-img" loading="lazy">
+            <div class="showcase-visual-badge">
+                <i class="fas fa-check-double" style="color: #10b981;"></i> Verified Kenyan Atelier Craftsmanship
+            </div>
+        </div>
+    </div>
+
     <!-- ===== VALUE PROPS ===== -->
     <section class="value-section">
         <div style="text-align:center; margin-bottom:12px;">
@@ -3205,6 +3511,37 @@
     <section class="testimonials-section">
         <h2>What Our Community Says</h2>
         <div class="testimonials-grid">
+
+            <!-- Corporate Testimonial 1 -->
+            <div class="testimonial-card" style="border-top: 4px solid #3b82f6;">
+                <span class="testimonial-badge" style="background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3);"><i class="fas fa-building"></i> Corporate Client</span>
+                <p class="testimonial-text">"We needed 1,500 custom hospitality uniforms and executive chef coats delivered for our resort operations. Stitch & Styles sliced the contract across verified factories with consistent twill fabrics and delivered 5 days ahead of schedule!"</p>
+                <div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: #1e3a8a; color: #93c5fd;">SH</div>
+                        <div class="testimonial-info">
+                            <h4>Operations Director</h4>
+                            <p>Serena Hotels &amp; Resorts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corporate Testimonial 2 -->
+            <div class="testimonial-card" style="border-top: 4px solid #10b981;">
+                <span class="testimonial-badge" style="background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3);"><i class="fas fa-shield-alt"></i> Enterprise Client</span>
+                <p class="testimonial-text">"Our heavy patrol pants and combat jackets require military-grade ripstop seams. The 10–12 SPI quality control audit ensured zero dimensional variance across all 2,000 units. Exceptional industrial manufacturing."</p>
+                <div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: #064e3b; color: #6ee7b7;">WG</div>
+                        <div class="testimonial-info">
+                            <h4>Procurement Head</h4>
+                            <p>Wells Guard Security Kenya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Tailor Testimonial 1 -->
             <div class="testimonial-card">
                 <span class="testimonial-badge badge-tailor">Tailor / Shop</span>
@@ -3362,7 +3699,7 @@
     </footer>
 
     <!-- ===== SCRIPTS ===== -->
-    <script src="js/core/config.js?v=1788281444057"></script>
+    <script src="js/core/config.js?v=1788294876558"></script>
     <script src="js/core/algorithm.js"></script>
     <script>
         // Header scroll effect

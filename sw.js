@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tailors-cache-v1788291109917';
+const CACHE_NAME = 'tailors-cache-v1788294876558';
 
 const urlsToCache = [
   '/about.html',
