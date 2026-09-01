@@ -17,17 +17,17 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788288074003"></script>
+    <script src="/js/core/offline-store.js?v=1788290227716"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../../js/core/config.js?v=1788288074003"></script>
-    <script src="../../js/utils/helpers.js?v=1788288074003"></script>
-    <script src="../../js/ui/theme.js?v=1788288074003"></script>
-    <script src="../../js/core/globals.js?v=1788288074003"></script>
-    <script src="../../js/core/init.js?v=1788288074003"></script>
-    <script src="../../js/core/auth.js?v=1788288074003"></script>
-    <script src="../../js/ui/sidebar.js?v=1788288074003"></script>
-    <script src="../../mobile-nav.js?v=1788288074003"></script>
+    <script src="../../js/core/config.js?v=1788290227716"></script>
+    <script src="../../js/utils/helpers.js?v=1788290227716"></script>
+    <script src="../../js/ui/theme.js?v=1788290227716"></script>
+    <script src="../../js/core/globals.js?v=1788290227716"></script>
+    <script src="../../js/core/init.js?v=1788290227716"></script>
+    <script src="../../js/core/auth.js?v=1788290227716"></script>
+    <script src="../../js/ui/sidebar.js?v=1788290227716"></script>
+    <script src="../../mobile-nav.js?v=1788290227716"></script>
 
     <style>
         .main-content {
@@ -296,13 +296,19 @@
 
         function setupManagerRealtime() {
             if (!sb) return;
-            sb.channel('realtime_manager_batches_channel')
-                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'corporate_batches' }, (payload) => {
-                    playNotificationChime();
-                    loadManagerBatches();
-                })
-                .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'corporate_batches' }, () => loadManagerBatches())
-                .subscribe();
+            try {
+                sb.channel('realtime_manager_batches_channel')
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'corporate_batches' }, (payload) => {
+                        console.log("Realtime batch event received:", payload.eventType);
+                        if (payload.eventType === 'INSERT') {
+                            playNotificationChime();
+                        }
+                        loadManagerBatches();
+                    })
+                    .subscribe();
+            } catch(e) {
+                console.warn("Realtime subscription error:", e);
+            }
         }
 
         function playNotificationChime() {
@@ -393,7 +399,7 @@
 
             grid.innerHTML = ALL_MANAGER_BATCHES.map(b => {
                 const contract = b.corporate_contracts || {};
-                const clientDisplayName = contract.client_name || 'Enterprise Client';
+                const clientDisplayName = contract.client_name || b.garment_title || 'Enterprise Client';
                 const pct = b.progress_percentage || 0;
                 const completed = b.completed_units || 0;
                 const status = b.status || 'open';
@@ -402,7 +408,7 @@
                 let badgeHtml = '';
                 let actionHtml = '';
 
-                if (status === 'open' || status === 'fabric_dispatched') {
+                if (status === 'open') {
                     borderTop = '#f59e0b';
                     badgeHtml = `<span class="batch-badge badge-qa"><i class="fas fa-bell"></i> Action Required: New Batch</span>`;
                     actionHtml = `
@@ -417,7 +423,15 @@
                     `;
                 } else if (status === 'claimed') {
                     borderTop = '#3b82f6';
-                    badgeHtml = `<span class="batch-badge badge-claimed" style="background: rgba(59,130,246,0.15); color: #60a5fa;"><i class="fas fa-truck"></i> Fabric In-Transit</span>`;
+                    badgeHtml = `<span class="batch-badge" style="background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3);"><i class="fas fa-check-circle"></i> Capacity Locked &bull; Awaiting Fabric</span>`;
+                    actionHtml = `
+                        <div style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25); border-radius: 8px; padding: 10px; text-align: center; color: #93c5fd; font-size: 0.85em; margin-top: 10px;">
+                            <i class="fas fa-truck-fast"></i> SuperAdmin logistics is preparing fabric rolls for dispatch.
+                        </div>
+                    `;
+                } else if (status === 'fabric_dispatched') {
+                    borderTop = '#0ea5e9';
+                    badgeHtml = `<span class="batch-badge badge-claimed" style="background: rgba(14,165,233,0.15); color: #38bdf8; border: 1px solid rgba(14,165,233,0.3);"><i class="fas fa-truck-fast"></i> Fabric In-Transit</span>`;
                     actionHtml = `
                         <button onclick="confirmFabricReceipt('${b.id}')" class="btn-gold" style="width: 100%; margin-top: 10px; font-size: 0.85em;">
                             <i class="fas fa-box-open"></i> Confirm Fabric Rolls Received &amp; Start Cutting
