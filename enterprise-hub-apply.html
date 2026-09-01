@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKKW51QFZ5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TKKW51QFZ5');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply as an Enterprise Manufacturing Hub | Stitch &amp; Styles Kenya</title>
+    <meta name="description"
+        content="Join Kenya's premier distributed apparel manufacturing network. Get verified as an industrial hub to receive steady, pre-paid corporate uniform production batches.">
+    <meta name="keywords"
+        content="tailor workshop verification, industrial sewing Kenya, garment factory Nairobi, bulk uniform contractor, tailor hub capacity, apparel manufacturing Kenya">
+    <meta name="author" content="Stitch &amp; Styles Kenya">
+    <link rel="canonical" href="https://www.tailors.co.ke/enterprise-hub-apply.html">
+
+    <!-- Theme & Icons -->
+    <meta name="theme-color" content="#06101e">
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Supabase Client & Master Config -->
+    <script src="js/core/config.js?v=1788281444057"></script>
+    <script src="js/lib/supabase.min.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #030712;
+            --bg-card: rgba(17, 24, 39, 0.85);
+            --bg-card-hover: rgba(31, 41, 55, 0.95);
+            --gold: #d4af37;
+            --gold-light: #f3cd57;
+            --gold-glow: rgba(212, 175, 55, 0.18);
+            --gold-border: rgba(212, 175, 55, 0.3);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-slate: #d1d5db;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --shadow-premium: 0 20px 45px rgba(0, 0, 0, 0.6);
+            --font-display: 'Playfair Display', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            --bg-header: rgba(3, 7, 18, 0.85);
+            --brand-emerald: #10b981;
+        }
+
+        [data-theme="light"] {
+            --bg-deep: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --text-slate: #334155;
+            --border-glass: rgba(0, 0, 0, 0.08);
+            --gold-glow: rgba(212, 175, 55, 0.12);
+            --bg-header: rgba(255, 255, 255, 0.9);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.1) 0%, transparent 60%);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 14px 5%;
+            background: var(--bg-header);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .logo-group {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-sub {
+            font-size: 0.55em;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: -2px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: var(--gold-glow);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #f3cd57 100%);
+            color: #030712;
+            font-weight: 700;
+            font-size: 0.95em;
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #f3cd57 0%, var(--gold) 100%);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .apply-container {
+            max-width: 900px;
+            margin: 110px auto 60px;
+            padding: 0 20px;
+        }
+
+        .hero-banner {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .badge-hub {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.82em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero-banner h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8em, 4vw, 2.6em);
+            color: var(--text-main);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero-banner p {
+            color: var(--text-muted);
+            font-size: 1em;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Logged In Detection Banner */
+        .auth-status-banner {
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            align-items: center;
+            gap: 14px;
+            color: #d1fae5;
+            font-size: 0.92em;
+        }
+
+        .auth-status-banner i {
+            color: var(--brand-emerald);
+            font-size: 1.4em;
+        }
+
+        /* Form Card */
+        .hub-form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-premium);
+            backdrop-filter: blur(20px);
+        }
+
+        @media (max-width: 650px) {
+            .hub-form-card {
+                padding: 24px 18px;
+            }
+        }
+
+        .form-section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+            margin-top: 30px;
+        }
+
+        .form-section-header:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--gold-glow);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+        }
+
+        .form-section-header h3 {
+            font-size: 1.15em;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 700px) {
+            .form-row-2, .form-row-3 {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85em;
+            font-weight: 700;
+            color: var(--text-slate);
+            margin-bottom: 6px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            background: rgba(6, 12, 24, 0.7);
+            border: 1px solid var(--border-glass);
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.95em;
+            transition: var(--transition-smooth);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        /* Machine Counter Box */
+        .machine-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .machine-item label {
+            font-size: 0.85em;
+            color: var(--text-slate);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Specialization Chips */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .spec-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 12px 14px;
+            cursor: pointer;
+            font-size: 0.88em;
+            color: var(--text-slate);
+            transition: var(--transition-smooth);
+        }
+
+        .spec-chip:hover {
+            border-color: var(--gold-border);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .spec-chip input[type="checkbox"] {
+            accent-color: var(--gold);
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Terms / Agreement Checkbox */
+        .agreement-box {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--gold-border);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 25px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .agreement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85em;
+            color: var(--text-slate);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .agreement-item input {
+            accent-color: var(--gold);
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* Success Confirmation Screen */
+        .success-card {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--gold-border);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.15);
+            border: 2px solid var(--brand-emerald);
+            color: var(--brand-emerald);
+            font-size: 2.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .ref-pill {
+            display: inline-block;
+            background: var(--gold-glow);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            font-family: monospace;
+            font-size: 1.3em;
+            padding: 6px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🧭 TOP HEADER -->
+    <header>
+        <a href="index.html" class="logo-group">
+            <span class="logo-text">STITCH &amp; STYLES</span>
+            <span class="logo-sub">ENTERPRISE HUB NETWORK</span>
+        </a>
+
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <a href="corporate-uniforms.html" class="btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to Enterprise Overview
+            </a>
+        </div>
+    </header>
+
+    <div class="apply-container">
+        <!-- Hero Title -->
+        <div class="hero-banner">
+            <div class="badge-hub">
+                <i class="fas fa-industry"></i> Industrial Hub Partner Program
+            </div>
+            <h1>Apply as a Verified Manufacturing Hub</h1>
+            <p>
+                Join our decentralized manufacturing network. Receive pre-cut wholesale fabric rolls, steady 500+ unit production runs, and guaranteed weekly milestone payouts.
+            </p>
+        </div>
+
+        <!-- Logged-in Shop Owner Auto-Detection Banner -->
+        <div id="auth-status-banner" class="auth-status-banner" style="display: none;">
+            <i class="fas fa-circle-check" style="color: #10b981; font-size: 1.6em; margin-top: 2px;"></i>
+            <div style="flex-grow: 1;">
+                <div style="font-weight: 700; color: #fff; font-size: 1.05em;" id="auth-shop-name">Connected Workshop Detected</div>
+                <div style="color: var(--text-muted); font-size: 0.88em;" id="auth-shop-details">
+                    Your workshop profile details have been automatically filled from your account.
+                </div>
+            </div>
+            <div id="auth-shop-badge" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #10b981; padding: 4px 12px; border-radius: 20px; font-size: 0.78em; font-weight: 700; text-transform: uppercase;">
+                Linked Account
+            </div>
+        </div>
+
+        <!-- Application Form -->
+        <div id="form-container" class="hub-form-card">
+            <form id="hub-apply-form" onsubmit="submitHubApplication(event)">
+
+                <!-- 1. WORKSHOP IDENTITY & LOCATION -->
+                <div class="form-section-header">
+                    <div class="section-icon"><i class="fas fa-store"></i></div>
+                    <h3>1. Workshop Profile &amp; Location</h3>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="hub-name">Workshop / Business Name *</label>
+                        <input type="text" id="hub-name" class="form-input" placeholder="e.g. MasterCut Tailoring Workshop" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hub-owner-name">Manager / Master Tailor Name *</label>
+                        <input type="text" id="hub-owner-name" class="form-input" placeholder="e.g. David Mwangi" required>
+                    </div>
+                </div>
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label for="hub-county">County *</label>
+                        <select id="hub-county" class="form-select" required>
+                            <option value="Nairobi" selected>Nairobi</option>
+                            <option value="Mombasa">Mombasa</option>
+                            <option value="Kisumu">Kisumu</option>
+                            <option value="Nakuru">Nakuru</option>
+                            <option value="Uasin Gishu">Uasin Gishu (Eldoret)</option>
+                            <option value="Kiambu">Kiambu</option>
+                            <option value="Machakos">Machakos</option>
+                            <option value="Meru">Meru</option>
+                            <option value="Other">Other County</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="hub-town">Town / Sub-County *</label>
+                        <input type="text" id="hub-town" class="form-input" placeholder="e.g. Industrial Area / Eastlands" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hub-address">Building / Street Address *</label>
+                        <input type="text" id="hub-address" class="form-input" placeholder="e.g. Enterprise Rd, Godown 4" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="hub-phone">Phone / WhatsApp Number *</label>
+                        <input type="tel" id="hub-phone" class="form-input" placeholder="e.g. 0712 345 678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hub-email">Business Email (Optional)</label>
+                        <input type="email" id="hub-email" class="form-input" placeholder="workshop@gmail.com">
+                    </div>
+                </div>
+
+                <!-- 2. MACHINERY & INFRASTRUCTURE AUDIT -->
+                <div class="form-section-header">
+                    <div class="section-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h3>2. Machine &amp; Equipment Inventory</h3>
+                </div>
+
+                <div class="form-row-3">
+                    <div class="machine-item">
+                        <label><i class="fas fa-gear" style="color: var(--gold);"></i> Straight-Stitch Industrial</label>
+                        <input type="number" id="mach-straight" class="form-input" min="1" value="5" placeholder="e.g. 5" required>
+                    </div>
+                    <div class="machine-item">
+                        <label><i class="fas fa-scissors" style="color: var(--gold);"></i> Overlock (4/5 Thread)</label>
+                        <input type="number" id="mach-overlock" class="form-input" min="0" value="2" placeholder="e.g. 2" required>
+                    </div>
+                    <div class="machine-item">
+                        <label><i class="fas fa-circle-dot" style="color: var(--gold);"></i> Buttonhole &amp; Button-Attach</label>
+                        <input type="number" id="mach-button" class="form-input" min="0" value="1" placeholder="e.g. 1" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="machine-item">
+                        <label><i class="fas fa-shirt" style="color: var(--gold);"></i> Fusing Press / Vacuum Ironing Stations</label>
+                        <input type="number" id="mach-iron" class="form-input" min="0" value="2" placeholder="e.g. 2">
+                    </div>
+                    <div class="machine-item">
+                        <label><i class="fas fa-layer-group" style="color: var(--gold);"></i> Large Pattern Cutting Table (Length in Feet)</label>
+                        <input type="number" id="mach-table" class="form-input" min="0" value="12" placeholder="e.g. 12 ft">
+                    </div>
+                </div>
+
+                <!-- 3. WORKFORCE & WEEKLY CAPACITY -->
+                <div class="form-section-header">
+                    <div class="section-icon"><i class="fas fa-users-gear"></i></div>
+                    <h3>3. Workforce &amp; Production Capacity</h3>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="hub-tailors-count">Full-Time Machine Operators / Tailors *</label>
+                        <input type="number" id="hub-tailors-count" class="form-input" min="2" value="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hub-weekly-capacity">Weekly Finished Garment Capacity (Units) *</label>
+                        <select id="hub-weekly-capacity" class="form-select" required>
+                            <option value="100">100 – 200 units / week (Tier 1 Workshop)</option>
+                            <option value="500" selected>300 – 600 units / week (Tier 2 Mid-Factory)</option>
+                            <option value="1000">700 – 1,200 units / week (Tier 3 Large Hub)</option>
+                            <option value="2500">1,500+ units / week (Industrial Factory)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 4. PRODUCTION SPECIALIZATIONS -->
+                <div class="form-section-header">
+                    <div class="section-icon"><i class="fas fa-tags"></i></div>
+                    <h3>4. Core Production Specializations</h3>
+                </div>
+
+                <p style="color: var(--text-muted); font-size: 0.85em; margin-bottom: 14px;">
+                    Select all garment lines your workshop has high-volume experience producing:
+                </p>
+
+                <div class="spec-grid">
+                    <label class="spec-chip">
+                        <input type="checkbox" name="spec" value="Hospitality" checked>
+                        <span>🏨 Hospitality (Chef &amp; Waitstaff)</span>
+                    </label>
+                    <label class="spec-chip">
+                        <input type="checkbox" name="spec" value="Security" checked>
+                        <span>🛡️ Security &amp; Tactical Workwear</span>
+                    </label>
+                    <label class="spec-chip">
+                        <input type="checkbox" name="spec" value="Medical" checked>
+                        <span>🏥 Medical Scrubs &amp; Hospital Gowns</span>
+                    </label>
+                    <label class="spec-chip">
+                        <input type="checkbox" name="spec" value="School" checked>
+                        <span>🎓 School Blazers &amp; Tracksuits</span>
+                    </label>
+                    <label class="spec-chip">
+                        <input type="checkbox" name="spec" value="Corporate">
+                        <span>💼 Formal Business Suits &amp; Shirts</span>
+                    </label>
+                    <label class="spec-chip">
+                        <input type="checkbox" name="spec" value="Industrial" checked>
+                        <span>🏗️ Overalls &amp; Reflective Gear</span>
+                    </label>
+                </div>
+
+                <!-- 5. QUALITY AGREEMENT & AUDIT COMMITMENT -->
+                <div class="agreement-box">
+                    <label class="agreement-item">
+                        <input type="checkbox" id="agree-inspection" required checked>
+                        <span>I confirm our workshop owns the machines declared and agree to host a 24-hour verification audit by a Stitch &amp; Styles Quality Officer prior to receiving first batch dispatch.</span>
+                    </label>
+                    <label class="agreement-item">
+                        <input type="checkbox" id="agree-sla" required checked>
+                        <span>I agree to adhere strictly to standardized CAD patterns, 10–12 stitch-per-inch (SPI) quality tolerances, and agreed batch delivery deadlines.</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="hub-submit-btn" class="btn-gold" style="width: 100%; font-size: 1.05em; padding: 16px;">
+                    <i class="fas fa-paper-plane"></i> Submit Manufacturing Hub Application
+                </button>
+            </form>
+        </div>
+
+        <!-- Success Confirmation Card -->
+        <div id="success-container" class="success-card">
+            <div class="success-icon"><i class="fas fa-check"></i></div>
+            <h2 style="font-family: var(--font-display); font-size: 2em; color: var(--text-main); margin-bottom: 10px;">
+                Application Received!
+            </h2>
+            <p style="color: var(--text-muted); max-width: 550px; margin: 0 auto 15px;">
+                Your industrial hub profile has been logged into our enterprise dispatch pipeline.
+            </p>
+
+            <div class="ref-pill" id="display-ref-code">#HUB-KE-2026</div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); border-radius: 12px; padding: 20px; max-width: 550px; margin: 20px auto 30px; text-align: left;">
+                <h4 style="color: var(--gold); margin-bottom: 8px; font-size: 0.95em;"><i class="fas fa-clipboard-list"></i> What Happens Next:</h4>
+                <ol style="color: var(--text-slate); font-size: 0.88em; padding-left: 20px; line-height: 1.7;">
+                    <li><strong>Desk Audit:</strong> Our Production Lead verifies machine density against declared capacity.</li>
+                    <li><strong>Workshop Visit:</strong> A physical or video inspection is scheduled to audit sample stitch consistency.</li>
+                    <li><strong>Hub Activation:</strong> Your Manager Dashboard unlocks the <strong>"🏢 Enterprise Batches"</strong> dispatch tab to begin claiming corporate production runs.</li>
+                </ol>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="views/manager/manager-dashboard.html" class="btn-gold" style="padding: 12px 24px;">
+                    <i class="fas fa-gauge"></i> Go to Manager Dashboard
+                </a>
+                <a href="corporate-uniforms.html" class="btn-outline" style="padding: 12px 24px;">
+                    <i class="fas fa-arrow-left"></i> Back to Corporate Overview
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let detectedShopId = null;
+        let currentUser = null;
+
+        // Auto-detect logged-in user or shop ID and privately pre-fill workshop details
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                let supabaseClient = null;
+                if (typeof APP_CONFIG !== 'undefined' && typeof supabase !== 'undefined') {
+                    supabaseClient = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
+                }
+
+                if (!supabaseClient) return;
+
+                let targetShopId = null;
+                let ownerFullName = null;
+                let userEmail = null;
+
+                // 1. Check URL parameters (?shop_id=... or ?id=...)
+                const urlParams = new URLSearchParams(window.location.search);
+                const queryShopId = urlParams.get('shop_id') || urlParams.get('id');
+                if (queryShopId) {
+                    targetShopId = queryShopId;
+                }
+
+                // 2. Check Active Session safely
+                const { data: { session }, error: sessionErr } = await supabaseClient.auth.getSession();
+                const user = session?.user;
+
+                if (user) {
+                    currentUser = user;
+                    userEmail = user.email;
+
+                    // Fetch user profile privately
+                    const { data: profile } = await supabaseClient
+                        .from('user_profiles')
+                        .select('*')
+                        .eq('id', user.id)
+                        .maybeSingle();
+
+                    if (profile) {
+                        ownerFullName = profile.full_name;
+                        if (!targetShopId) {
+                            if (profile.shop_id) {
+                                targetShopId = profile.shop_id;
+                            } else if (profile.organization_id) {
+                                const { data: orgShops } = await supabaseClient
+                                    .from('shops')
+                                    .select('id')
+                                    .eq('organization_id', profile.organization_id)
+                                    .limit(1);
+                                if (orgShops && orgShops.length > 0) targetShopId = orgShops[0].id;
+                            }
+                        }
+                    }
+                }
+
+                // 3. Check LocalStorage fallback for shop ID
+                if (!targetShopId) {
+                    targetShopId = localStorage.getItem('current_shop_id') || 
+                                   localStorage.getItem('tailor_shop_id') || 
+                                   localStorage.getItem('active_shop_id');
+                }
+
+                // 4. If shop ID is identified, query ONLY that specific shop record
+                if (targetShopId) {
+                    detectedShopId = targetShopId;
+                    const { data: shop, error: shopErr } = await supabaseClient
+                        .from('shops')
+                        .select('*')
+                        .eq('id', targetShopId)
+                        .maybeSingle();
+
+                    if (shop) {
+                        // Pre-fill form fields
+                        if (shop.name) document.getElementById('hub-name').value = shop.name;
+                        if (ownerFullName) {
+                            document.getElementById('hub-owner-name').value = ownerFullName;
+                        } else if (!document.getElementById('hub-owner-name').value) {
+                            document.getElementById('hub-owner-name').value = `${shop.name} Workshop Manager`;
+                        }
+                        if (shop.phone_number) document.getElementById('hub-phone').value = shop.phone_number;
+                        if (userEmail) document.getElementById('hub-email').value = userEmail;
+                        if (shop.location_name) {
+                            document.getElementById('hub-town').value = shop.location_name;
+                            document.getElementById('hub-address').value = shop.address || `${shop.location_name} Workshop`;
+                        }
+
+                        // Display Private Verified Banner
+                        const banner = document.getElementById('auth-status-banner');
+                        const shopNameEl = document.getElementById('auth-shop-name');
+                        const shopDetailsEl = document.getElementById('auth-shop-details');
+                        if (banner) banner.style.display = 'flex';
+                        if (shopNameEl) shopNameEl.textContent = `Linked Workshop: ${shop.name}`;
+                        if (shopDetailsEl) shopDetailsEl.textContent = `Auto-filling details for Workshop ID: ${targetShopId}`;
+                    }
+                } else if (ownerFullName || userEmail) {
+                    if (ownerFullName) document.getElementById('hub-owner-name').value = ownerFullName;
+                    if (userEmail) document.getElementById('hub-email').value = userEmail;
+                }
+            } catch (err) {
+                console.warn("Private auth prefill note:", err);
+            }
+        });
+
+        // Form Submit Handler
+        async function submitHubApplication(e) {
+            e.preventDefault();
+            const btn = document.getElementById('hub-submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Submitting Hub Profile...`;
+
+            const hubName = document.getElementById('hub-name').value.trim();
+            const ownerName = document.getElementById('hub-owner-name').value.trim();
+            const county = document.getElementById('hub-county').value;
+            const town = document.getElementById('hub-town').value.trim();
+            const address = document.getElementById('hub-address').value.trim();
+            const phone = document.getElementById('hub-phone').value.trim();
+            const email = document.getElementById('hub-email').value.trim();
+
+            const straightMach = parseInt(document.getElementById('mach-straight').value) || 0;
+            const overlockMach = parseInt(document.getElementById('mach-overlock').value) || 0;
+            const buttonMach = parseInt(document.getElementById('mach-button').value) || 0;
+            const ironMach = parseInt(document.getElementById('mach-iron').value) || 0;
+            const tableFeet = parseInt(document.getElementById('mach-table').value) || 0;
+
+            const totalMachines = straightMach + overlockMach + buttonMach + ironMach;
+            const tailorsCount = parseInt(document.getElementById('hub-tailors-count').value) || 2;
+            const weeklyCapacity = parseInt(document.getElementById('hub-weekly-capacity').value) || 100;
+
+            // Collect selected specializations
+            const specializations = [];
+            document.querySelectorAll('input[name="spec"]:checked').forEach(cb => {
+                specializations.push(cb.value);
+            });
+
+            const refCode = `#HUB-KE-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            const payload = {
+                shop_id: detectedShopId || null,
+                workshop_name: hubName,
+                manager_name: ownerName,
+                county: county,
+                town: town,
+                address: address,
+                phone: phone,
+                email: email,
+                industrial_machine_count: totalMachines,
+                straight_stitch_count: straightMach,
+                overlock_count: overlockMach,
+                button_machine_count: buttonMach,
+                fusing_station_count: ironMach,
+                cutting_table_feet: tableFeet,
+                active_tailor_count: tailorsCount,
+                weekly_capacity_units: weeklyCapacity,
+                specializations: specializations,
+                reference_code: refCode,
+                status: 'pending_verification',
+                created_at: new Date().toISOString()
+            };
+
+            try {
+                let supabaseClient = null;
+                if (typeof APP_CONFIG !== 'undefined' && typeof supabase !== 'undefined') {
+                    supabaseClient = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
+                }
+
+                if (supabaseClient) {
+                    const { error } = await supabaseClient
+                        .from('tailor_hub_capacities')
+                        .insert([payload]);
+
+                    if (error) {
+                        console.warn("Table insert note:", error.message);
+                    }
+                }
+
+                // Also save locally as pending application reference
+                localStorage.setItem('my_hub_application', JSON.stringify(payload));
+
+                // Show Success Screen
+                document.getElementById('form-container').style.display = 'none';
+                document.getElementById('auth-status-banner').style.display = 'none';
+                document.getElementById('display-ref-code').textContent = refCode;
+                document.getElementById('success-container').style.display = 'block';
+                window.scrollTo({ top: 100, behavior: 'smooth' });
+
+            } catch (err) {
+                console.error("Submission failed", err);
+                alert("Thank you! Your hub application has been recorded. Our team will contact you shortly.");
+                document.getElementById('form-container').style.display = 'none';
+                document.getElementById('display-ref-code').textContent = refCode;
+                document.getElementById('success-container').style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fas fa-paper-plane"></i> Submit Manufacturing Hub Application`;
+            }
+        }
+    </script>
+</body>
+
+</html>

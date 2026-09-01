@@ -416,14 +416,12 @@ async function checkSession() {
         // [FIX] Check for 'index.html', 'login.html', OR if the path is just '/' (root)
         // Also skip redirect logic entirely if we are on the tailor-onboarding page
         if (path.includes('tailor-onboarding')) {
-            // On the onboarding page: if a COMPLETED profile already exists, redirect to their dashboard.
-            // If status is Pending or incomplete, stay here and let them complete the form.
             if (USER_PROFILE && USER_PROFILE.status !== 'Pending' && USER_PROFILE.organization_id) {
                 let redirectTo = '/views/admin/admin-dashboard.html';
                 if (USER_PROFILE.role === 'client') redirectTo = '/views/client/client-dashboard.html';
                 window.location.replace(redirectTo);
             }
-            return; // Always stop here â€” let the onboarding page handle itself
+            return;
         }
 
         if (path.includes('index.html') || path.includes('login.html') || path === '/' || path.endsWith('/')) {
@@ -432,11 +430,9 @@ async function checkSession() {
             else if (USER_PROFILE.role === 'owner') redirectTo = '/views/admin/admin-dashboard.html';
             else if (USER_PROFILE.role === 'client') redirectTo = '/views/client/client-dashboard.html';
             
-            // Allow redirect via URL parameter
             const urlParams = new URLSearchParams(window.location.search);
             const redirectParam = urlParams.get('redirect');
             if (redirectParam) {
-                // Ensure redirect is to our domain, not external malicious site
                 if (redirectParam.startsWith('/views/') || redirectParam.startsWith('/index.html')) {
                     redirectTo = redirectParam;
                 }
@@ -451,27 +447,45 @@ async function checkSession() {
         
         // Update user activity status (Heartbeat)
         if (USER_PROFILE) {
-            updateLastSeen();
+            updateLastSeen().catch(() => {});
         }
 
         // Final UI Updates
-        updateSidebarBranding();
+        if (typeof updateSidebarBranding === 'function') {
+            await updateSidebarBranding();
+        }
         
         // Start unread messages polling
         if (typeof checkUnreadMessages === 'function') {
             checkUnreadMessages();
             if (!window._inboxPollInterval) {
-                window._inboxPollInterval = setInterval(checkUnreadMessages, 60000); // Check every minute
+                window._inboxPollInterval = setInterval(checkUnreadMessages, 60000);
             }
         }
         
         // Start GLOBAL Realtime Notification Listener
-        setupGlobalNotificationListener();
+        if (typeof setupGlobalNotificationListener === 'function') {
+            setupGlobalNotificationListener();
+        }
 
     } catch (error) {
         logDebug("Session check error:", error, 'error');
-        alert("Session error: " + error.message);
+        console.warn("Session check error:", error);
     }
+}
+
+async function updateLastSeen() {
+    if (!USER_PROFILE || !USER_PROFILE.id || !window.supabaseClient) return;
+    const lastUpdate = localStorage.getItem('last_seen_update');
+    const now = Date.now();
+    if (lastUpdate && (now - parseInt(lastUpdate)) < 60000) return;
+    try {
+        await window.supabaseClient
+            .from('user_profiles')
+            .update({ last_seen_at: new Date().toISOString() })
+            .eq('id', USER_PROFILE.id);
+        localStorage.setItem('last_seen_update', now.toString());
+    } catch(e) {}
 }
 
 let _globalNotificationListener = null;
@@ -480,14 +494,14 @@ function setupGlobalNotificationListener() {
 
     if (!("Notification" in window)) return;
 
-    // Only set up for roles that use messages
     if (USER_PROFILE.role !== 'owner' && USER_PROFILE.role !== 'client' && USER_PROFILE.role !== 'superadmin' && USER_PROFILE.role !== 'manager') return;
 
-    // Build filter if needed (clients only care about messages to them)
     let filterString = '';
     if (USER_PROFILE.role === 'client') {
         filterString = `recipient_id=eq.${USER_PROFILE.id}`;
     }
+
+    if (!window.supabaseClient) return;
 
     _globalNotificationListener = window.supabaseClient
         .channel('global-notifications-' + USER_PROFILE.id)
@@ -499,21 +513,16 @@ function setupGlobalNotificationListener() {
         }, payload => {
             const newMsg = payload.new;
             
-            // Ignore messages sent by ourselves
             if (newMsg.sender_id === USER_PROFILE.id) return;
             
-            // For admins/managers, make sure the message is relevant
             if (USER_PROFILE.role !== 'client') {
-                // To avoid spam, ensure it's not a message from another admin in the same org
                 if (newMsg.sender_id === USER_PROFILE.organization_id) return;
             }
 
-            // Immediately update the UI red dots anywhere in the app!
             if (typeof checkUnreadMessages === 'function') {
                 checkUnreadMessages();
             }
 
-            // Show OS Notification if page is hidden
             if (document.hidden && Notification.permission === 'granted') {
                 const title = USER_PROFILE.role === 'client' ? "New Tailor Message" : "New Client Inquiry";
                 const body = newMsg.message_text ? newMsg.message_text.substring(0, 50) + "..." : "You have a new message.";
@@ -525,7 +534,6 @@ function setupGlobalNotificationListener() {
                     });
                     notif.onclick = function() {
                         window.focus();
-                                              // If not on messages page, redirect them
                         if (!window.location.pathname.includes('messages') && !window.location.pathname.includes('client-dashboard')) {
                             const msgLink = document.getElementById('nav-messages');
                             if (msgLink) msgLink.click();
@@ -562,7 +570,7 @@ async function routeToPage(path) {
 
     // Owner pages
     if (USER_PROFILE.role === 'owner') {
-        if (path.includes('manager') || path.includes('superadmin') || path.includes('client-dashboard')) {
+        if ((path.includes('manager') && !path.includes('enterprise-batches')) || path.includes('superadmin') || path.includes('client-dashboard')) {
             window.location.replace('/views/admin/admin-dashboard.html');
             return;
         }

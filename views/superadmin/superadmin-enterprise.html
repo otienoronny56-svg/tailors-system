@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKKW51QFZ5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TKKW51QFZ5');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Hub & Corporate Contracts | Superadmin</title>
+    <link rel="icon" type="image/png" href="../../logo.jpeg">
+    <link rel="stylesheet" href="../../styles.css">
+    <script src="/js/lib/supabase.min.js"></script>
+    <script src="/js/core/offline-store.js?v=1788281444057"></script>
+    <script src="/js/ui/offline-ui.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../../js/core/config.js?v=1788281444057"></script>
+
+    <style>
+        .main-content {
+            flex-grow: 1;
+            min-width: 0;
+            width: calc(100% - 260px) !important;
+            box-sizing: border-box;
+            padding: 20px 30px !important;
+        }
+
+        .super-metric-card {
+            background: var(--card-bg, #ffffff) !important;
+            border: 1px solid var(--glass-border, #e2e8f0) !important;
+            border-bottom: 4px solid var(--brand-gold, #d4af37) !important;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .dark-mode .super-metric-card {
+            background: #1e293b !important;
+            border: 1px solid #334155 !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+        }
+
+        .super-metric-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Tabs Navigation */
+        .enterprise-tabs {
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #64748b;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92em;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--brand-gold, #d4af37);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+            color: #f1f5f9;
+        }
+
+        /* Data Card Containers */
+        .content-card {
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--glass-border, #e2e8f0);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .dark-mode .content-card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .card-header-flex h3 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: var(--brand-gold, #d4af37);
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-quoting { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .badge-active { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-pending { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge-completed { background: rgba(147, 51, 234, 0.15); color: #c084fc; border: 1px solid rgba(147, 51, 234, 0.3); }
+
+        /* Action Buttons */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3cd57 100%);
+            color: #030712;
+            font-weight: 700;
+            font-size: 0.85em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid #475569;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+
+        /* Modal Overlays */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .admin-modal-card {
+            background: #1e293b;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            color: #f8fafc;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .admin-modal-card input, .admin-modal-card select, .admin-modal-card textarea {
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            box-sizing: border-box;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .admin-modal-card label {
+            font-size: 0.82em;
+            font-weight: 700;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Dark Mode Initializer -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+    <div class="mobile-menu-btn" id="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <h1 class="sidebar-logo">STITCH &amp; STYLES</h1>
+                    <span class="sidebar-subtitle">SAAS CONTROL</span>
+                </div>
+            </div>
+
+            <p id="user-info" style="padding: 10px 15px; font-size: 0.8em; color: #64748b;">Logged in as: Superadmin</p>
+            <nav>
+                <a href="/views/superadmin/superadmin-dashboard.html" id="nav-dashboard"><i class="fas fa-chart-pie" style="margin-right: 8px;"></i> Dashboard</a>
+                <a href="/views/superadmin/superadmin-enterprise.html" id="nav-enterprise" class="active" style="background: rgba(212, 175, 55, 0.12); color: #d4af37;"><i class="fas fa-industry" style="margin-right: 8px;"></i> Corporate &amp; Hubs</a>
+                <a href="/views/superadmin/superadmin-ledger.html" id="nav-ledger"><i class="fas fa-file-invoice-dollar" style="margin-right: 8px;"></i> Financial Ledger</a>
+                <a href="/views/superadmin/superadmin-orgs.html" id="nav-orgs"><i class="fas fa-building" style="margin-right: 8px;"></i> Tenants</a>
+                <a href="/views/superadmin/superadmin-users-list.html" id="nav-users"><i class="fas fa-users" style="margin-right: 8px;"></i> Platform Users</a>
+                <a href="/views/superadmin/superadmin-blog.html" id="nav-blog"><i class="fas fa-blog" style="margin-right: 8px;"></i> Blog Management</a>
+                <a href="#" id="logout-btn" onclick="handleLogout(); return false;" style="margin-top: 20px;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN VIEW -->
+        <main class="main-content">
+            <header style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                    <div>
+                        <h1 style="margin: 0; font-size: 1.8em;" class="dashboard-main-title dark-mode-text">
+                            🏢 Corporate Uniforms &amp; Industrial Hubs
+                        </h1>
+                        <p style="color: #64748b; font-size: 0.95em; font-weight: 500; margin-top: 4px;">
+                            B2B Contract Intake, Automated Batch Slicing &amp; Factory Network Capacity Ledger.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button onclick="openNewContractModal()" class="btn-gold">
+                            <i class="fas fa-plus"></i> New Corporate Contract
+                        </button>
+                        <button onclick="toggleTheme()" class="top-right-theme-toggle" title="Toggle Theme"
+                            style="background: transparent; border: 1px solid #475569; color: #cbd5e1; width: 38px; height: 38px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-moon theme-toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 4 METRICS -->
+            <div class="metrics-grid">
+                <div class="super-metric-card">
+                    <div style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; color: #64748b; font-weight: 700;">Corporate Pipeline</div>
+                    <div style="font-size: 1.7em; font-weight: 800; color: #d4af37; margin: 4px 0;" id="metric-pipeline-val">Ksh 6,850,000</div>
+                    <div style="font-size: 0.82em; color: #10b981;"><i class="fas fa-arrow-trend-up"></i> 4 Active RFQs in Review</div>
+                </div>
+
+                <div class="super-metric-card">
+                    <div style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; color: #64748b; font-weight: 700;">Units in Production</div>
+                    <div style="font-size: 1.7em; font-weight: 800; color: #3b82f6; margin: 4px 0;" id="metric-units-prod">2,450 pcs</div>
+                    <div style="font-size: 0.82em; color: #64748b;">Across 5 Sliced Batches</div>
+                </div>
+
+                <div class="super-metric-card">
+                    <div style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; color: #64748b; font-weight: 700;">Verified Hubs</div>
+                    <div style="font-size: 1.7em; font-weight: 800; color: #10b981; margin: 4px 0;" id="metric-hubs-count">12 Factories</div>
+                    <div style="font-size: 0.82em; color: #f59e0b;"><i class="fas fa-clock"></i> 3 Pending Audits</div>
+                </div>
+
+                <div class="super-metric-card">
+                    <div style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; color: #64748b; font-weight: 700;">Platform 25% Margin</div>
+                    <div style="font-size: 1.7em; font-weight: 800; color: #c084fc; margin: 4px 0;" id="metric-margin-val">Ksh 1,712,500</div>
+                    <div style="font-size: 0.82em; color: #64748b;">Net platform earnings</div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="enterprise-tabs">
+                <button class="tab-btn active" onclick="switchEnterpriseTab('contracts', this)">
+                    <i class="fas fa-file-contract"></i> Master Contracts &amp; RFQs
+                </button>
+                <button class="tab-btn" onclick="switchEnterpriseTab('hubs', this)">
+                    <i class="fas fa-industry"></i> Verified Manufacturing Hubs
+                </button>
+                <button class="tab-btn" onclick="switchEnterpriseTab('batches', this)">
+                    <i class="fas fa-network-wired"></i> Sliced Production Batches &amp; QA
+                </button>
+            </div>
+
+            <!-- TAB 1: MASTER CONTRACTS -->
+            <div id="tab-contracts" class="content-card">
+                <div class="card-header-flex">
+                    <h3>Enterprise Master Contracts</h3>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" placeholder="Search contracts or clients..." id="contract-search" style="background: rgba(0,0,0,0.2); border: 1px solid #334155; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.85em;">
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 12px;">Contract / Client</th>
+                                <th style="padding: 12px;">Industry</th>
+                                <th style="padding: 12px;">Total Units</th>
+                                <th style="padding: 12px;">Gross Value</th>
+                                <th style="padding: 12px;">Platform 25% Cut</th>
+                                <th style="padding: 12px;">Delivery SLA</th>
+                                <th style="padding: 12px;">Status</th>
+                                <th style="padding: 12px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contracts-table-body">
+                            <!-- Sample populated row -->
+                            <tr>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #f1f5f9;">Serena Hotels &amp; Resorts</strong><br>
+                                    <small style="color: #64748b;">Chef Jackets &amp; Waitstaff Sets</small>
+                                </td>
+                                <td style="padding: 14px 12px;">Hospitality</td>
+                                <td style="padding: 14px 12px; font-weight: 700;">1,500 pcs</td>
+                                <td style="padding: 14px 12px; font-weight: 700; color: #d4af37;">Ksh 3,975,000</td>
+                                <td style="padding: 14px 12px; color: #10b981; font-weight: 700;">Ksh 993,750</td>
+                                <td style="padding: 14px 12px;">18 Oct 2026</td>
+                                <td style="padding: 14px 12px;"><span class="badge badge-active">In Production</span></td>
+                                <td style="padding: 14px 12px;">
+                                    <button onclick="openBatchSlicerModal('Serena Hotels', 1500, 2650)" class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;">
+                                        <i class="fas fa-scissors"></i> Slice Batches
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #f1f5f9;">Wells Guard Security Kenya</strong><br>
+                                    <small style="color: #64748b;">Heavy Combat Patrol Pants &amp; Parkas</small>
+                                </td>
+                                <td style="padding: 14px 12px;">Security</td>
+                                <td style="padding: 14px 12px; font-weight: 700;">2,000 pcs</td>
+                                <td style="padding: 14px 12px; font-weight: 700; color: #d4af37;">Ksh 4,800,000</td>
+                                <td style="padding: 14px 12px; color: #10b981; font-weight: 700;">Ksh 1,200,000</td>
+                                <td style="padding: 14px 12px;">02 Nov 2026</td>
+                                <td style="padding: 14px 12px;"><span class="badge badge-quoting">Quoting / RFP</span></td>
+                                <td style="padding: 14px 12px;">
+                                    <button onclick="openBatchSlicerModal('Wells Guard Security', 2000, 2400)" class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;">
+                                        <i class="fas fa-file-signature"></i> Sign &amp; Slice
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: VERIFIED MANUFACTURING HUBS -->
+            <div id="tab-hubs" class="content-card" style="display: none;">
+                <div class="card-header-flex">
+                    <h3>Verified Factory &amp; Workshop Hubs</h3>
+                    <span style="color: #64748b; font-size: 0.88em;">Aggregated Capacity: <strong>8,500 units / week</strong></span>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 12px;">Hub / Workshop Name</th>
+                                <th style="padding: 12px;">Location</th>
+                                <th style="padding: 12px;">Machines</th>
+                                <th style="padding: 12px;">Tailors</th>
+                                <th style="padding: 12px;">Weekly Capacity</th>
+                                <th style="padding: 12px;">Specializations</th>
+                                <th style="padding: 12px;">Verification</th>
+                                <th style="padding: 12px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hubs-table-body">
+                            <tr>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #f1f5f9;">Nairobi Central Industrial Hub</strong><br>
+                                    <small style="color: #64748b;">Mgr: James Kariuki (0722 000 111)</small>
+                                </td>
+                                <td style="padding: 14px 12px;">Nairobi (Industrial Area)</td>
+                                <td style="padding: 14px 12px;">18 Industrial</td>
+                                <td style="padding: 14px 12px;">14 Tailors</td>
+                                <td style="padding: 14px 12px; font-weight: 700; color: #10b981;">1,200 units/wk</td>
+                                <td style="padding: 14px 12px;"><small>Hospitality, Corporate, Security</small></td>
+                                <td style="padding: 14px 12px;"><span class="badge badge-active"><i class="fas fa-circle-check"></i> Tier 3 Verified</span></td>
+                                <td style="padding: 14px 12px;">
+                                    <button class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;"><i class="fas fa-box"></i> Dispatch Batch</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #f1f5f9;">Mombasa Coastal Garment Workshop</strong><br>
+                                    <small style="color: #64748b;">Mgr: Halima Omar (0733 222 333)</small>
+                                </td>
+                                <td style="padding: 14px 12px;">Mombasa (Nyali/Changamwe)</td>
+                                <td style="padding: 14px 12px;">8 Industrial</td>
+                                <td style="padding: 14px 12px;">7 Tailors</td>
+                                <td style="padding: 14px 12px; font-weight: 700; color: #3b82f6;">500 units/wk</td>
+                                <td style="padding: 14px 12px;"><small>Hospitality, Medical Scrubs</small></td>
+                                <td style="padding: 14px 12px;"><span class="badge badge-active"><i class="fas fa-circle-check"></i> Tier 2 Verified</span></td>
+                                <td style="padding: 14px 12px;">
+                                    <button class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;"><i class="fas fa-box"></i> Dispatch Batch</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #f1f5f9;">Eldoret Highland Tailors Hub</strong><br>
+                                    <small style="color: #64748b;">Mgr: Kipchumba R. (0711 444 555)</small>
+                                </td>
+                                <td style="padding: 14px 12px;">Uasin Gishu (Eldoret)</td>
+                                <td style="padding: 14px 12px;">6 Industrial</td>
+                                <td style="padding: 14px 12px;">5 Tailors</td>
+                                <td style="padding: 14px 12px; font-weight: 700; color: #f59e0b;">300 units/wk</td>
+                                <td style="padding: 14px 12px;"><small>School Blazers, Sweaters</small></td>
+                                <td style="padding: 14px 12px;"><span class="badge badge-quoting"><i class="fas fa-clock"></i> Audit Pending</span></td>
+                                <td style="padding: 14px 12px;">
+                                    <button onclick="approveHub('Eldoret Highland Tailors')" class="btn-gold" style="padding: 4px 10px; font-size: 0.8em;"><i class="fas fa-check"></i> Approve Hub</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: SLICED BATCHES & QA -->
+            <div id="tab-batches" class="content-card" style="display: none;">
+                <div class="card-header-flex">
+                    <div>
+                        <h3 style="margin: 0;">Live Production Batches &amp; Factory Shop Ledger</h3>
+                        <p style="color: #64748b; font-size: 0.85em; margin: 4px 0 0;">
+                            Real-time tracking of shop batch acceptance, fabric roll delivery acknowledgments, and QA audits.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="batch-search-input" onkeyup="filterBatchesSearch()" placeholder="Filter by batch or shop..." style="background: rgba(0,0,0,0.2); border: 1px solid #334155; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.85em;">
+                    </div>
+                </div>
+
+                <!-- BATCH STATUS FILTER PILLS -->
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; margin-top: 6px;" id="batch-filter-pills">
+                    <button onclick="setBatchStatusFilter('all', this)" class="badge badge-active" style="cursor: pointer; border: 1px solid rgba(212,175,55,0.4); padding: 6px 14px; font-size: 0.85em;">All Batches (<span id="count-batch-all">0</span>)</button>
+                    <button onclick="setBatchStatusFilter('claimed', this)" class="badge" style="background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid #10b981; cursor: pointer; padding: 6px 14px; font-size: 0.85em;"><i class="fas fa-check-circle"></i> Accepted / Claimed (<span id="count-batch-claimed">0</span>)</button>
+                    <button onclick="setBatchStatusFilter('pending', this)" class="badge" style="background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid #f59e0b; cursor: pointer; padding: 6px 14px; font-size: 0.85em;"><i class="fas fa-clock"></i> Pending Acceptance (<span id="count-batch-pending">0</span>)</button>
+                    <button onclick="setBatchStatusFilter('declined', this)" class="badge" style="background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid #ef4444; cursor: pointer; padding: 6px 14px; font-size: 0.85em;"><i class="fas fa-triangle-exclamation"></i> Declined / Open Pool (<span id="count-batch-declined">0</span>)</button>
+                    <button onclick="setBatchStatusFilter('production', this)" class="badge" style="background: rgba(59,130,246,0.15); color: #3b82f6; border: 1px solid #3b82f6; cursor: pointer; padding: 6px 14px; font-size: 0.85em;"><i class="fas fa-industry"></i> In Production (<span id="count-batch-production">0</span>)</button>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 12px;">Batch ID &amp; Garment</th>
+                                <th style="padding: 12px;">Assigned Factory Shop</th>
+                                <th style="padding: 12px;">Batch Size</th>
+                                <th style="padding: 12px;">Shop Acceptance</th>
+                                <th style="padding: 12px;">Fabric Roll Status</th>
+                                <th style="padding: 12px;">Units Progress</th>
+                                <th style="padding: 12px;">QA Stage</th>
+                                <th style="padding: 12px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batches-table-body">
+                            <!-- Batch 1 -->
+                            <tr>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #d4af37; font-family: monospace;">#BATCH-SRN-01</strong><br>
+                                    <span style="color: #f1f5f9; font-size: 0.9em;">Serena Chef Whites</span><br>
+                                    <small style="color: #64748b;">Due: 18 Oct 2026</small>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #f1f5f9;">Nairobi Central Hub</strong><br>
+                                    <small style="color: #94a3b8;">Mgr: James Kariuki</small><br>
+                                    <a href="https://wa.me/254722000111" target="_blank" style="color: #10b981; font-size: 0.82em; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                        <i class="fab fa-whatsapp"></i> 0722 000 111
+                                    </a>
+                                </td>
+                                <td style="padding: 14px 12px; font-weight: 700;">500 pcs<br><small style="color: #10b981;">Payout: Ksh 993.7k</small></td>
+                                <td style="padding: 14px 12px;">
+                                    <span class="badge badge-active"><i class="fas fa-check-circle"></i> Accepted</span><br>
+                                    <small style="color: #64748b;">Locked on 09 Oct</small>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <span style="color: #10b981; font-weight: 600; font-size: 0.85em;"><i class="fas fa-box-open"></i> Received &amp; Verified</span><br>
+                                    <small style="color: #94a3b8; font-family: monospace;">#ROLL-TW-884 (1,100m)</small>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <div style="font-weight: 700; color: #f1f5f9; font-size: 0.9em;">340 / 500 pcs (68%)</div>
+                                    <div class="progress-bar-wrap" style="width: 110px; margin: 4px 0 0;">
+                                        <div class="progress-bar-fill" style="width: 68%;"></div>
+                                    </div>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <span class="badge badge-active"><i class="fas fa-check-double"></i> In-Line Passed</span>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <button onclick="openQALogModal('#BATCH-SRN-01')" class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;">
+                                        <i class="fas fa-clipboard-check"></i> QA Audit
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Batch 2 -->
+                            <tr>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #d4af37; font-family: monospace;">#BATCH-WLF-03</strong><br>
+                                    <span style="color: #f1f5f9; font-size: 0.9em;">Wells Combat Patrol Pants</span><br>
+                                    <small style="color: #64748b;">Due: 28 Oct 2026</small>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #f1f5f9;">Mombasa Coastal Workshop</strong><br>
+                                    <small style="color: #94a3b8;">Mgr: Halima Omar</small><br>
+                                    <a href="https://wa.me/254733222333" target="_blank" style="color: #10b981; font-size: 0.82em; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                        <i class="fab fa-whatsapp"></i> 0733 222 333
+                                    </a>
+                                </td>
+                                <td style="padding: 14px 12px; font-weight: 700;">500 pcs<br><small style="color: #10b981;">Payout: Ksh 1.05M</small></td>
+                                <td style="padding: 14px 12px;">
+                                    <span class="badge badge-quoting"><i class="fas fa-clock"></i> Pending Acceptance</span><br>
+                                    <small style="color: #64748b;">Assigned 2 hrs ago</small>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <span style="color: #f59e0b; font-size: 0.85em;"><i class="fas fa-truck-ramp-box"></i> Staged for Dispatch</span><br>
+                                    <small style="color: #94a3b8; font-family: monospace;">#ROLL-PV-902 (950m)</small>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <div style="font-weight: 600; color: #64748b; font-size: 0.85em;">0 / 500 pcs (0%)</div>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <span class="badge badge-pending">Pre-Production</span>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <button onclick="alert('Dispatching SMS notification and fabric waybill details to Halima Omar (0733 222 333)...')" class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;">
+                                        <i class="fas fa-paper-plane"></i> Remind Hub
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Batch 3 -->
+                            <tr>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #d4af37; font-family: monospace;">#BATCH-AGK-02</strong><br>
+                                    <span style="color: #f1f5f9; font-size: 0.9em;">Hospital Scrubs</span><br>
+                                    <small style="color: #64748b;">Due: 22 Oct 2026</small>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <strong style="color: #f1f5f9;">Eldoret Highland Tailors</strong><br>
+                                    <small style="color: #94a3b8;">Mgr: Kipchumba R.</small><br>
+                                    <a href="https://wa.me/254711444555" target="_blank" style="color: #10b981; font-size: 0.82em; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                        <i class="fab fa-whatsapp"></i> 0711 444 555
+                                    </a>
+                                </td>
+                                <td style="padding: 14px 12px; font-weight: 700;">400 pcs<br><small style="color: #10b981;">Payout: Ksh 780k</small></td>
+                                <td style="padding: 14px 12px;">
+                                    <span class="badge badge-active"><i class="fas fa-check-circle"></i> Accepted</span>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <span style="color: #3b82f6; font-size: 0.85em;"><i class="fas fa-truck"></i> Courier In-Transit</span><br>
+                                    <small style="color: #94a3b8; font-family: monospace;">#ROLL-MED-4409</small>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <div style="font-weight: 600; color: #3b82f6; font-size: 0.85em;">Pattern Cutting Prep</div>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <span class="badge badge-pending">Cutting Audit Pending</span>
+                                </td>
+                                <td style="padding: 14px 12px;">
+                                    <button onclick="openQALogModal('#BATCH-AGK-02')" class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;">
+                                        <i class="fas fa-clipboard-check"></i> QA Audit
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: CREATE CONTRACT -->
+    <div id="modal-new-contract" class="admin-modal">
+        <div class="admin-modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 10px;">
+                <h3 style="margin: 0; color: #d4af37; font-family: 'Playfair Display', serif;">New Enterprise Master Contract</h3>
+                <button onclick="closeModals()" style="background: none; border: none; color: #fff; font-size: 1.3em; cursor: pointer;">&times;</button>
+            </div>
+            <form onsubmit="saveNewContract(event)">
+                <label>Client / Enterprise Name *</label>
+                <input type="text" id="contract-client" placeholder="e.g. Aga Khan University Hospital" required>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label>Industry Sector</label>
+                        <select id="contract-industry">
+                            <option value="Hospitality">Hospitality &amp; Resorts</option>
+                            <option value="Security">Security &amp; Tactical</option>
+                            <option value="Healthcare">Healthcare &amp; Hospital</option>
+                            <option value="Education">School / Academy</option>
+                            <option value="Corporate">Corporate &amp; Financial</option>
+                            <option value="Industrial">Industrial &amp; Logistics</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Total Units Ordered *</label>
+                        <input type="number" id="contract-units" placeholder="e.g. 2000" min="50" required oninput="calcContractMargin()">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label>Client Unit Rate (KSh) *</label>
+                        <input type="number" id="contract-gross-rate" placeholder="e.g. 2800" required oninput="calcContractMargin()">
+                    </div>
+                    <div>
+                        <label>Hub Payout Unit Rate (KSh) *</label>
+                        <input type="number" id="contract-hub-rate" placeholder="e.g. 2100" required oninput="calcContractMargin()">
+                    </div>
+                </div>
+
+                <div style="background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.25); border-radius: 8px; padding: 12px; margin-bottom: 15px;">
+                    <div style="font-size: 0.85em; color: #d4af37; font-weight: 700;">Projected Platform Margin:</div>
+                    <div style="font-size: 1.3em; font-weight: 800; color: #10b981;" id="contract-projected-margin">Ksh 0 (0% margin)</div>
+                </div>
+
+                <label>Target Delivery Date</label>
+                <input type="date" id="contract-delivery-date" required>
+
+                <button type="submit" class="btn-gold" style="width: 100%; padding: 12px; justify-content: center; font-size: 1em;">
+                    <i class="fas fa-save"></i> Save &amp; Initiate Contract
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: MANUAL BATCH SLICER & FACTORY ROUTER -->
+    <div id="modal-batch-slicer" class="admin-modal">
+        <div class="admin-modal-card" style="max-width: 850px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #334155; padding-bottom: 10px;">
+                <h3 style="margin: 0; color: #d4af37; font-family: 'Playfair Display', serif;"><i class="fas fa-hand-pointer"></i> Manual Batch Slicer &amp; Factory Router</h3>
+                <button onclick="closeModals()" style="background: none; border: none; color: #fff; font-size: 1.3em; cursor: pointer;">&times;</button>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3); border: 1px solid #334155; border-radius: 10px; padding: 12px 18px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <span style="font-size: 0.75em; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Contract:</span>
+                        <div id="slicer-contract-title" style="font-size: 1.1em; font-weight: 700; color: #f8fafc;">Serena Hotels &amp; Resorts</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75em; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Total Quantity:</span>
+                        <div id="slicer-total-contract-units" style="font-size: 1.1em; font-weight: 800; color: #d4af37;">1,500 pcs</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75em; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Allocated / Remaining:</span>
+                        <div id="slicer-remaining-badge" style="font-size: 1em; font-weight: 700; color: #10b981;">1,500 / 0 remaining</div>
+                    </div>
+                </div>
+
+                <p style="color: #94a3b8; font-size: 0.85em; margin-bottom: 12px;">
+                    <i class="fas fa-info-circle" style="color: #d4af37;"></i> Manually assign production quantities, fabric codes, and payout rates directly to verified factory hubs:
+                </p>
+
+                <!-- Batch Rows Container -->
+                <div id="manual-batch-rows" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
+                    <!-- Row 1 -->
+                    <div class="manual-slice-row" style="background: rgba(15,23,42,0.6); border: 1px solid #334155; border-radius: 10px; padding: 14px;">
+                        <div style="display: grid; grid-template-columns: 1.2fr 1fr 1.5fr 1fr 1fr auto; gap: 10px; align-items: end;">
+                            <div>
+                                <label style="font-size: 0.75em;">Batch Code</label>
+                                <input type="text" class="slice-code" value="#BATCH-SRN-01" style="margin: 0; padding: 8px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.75em;">Units</label>
+                                <input type="number" class="slice-units" value="500" min="10" oninput="updateSlicerTotals()" style="margin: 0; padding: 8px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.75em;">Assigned Factory Hub</label>
+                                <select class="slice-hub" style="margin: 0; padding: 8px;">
+                                    <option value="hub-1" selected>Nairobi Central Hub (1,200/wk)</option>
+                                    <option value="hub-2">Mombasa Coastal Workshop (500/wk)</option>
+                                    <option value="hub-3">Eldoret Highland Tailors (300/wk)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size: 0.75em;">Hub Payout/Unit</label>
+                                <input type="number" class="slice-payout" value="2000" oninput="updateSlicerTotals()" style="margin: 0; padding: 8px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.75em;">Deadline</label>
+                                <input type="date" class="slice-deadline" value="2026-10-18" style="margin: 0; padding: 8px;">
+                            </div>
+                            <button type="button" onclick="removeSliceRow(this)" style="background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); color: #ef4444; width: 34px; height: 34px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 8px;">
+                            <input type="text" class="slice-garment" placeholder="Garment Spec (e.g. 500 Chef Jackets - Poly/Cotton Twill)" style="margin: 0; padding: 6px 10px; font-size: 0.82em;">
+                            <input type="text" class="slice-fabric" placeholder="Fabric Roll Code (e.g. ROLL-TW-884)" style="margin: 0; padding: 6px 10px; font-size: 0.82em;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <button type="button" onclick="addManualBatchRow()" class="btn-outline" style="font-size: 0.85em;">
+                        <i class="fas fa-plus"></i> Add Another Factory Batch Row
+                    </button>
+
+                    <div style="text-align: right; font-size: 0.88em;">
+                        <span style="color: #94a3b8;">Total Hub Payouts: </span>
+                        <strong style="color: #10b981;" id="slicer-total-payouts">Ksh 3,000,000</strong>
+                    </div>
+                </div>
+
+                <button onclick="executeManualBatchDispatch()" class="btn-gold" style="width: 100%; padding: 14px; justify-content: center; font-size: 1em;">
+                    <i class="fas fa-paper-plane"></i> Dispatch Manual Batches to Selected Factories
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: QA AUDIT LOG -->
+    <div id="modal-qa-log" class="admin-modal">
+        <div class="admin-modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 10px;">
+                <h3 style="margin: 0; color: #d4af37; font-family: 'Playfair Display', serif;"><i class="fas fa-clipboard-check"></i> Record QA Audit Log</h3>
+                <button onclick="closeModals()" style="background: none; border: none; color: #fff; font-size: 1.3em; cursor: pointer;">&times;</button>
+            </div>
+            <div>
+                <p style="color: #cbd5e1; font-size: 0.9em; margin-bottom: 15px;" id="qa-batch-label">
+                    Auditing <strong id="qa-batch-code">#BATCH-SRN-01</strong>
+                </p>
+
+                <label>Stitch Density Audit (10–12 SPI Standard)</label>
+                <select id="qa-spi">
+                    <option value="Pass">✅ Passed (11 SPI Consistent)</option>
+                    <option value="Warning">⚠️ Borderline (9–10 SPI - Caution Issued)</option>
+                    <option value="Fail">❌ Failed (Under 8 SPI - Rework Required)</option>
+                </select>
+
+                <label>CAD Pattern Seam Tolerances (+/- 0.5cm)</label>
+                <select id="qa-seam">
+                    <option value="Pass">✅ Passed (Accurate to CAD Tech-Pack)</option>
+                    <option value="Fail">❌ Failed (Dimensional Variance)</option>
+                </select>
+
+                <label>Logo Embroidery &amp; Branding Alignment</label>
+                <select id="qa-embroidery">
+                    <option value="Pass">✅ Passed (High Density Crest Positioned Exact)</option>
+                    <option value="Fail">❌ Failed (Misaligned Crest)</option>
+                </select>
+
+                <label>Auditing Officer Notes</label>
+                <textarea id="qa-notes" rows="2" placeholder="Quality Lead observations and sign-off remarks..."></textarea>
+
+                <button onclick="submitQALog()" class="btn-gold" style="width: 100%; padding: 12px; justify-content: center; font-size: 1em; margin-top: 10px;">
+                    <i class="fas fa-stamp"></i> Sign &amp; Approve Milestone Payout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        let sb = null;
+        let ALL_CONTRACTS = [];
+        let ALL_HUBS = [];
+        let ALL_BATCHES = [];
+
+        let currentContractId = null;
+        let currentContractClient = "Serena Hotels";
+        let currentContractTotalUnits = 1500;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof APP_CONFIG !== 'undefined' && typeof supabase !== 'undefined') {
+                sb = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.serviceRoleKey || APP_CONFIG.supabaseKey);
+            }
+            await loadEnterpriseData();
+            setupEnterpriseRealtime();
+        });
+
+        async function loadEnterpriseData() {
+            if (!sb) return;
+
+            try {
+                // 1. Fetch Contracts
+                const { data: contracts } = await sb
+                    .from('corporate_contracts')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                ALL_CONTRACTS = contracts || [];
+
+                // 2. Fetch Hubs
+                const { data: hubs } = await sb
+                    .from('tailor_hub_capacities')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                ALL_HUBS = hubs || [];
+
+                // 3. Fetch Batches
+                const { data: batches } = await sb
+                    .from('corporate_batches')
+                    .select('*, tailor_hub_capacities(*), corporate_contracts(client_name)')
+                    .order('created_at', { ascending: false });
+
+                ALL_BATCHES = batches || [];
+
+                renderMetrics();
+                renderContractsTable();
+                renderHubsTable();
+                renderBatchesTable();
+
+            } catch (err) {
+                console.error("Failed to load enterprise data:", err);
+            }
+        }
+
+        function setupEnterpriseRealtime() {
+            if (!sb) return;
+            sb.channel('realtime_enterprise_superadmin')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'corporate_contracts' }, () => loadEnterpriseData())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'tailor_hub_capacities' }, () => loadEnterpriseData())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'corporate_batches' }, () => loadEnterpriseData())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'batch_qa_logs' }, () => loadEnterpriseData())
+                .subscribe();
+        }
+
+        function renderMetrics() {
+            let pipelineVal = 0;
+            let unitsInProd = 0;
+            let verifiedCount = 0;
+            let totalMargin = 0;
+
+            ALL_CONTRACTS.forEach(c => {
+                pipelineVal += parseFloat(c.gross_contract_value || 0);
+                totalMargin += parseFloat(c.platform_margin_amount || 0);
+            });
+
+            ALL_BATCHES.forEach(b => {
+                unitsInProd += parseInt(b.units_count || 0);
+            });
+
+            verifiedCount = ALL_HUBS.filter(h => h.status === 'verified').length;
+
+            document.getElementById('metric-pipeline-val').textContent = `Ksh ${Math.round(pipelineVal).toLocaleString()}`;
+            document.getElementById('metric-units-prod').textContent = `${unitsInProd.toLocaleString()} pcs`;
+            document.getElementById('metric-hubs-count').textContent = `${verifiedCount} Factories`;
+            document.getElementById('metric-margin-val').textContent = `Ksh ${Math.round(totalMargin).toLocaleString()}`;
+        }
+
+        function renderContractsTable() {
+            const tbody = document.getElementById('contracts-table-body');
+            if (!tbody) return;
+
+            if (ALL_CONTRACTS.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px; color:#64748b;">No corporate contracts found. Click '+ New Corporate Contract' or submit via Landing page.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = ALL_CONTRACTS.map(c => {
+                const badgeClass = c.status === 'in_production' ? 'badge-active' : c.status === 'quoting' ? 'badge-quoting' : 'badge-pending';
+                return `
+                    <tr>
+                        <td style="padding: 14px 12px;">
+                            <strong style="color: #f1f5f9; font-size: 1.05em;">${escapeHtml(c.client_name)}</strong><br>
+                            <small style="color: #94a3b8;">${escapeHtml(c.contact_person || '')} | ${escapeHtml(c.contact_phone || '')}</small>
+                        </td>
+                        <td style="padding: 14px 12px;"><span style="color: #d4af37; font-weight: 600;">${escapeHtml(c.industry || 'Corporate')}</span></td>
+                        <td style="padding: 14px 12px; font-weight: 700;">${(c.total_units || 0).toLocaleString()} units</td>
+                        <td style="padding: 14px 12px; font-weight: 700; color: #f8fafc;">Ksh ${Math.round(c.gross_contract_value || 0).toLocaleString()}</td>
+                        <td style="padding: 14px 12px; color: #10b981; font-weight: 700;">Ksh ${Math.round(c.platform_margin_amount || 0).toLocaleString()} <small>(${c.platform_margin_rate || 25}%)</small></td>
+                        <td style="padding: 14px 12px;"><span class="badge ${badgeClass}"><i class="fas fa-circle-notch fa-spin"></i> ${c.status}</span></td>
+                        <td style="padding: 14px 12px;">${c.target_delivery_date || 'TBD'}</td>
+                        <td style="padding: 14px 12px;">
+                            <button onclick="openBatchSlicerModal('${c.id}')" class="btn-gold" style="padding: 5px 12px; font-size: 0.82em;">
+                                <i class="fas fa-scissors"></i> Slice &amp; Dispatch
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderHubsTable() {
+            const tbody = document.getElementById('hubs-table-body');
+            if (!tbody) return;
+
+            if (ALL_HUBS.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px; color:#64748b;">No manufacturing hubs found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = ALL_HUBS.map(h => {
+                const isVerified = h.status === 'verified';
+                const badge = isVerified 
+                    ? `<span class="badge badge-active"><i class="fas fa-circle-check"></i> ${h.capacity_tier ? h.capacity_tier.toUpperCase() : 'VERIFIED'}</span>` 
+                    : `<span class="badge badge-quoting"><i class="fas fa-clock"></i> Audit Pending</span>`;
+
+                const actionBtn = isVerified 
+                    ? `<button class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;" onclick="alert('Hub is active &amp; ready to receive sliced batch allocations.')"><i class="fas fa-check"></i> Verified</button>`
+                    : `<button onclick="approveHub('${h.id}')" class="btn-gold" style="padding: 4px 10px; font-size: 0.8em;"><i class="fas fa-check"></i> Approve Hub</button>`;
+
+                return `
+                    <tr>
+                        <td style="padding: 14px 12px;">
+                            <strong style="color: #f1f5f9;">${escapeHtml(h.workshop_name)}</strong><br>
+                            <small style="color: #64748b;">Mgr: ${escapeHtml(h.manager_name)} (${escapeHtml(h.phone)})</small>
+                        </td>
+                        <td style="padding: 14px 12px;">${escapeHtml(h.county || '')} (${escapeHtml(h.town || '')})</td>
+                        <td style="padding: 14px 12px;">${h.industrial_machine_count || 0} Industrial</td>
+                        <td style="padding: 14px 12px;">${h.active_tailor_count || 0} Tailors</td>
+                        <td style="padding: 14px 12px; font-weight: 700; color: #3b82f6;">${(h.weekly_capacity_units || 0).toLocaleString()} units/wk</td>
+                        <td style="padding: 14px 12px;"><small>${(h.specializations || []).join(', ')}</small></td>
+                        <td style="padding: 14px 12px;">${badge}</td>
+                        <td style="padding: 14px 12px;">${actionBtn}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        let CURRENT_BATCH_FILTER = 'all';
+
+        function setBatchStatusFilter(filter, btn) {
+            CURRENT_BATCH_FILTER = filter;
+            document.querySelectorAll('#batch-filter-pills button').forEach(b => {
+                b.style.opacity = '0.6';
+                b.style.transform = 'scale(1)';
+            });
+            if (btn) {
+                btn.style.opacity = '1';
+                btn.style.transform = 'scale(1.04)';
+            }
+            renderBatchesTable();
+        }
+
+        function filterBatchesSearch() {
+            renderBatchesTable();
+        }
+
+        async function reassignBatchHub(batchId) {
+            if (!sb) return;
+            const verifiedHubs = ALL_HUBS.filter(h => h.status === 'verified');
+            if (verifiedHubs.length === 0) {
+                alert("No verified manufacturing hubs available. Please verify hubs first.");
+                return;
+            }
+            const hubOptions = verifiedHubs.map((h, i) => `${i + 1}. ${h.workshop_name} (${h.manager_name} - ${h.phone})`).join('\n');
+            const choice = prompt(`Select Factory Hub to allocate this batch:\n\n${hubOptions}\n\nEnter factory number (1-${verifiedHubs.length}):`);
+            if (!choice) return;
+            const idx = parseInt(choice) - 1;
+            if (isNaN(idx) || idx < 0 || idx >= verifiedHubs.length) {
+                alert("Invalid selection.");
+                return;
+            }
+            const chosenHub = verifiedHubs[idx];
+            try {
+                const { error } = await sb.from('corporate_batches').update({
+                    assigned_hub_id: chosenHub.id,
+                    status: 'open'
+                }).eq('id', batchId);
+                if (error) throw error;
+                alert(`✅ Batch allocated to ${chosenHub.workshop_name}! The workshop has been notified.`);
+                await loadEnterpriseData();
+            } catch(err) {
+                alert("Error allocating batch: " + err.message);
+            }
+        }
+
+        function renderBatchesTable() {
+            const tbody = document.getElementById('batches-table-body');
+            if (!tbody) return;
+
+            // Update Counts on Filter Pills
+            const countAll = ALL_BATCHES.length;
+            const countClaimed = ALL_BATCHES.filter(b => b.status === 'claimed').length;
+            const countPending = ALL_BATCHES.filter(b => b.status === 'open' && b.assigned_hub_id).length;
+            const countDeclined = ALL_BATCHES.filter(b => b.status === 'open' && !b.assigned_hub_id).length;
+            const countProd = ALL_BATCHES.filter(b => ['fabric_dispatched', 'in_production', 'qa_pending', 'qa_passed'].includes(b.status)).length;
+
+            if (document.getElementById('count-batch-all')) document.getElementById('count-batch-all').textContent = countAll;
+            if (document.getElementById('count-batch-claimed')) document.getElementById('count-batch-claimed').textContent = countClaimed;
+            if (document.getElementById('count-batch-pending')) document.getElementById('count-batch-pending').textContent = countPending;
+            if (document.getElementById('count-batch-declined')) document.getElementById('count-batch-declined').textContent = countDeclined;
+            if (document.getElementById('count-batch-production')) document.getElementById('count-batch-production').textContent = countProd;
+
+            // Filter
+            const searchInput = document.getElementById('batch-search-input');
+            const searchVal = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+            let filtered = ALL_BATCHES.filter(b => {
+                if (CURRENT_BATCH_FILTER === 'claimed') return b.status === 'claimed';
+                if (CURRENT_BATCH_FILTER === 'pending') return b.status === 'open' && b.assigned_hub_id;
+                if (CURRENT_BATCH_FILTER === 'declined') return b.status === 'open' && !b.assigned_hub_id;
+                if (CURRENT_BATCH_FILTER === 'production') return ['fabric_dispatched', 'in_production', 'qa_pending', 'qa_passed'].includes(b.status);
+                return true;
+            });
+
+            if (searchVal) {
+                filtered = filtered.filter(b => {
+                    const hubName = (b.tailor_hub_capacities?.workshop_name || '').toLowerCase();
+                    const code = (b.batch_code || '').toLowerCase();
+                    const garment = (b.garment_title || '').toLowerCase();
+                    return hubName.includes(searchVal) || code.includes(searchVal) || garment.includes(searchVal);
+                });
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px; color:#64748b;">No batches found for this filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(b => {
+                const hub = b.tailor_hub_capacities || {};
+                const pct = b.progress_percentage || 0;
+                const completed = b.completed_units || 0;
+
+                const phoneClean = (hub.phone || '').replace(/[^0-9]/g, '');
+                const waPhone = phoneClean.startsWith('0') ? '254' + phoneClean.slice(1) : phoneClean;
+
+                // Status Badge & Metadata
+                let statusBadge = '';
+                if (b.status === 'claimed') {
+                    statusBadge = `
+                        <span class="badge" style="background: rgba(16,185,129,0.2); color: #10b981; border: 1px solid #10b981; font-weight: 800;">
+                            <i class="fas fa-check-circle"></i> ACCEPTED
+                        </span>
+                        <div style="color: #6ee7b7; font-size: 0.76em; margin-top: 3px; font-weight: 600;">
+                            Capacity Locked ${b.claimed_at ? '✓ ' + new Date(b.claimed_at).toLocaleDateString() : ''}
+                        </div>
+                    `;
+                } else if (b.status === 'open' && b.assigned_hub_id) {
+                    statusBadge = `
+                        <span class="badge" style="background: rgba(245,158,11,0.2); color: #f59e0b; border: 1px solid #f59e0b; font-weight: 800;">
+                            <i class="fas fa-clock fa-spin"></i> PENDING ACCEPTANCE
+                        </span>
+                        <div style="color: #fcd34d; font-size: 0.76em; margin-top: 3px;">
+                            Waiting for workshop response
+                        </div>
+                    `;
+                } else if (b.status === 'open' && !b.assigned_hub_id) {
+                    statusBadge = `
+                        <span class="badge" style="background: rgba(239,68,68,0.2); color: #ef4444; border: 1px solid #ef4444; font-weight: 800;">
+                            <i class="fas fa-triangle-exclamation"></i> DECLINED / UNASSIGNED
+                        </span>
+                        <div style="color: #fca5a5; font-size: 0.76em; margin-top: 3px;">
+                            In open pool - ready to route
+                        </div>
+                    `;
+                } else if (b.status === 'fabric_dispatched') {
+                    statusBadge = `
+                        <span class="badge" style="background: rgba(14,165,233,0.2); color: #0ea5e9; border: 1px solid #0ea5e9; font-weight: 800;">
+                            <i class="fas fa-truck-fast"></i> FABRIC DISPATCHED
+                        </span>
+                    `;
+                } else if (b.status === 'in_production') {
+                    statusBadge = `
+                        <span class="badge" style="background: rgba(59,130,246,0.2); color: #3b82f6; border: 1px solid #3b82f6; font-weight: 800;">
+                            <i class="fas fa-industry"></i> IN PRODUCTION
+                        </span>
+                    `;
+                } else if (b.status === 'qa_pending') {
+                    statusBadge = `
+                        <span class="badge" style="background: rgba(168,85,247,0.2); color: #a855f7; border: 1px solid #a855f7; font-weight: 800;">
+                            <i class="fas fa-clipboard-question"></i> QA AUDIT PENDING
+                        </span>
+                    `;
+                } else {
+                    statusBadge = `<span class="badge badge-active">${b.status}</span>`;
+                }
+
+                // Action Buttons
+                let actionBtn = `
+                    <button onclick="openQALogModal('${b.id}')" class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;">
+                        <i class="fas fa-clipboard-check"></i> QA Audit
+                    </button>
+                `;
+
+                if (!b.assigned_hub_id) {
+                    actionBtn = `
+                        <button onclick="reassignBatchHub('${b.id}')" class="btn-gold" style="padding: 4px 10px; font-size: 0.8em; white-space: nowrap;">
+                            <i class="fas fa-arrows-rotate"></i> Assign Factory
+                        </button>
+                    `;
+                }
+
+                return `
+                    <tr>
+                        <td style="padding: 14px 12px;">
+                            <strong style="color: #d4af37; font-family: monospace; font-size: 1.05em;">${escapeHtml(b.batch_code)}</strong><br>
+                            <span style="color: #f1f5f9; font-size: 0.9em; font-weight: 600;">${escapeHtml(b.garment_title || 'Garments')}</span><br>
+                            <small style="color: #64748b;">Due: ${b.production_deadline || 'TBD'}</small>
+                        </td>
+                        <td style="padding: 14px 12px;">
+                            ${b.assigned_hub_id ? `
+                                <strong style="color: #f1f5f9;">${escapeHtml(hub.workshop_name || 'Assigned Factory')}</strong><br>
+                                <small style="color: #94a3b8;">Mgr: ${escapeHtml(hub.manager_name || 'N/A')}</small><br>
+                                ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${encodeURIComponent('Hello ' + (hub.manager_name || 'Partner') + ', regarding corporate batch ' + b.batch_code + ' on Tailors Platform:')}" target="_blank" style="color: #10b981; font-size: 0.82em; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 600;"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a>` : ''}
+                            ` : `
+                                <span style="color: #ef4444; font-weight: 700;"><i class="fas fa-circle-xmark"></i> Unassigned</span><br>
+                                <small style="color: #94a3b8;">Awaiting Hub Allocation</small>
+                            `}
+                        </td>
+                        <td style="padding: 14px 12px; font-weight: 700;">
+                            ${b.units_count} pcs<br>
+                            <small style="color: #10b981; font-weight: 700;">Payout: Ksh ${Math.round(b.total_hub_payout || 0).toLocaleString()}</small>
+                        </td>
+                        <td style="padding: 14px 12px;">
+                            ${statusBadge}
+                        </td>
+                        <td style="padding: 14px 12px;">
+                            <span style="color: #10b981; font-weight: 600; font-size: 0.85em;"><i class="fas fa-barcode"></i> ${b.fabric_roll_code || 'Pending Dispatch'}</span>
+                        </td>
+                        <td style="padding: 14px 12px;">
+                            <div style="font-weight: 700; color: #f1f5f9; font-size: 0.9em;">${completed} / ${b.units_count} pcs (${pct}%)</div>
+                            <div class="progress-bar-wrap" style="width: 110px; margin: 4px 0 0;">
+                                <div class="progress-bar-fill" style="width: ${pct}%;"></div>
+                            </div>
+                        </td>
+                        <td style="padding: 14px 12px;">
+                            <span class="badge badge-active">${b.payout_status || 'escrow_locked'}</span>
+                        </td>
+                        <td style="padding: 14px 12px;">
+                            ${actionBtn}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function switchEnterpriseTab(tabName, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.getElementById('tab-contracts').style.display = 'none';
+            document.getElementById('tab-hubs').style.display = 'none';
+            document.getElementById('tab-batches').style.display = 'none';
+
+            document.getElementById(`tab-${tabName}`).style.display = 'block';
+        }
+
+        function openNewContractModal() {
+            document.getElementById('modal-new-contract').classList.add('active');
+        }
+
+        function openBatchSlicerModal(contractId) {
+            const c = ALL_CONTRACTS.find(x => x.id === contractId);
+            if (!c) return;
+
+            currentContractId = contractId;
+            currentContractClient = c.client_name;
+            currentContractTotalUnits = c.total_units || 0;
+
+            document.getElementById('slicer-contract-title').textContent = c.client_name;
+            document.getElementById('slicer-total-contract-units').textContent = `${(c.total_units || 0).toLocaleString()} pcs`;
+            
+            // Clean client prefix (e.g. SER for Serena)
+            const cleanPrefix = (c.client_name || 'CORP').replace(/[^A-Za-z0-9]/g, '').substring(0, 3).toUpperCase() || 'CORP';
+            const uniqueCode1 = `#BATCH-${cleanPrefix}-${Math.floor(100 + Math.random() * 900)}`;
+
+            const container = document.getElementById('manual-batch-rows');
+            const defaultUnits = Math.min(500, c.total_units || 500);
+            const defaultDeadline = new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0];
+
+            const optionsHtml = ALL_HUBS.map(h => 
+                `<option value="${h.id}">${escapeHtml(h.workshop_name)} (${(h.weekly_capacity_units || 0).toLocaleString()}/wk)</option>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="manual-slice-row" style="background: rgba(15,23,42,0.6); border: 1px solid #334155; border-radius: 10px; padding: 14px;">
+                    <div style="display: grid; grid-template-columns: 1.2fr 1fr 1.5fr 1fr 1fr auto; gap: 10px; align-items: end;">
+                        <div>
+                            <label style="font-size: 0.75em;">Batch Code</label>
+                            <input type="text" class="slice-code" value="${uniqueCode1}" style="margin: 0; padding: 8px;">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.75em;">Units</label>
+                            <input type="number" class="slice-units" value="${defaultUnits}" min="10" oninput="updateSlicerTotals()" style="margin: 0; padding: 8px;">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.75em;">Assigned Factory Hub</label>
+                            <select class="slice-hub" style="margin: 0; padding: 8px;">
+                                ${optionsHtml || '<option value="">No verified hubs available</option>'}
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.75em;">Hub Payout/Unit</label>
+                            <input type="number" class="slice-payout" value="2000" oninput="updateSlicerTotals()" style="margin: 0; padding: 8px;">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.75em;">Deadline</label>
+                            <input type="date" class="slice-deadline" value="${defaultDeadline}" style="margin: 0; padding: 8px;">
+                        </div>
+                        <button type="button" onclick="removeSliceRow(this)" style="background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); color: #ef4444; width: 34px; height: 34px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 8px;">
+                        <input type="text" class="slice-garment" placeholder="Garment Spec (e.g. 500 Chef Jackets - Poly/Cotton Twill)" style="margin: 0; padding: 6px 10px; font-size: 0.82em;">
+                        <input type="text" class="slice-fabric" placeholder="Fabric Roll Code (e.g. ROLL-TW-884)" style="margin: 0; padding: 6px 10px; font-size: 0.82em;">
+                    </div>
+                </div>
+            `;
+            
+            updateSlicerTotals();
+            document.getElementById('modal-batch-slicer').classList.add('active');
+        }
+
+        function addManualBatchRow() {
+            const container = document.getElementById('manual-batch-rows');
+            const rowCount = container.querySelectorAll('.manual-slice-row').length + 1;
+            const cleanPrefix = (currentContractClient || 'CORP').replace(/[^A-Za-z0-9]/g, '').substring(0, 3).toUpperCase() || 'CORP';
+            const uniqueCode = `#BATCH-${cleanPrefix}-${Math.floor(100 + Math.random() * 900)}${rowCount}`;
+            const defaultDeadline = new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0];
+
+            const row = document.createElement('div');
+            row.className = 'manual-slice-row';
+            row.style = 'background: rgba(15,23,42,0.6); border: 1px solid #334155; border-radius: 10px; padding: 14px;';
+            
+            const optionsHtml = ALL_HUBS.map(h => 
+                `<option value="${h.id}">${escapeHtml(h.workshop_name)} (${(h.weekly_capacity_units || 0).toLocaleString()}/wk)</option>`
+            ).join('');
+
+            row.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1.2fr 1fr 1.5fr 1fr 1fr auto; gap: 10px; align-items: end;">
+                    <div>
+                        <label style="font-size: 0.75em;">Batch Code</label>
+                        <input type="text" class="slice-code" value="${uniqueCode}" style="margin: 0; padding: 8px;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.75em;">Units</label>
+                        <input type="number" class="slice-units" value="500" min="10" oninput="updateSlicerTotals()" style="margin: 0; padding: 8px;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.75em;">Assigned Factory Hub</label>
+                        <select class="slice-hub" style="margin: 0; padding: 8px;">
+                            ${optionsHtml}
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.75em;">Hub Payout/Unit</label>
+                        <input type="number" class="slice-payout" value="2000" oninput="updateSlicerTotals()" style="margin: 0; padding: 8px;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.75em;">Deadline</label>
+                        <input type="date" class="slice-deadline" value="${defaultDeadline}" style="margin: 0; padding: 8px;">
+                    </div>
+                    <button type="button" onclick="removeSliceRow(this)" style="background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); color: #ef4444; width: 34px; height: 34px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 8px;">
+                    <input type="text" class="slice-garment" placeholder="Garment Spec (e.g. 500 Chef Jackets)" style="margin: 0; padding: 6px 10px; font-size: 0.82em;">
+                    <input type="text" class="slice-fabric" placeholder="Fabric Roll Code (e.g. ROLL-TW-885)" style="margin: 0; padding: 6px 10px; font-size: 0.82em;">
+                </div>
+            `;
+            container.appendChild(row);
+            updateSlicerTotals();
+        }
+
+        function removeSliceRow(btn) {
+            const container = document.getElementById('manual-batch-rows');
+            if (container.querySelectorAll('.manual-slice-row').length > 1) {
+                btn.closest('.manual-slice-row').remove();
+                updateSlicerTotals();
+            } else {
+                alert("At least one batch row is required.");
+            }
+        }
+
+        function updateSlicerTotals() {
+            let allocated = 0;
+            let totalPayout = 0;
+
+            document.querySelectorAll('.manual-slice-row').forEach(row => {
+                const units = parseInt(row.querySelector('.slice-units')?.value) || 0;
+                const payout = parseFloat(row.querySelector('.slice-payout')?.value) || 0;
+                allocated += units;
+                totalPayout += (units * payout);
+            });
+
+            const remaining = currentContractTotalUnits - allocated;
+            const badge = document.getElementById('slicer-remaining-badge');
+            if (remaining === 0) {
+                badge.style.color = '#10b981';
+                badge.textContent = `${allocated.toLocaleString()} / 0 remaining (100% Allocated)`;
+            } else if (remaining > 0) {
+                badge.style.color = '#f59e0b';
+                badge.textContent = `${allocated.toLocaleString()} / ${remaining.toLocaleString()} pcs remaining`;
+            } else {
+                badge.style.color = '#ef4444';
+                badge.textContent = `${allocated.toLocaleString()} / Over-allocated by ${Math.abs(remaining)} pcs`;
+            }
+
+            document.getElementById('slicer-total-payouts').textContent = `Ksh ${totalPayout.toLocaleString()}`;
+        }
+
+        async function executeManualBatchDispatch() {
+            if (!sb || !currentContractId) {
+                alert("Please select a contract first.");
+                return;
+            }
+
+            const rows = document.querySelectorAll('.manual-slice-row');
+            const batchesToInsert = [];
+
+            rows.forEach(r => {
+                const units = parseInt(r.querySelector('.slice-units')?.value) || 0;
+                const payoutPerUnit = parseFloat(r.querySelector('.slice-payout')?.value) || 0;
+                const hubId = r.querySelector('.slice-hub')?.value || null;
+                const code = r.querySelector('.slice-code')?.value.trim();
+                const deadline = r.querySelector('.slice-deadline')?.value;
+                const garment = r.querySelector('.slice-garment')?.value.trim() || 'Custom Garments';
+                const fabric = r.querySelector('.slice-fabric')?.value.trim() || 'ROLL-STD';
+
+                batchesToInsert.push({
+                    contract_id: currentContractId,
+                    batch_code: code,
+                    assigned_hub_id: hubId,
+                    garment_title: garment,
+                    units_count: units,
+                    hub_unit_payout: payoutPerUnit,
+                    total_hub_payout: units * payoutPerUnit,
+                    fabric_roll_code: fabric,
+                    fabric_dispatched_at: new Date().toISOString(),
+                    production_deadline: deadline || new Date(Date.now() + 14*86400000).toISOString().split('T')[0],
+                    progress_percentage: 0,
+                    completed_units: 0,
+                    status: 'fabric_dispatched',
+                    payout_status: 'escrow_locked'
+                });
+            });
+
+            try {
+                const { data: insertedBatches, error: batchErr } = await sb
+                    .from('corporate_batches')
+                    .insert(batchesToInsert)
+                    .select();
+
+                if (batchErr) throw batchErr;
+
+                // Update Contract Status
+                await sb
+                    .from('corporate_contracts')
+                    .update({ status: 'in_production' })
+                    .eq('id', currentContractId);
+
+                // Dispatch Email / SMS Notifications to assigned hubs in background
+                batchesToInsert.forEach(async (b) => {
+                    try {
+                        await sb.functions.invoke('send-notification', {
+                            body: {
+                                table: 'corporate_batches',
+                                type: 'INSERT',
+                                record: b
+                            }
+                        });
+                    } catch (notifErr) {
+                        console.warn("Batch dispatch notification notice:", notifErr);
+                    }
+                });
+
+                alert(`Success! ${batchesToInsert.length} batches dispatched in realtime to factory shops.\n\n📧 Workshop managers have been notified via email & dashboard.`);
+                closeModals();
+                await loadEnterpriseData();
+
+            } catch (err) {
+                console.error("Dispatch error:", err);
+                alert("Error dispatching batches: " + err.message);
+            }
+        }
+
+        let currentQABatchId = null;
+        function openQALogModal(batchId, batchCode) {
+            currentQABatchId = batchId;
+            document.getElementById('qa-batch-code').textContent = batchCode;
+            document.getElementById('modal-qa-log').classList.add('active');
+        }
+
+        async function submitQALog() {
+            if (!sb || !currentQABatchId) {
+                alert("No batch selected for QA.");
+                return;
+            }
+
+            const spi = document.getElementById('qa-spi').value;
+            const seam = document.getElementById('qa-seam').value;
+            const logo = document.getElementById('qa-embroidery').value;
+            const notes = document.getElementById('qa-notes').value.trim();
+
+            try {
+                const { error } = await sb
+                    .from('batch_qa_logs')
+                    .insert([{
+                        batch_id: currentQABatchId,
+                        auditor_name: 'Lead Quality Inspector',
+                        stage: 'in_line_stitching',
+                        stitch_density_spi: 11,
+                        seam_tolerance_result: seam === 'Pass' ? 'pass' : 'fail',
+                        branding_alignment_result: logo === 'Pass' ? 'pass' : 'fail',
+                        overall_verdict: (spi === 'Pass' && seam === 'Pass' && logo === 'Pass') ? 'passed' : 'failed_rework_required',
+                        notes: notes
+                    }]);
+
+                if (error) throw error;
+
+                // Update Batch Status
+                await sb
+                    .from('corporate_batches')
+                    .update({ status: 'qa_passed', payout_status: 'partial_released' })
+                    .eq('id', currentQABatchId);
+
+                alert("QA Inspection Log signed & payout milestone released to workshop!");
+                closeModals();
+                await loadEnterpriseData();
+
+            } catch (err) {
+                console.error("QA submit error:", err);
+                alert("Error submitting QA log: " + err.message);
+            }
+        }
+
+        async function approveHub(hubId) {
+            if (!sb) return;
+            const hub = ALL_HUBS.find(x => x.id === hubId);
+            const hubName = hub ? hub.workshop_name : 'Manufacturing Hub';
+            try {
+                const { error } = await sb
+                    .from('tailor_hub_capacities')
+                    .update({
+                        status: 'verified',
+                        capacity_tier: 'tier_2',
+                        verified_at: new Date().toISOString()
+                    })
+                    .eq('id', hubId);
+
+                if (error) throw error;
+
+                // Trigger Instant Email & SMS Notification to Workshop Owner
+                try {
+                    await sb.functions.invoke('send-notification', {
+                        body: {
+                            table: 'tailor_hub_capacities',
+                            type: 'UPDATE',
+                            record: { ...(hub || {}), id: hubId, status: 'verified', capacity_tier: 'tier_2' },
+                            old_record: { ...(hub || {}), id: hubId, status: 'audit_pending' }
+                        }
+                    });
+                } catch (notifErr) {
+                    console.warn("Hub approval email notification notice:", notifErr);
+                }
+
+                alert(`Hub '${hubName}' verified & approved in realtime!\n\n📧 An official Verification & Welcome email has been dispatched to the workshop manager.`);
+                await loadEnterpriseData();
+            } catch (err) {
+                console.error("Hub approve error:", err);
+                alert("Error approving hub: " + err.message);
+            }
+        }
+
+        async function saveNewContract(e) {
+            e.preventDefault();
+            if (!sb) return;
+
+            const client = document.getElementById('contract-client').value.trim();
+            const industry = document.getElementById('contract-industry').value;
+            const units = parseInt(document.getElementById('contract-units').value) || 100;
+            const grossRate = parseFloat(document.getElementById('contract-gross-rate').value) || 0;
+            const hubRate = parseFloat(document.getElementById('contract-hub-rate').value) || 0;
+            const deliveryDate = document.getElementById('contract-delivery-date').value;
+
+            const grossTotal = units * grossRate;
+            const hubTotal = units * hubRate;
+            const margin = grossTotal - hubTotal;
+            const marginPct = grossTotal > 0 ? ((margin / grossTotal) * 100).toFixed(1) : 25.0;
+
+            const payload = {
+                client_name: client,
+                contact_person: 'Corporate Procurement Office',
+                contact_email: 'procurement@client.co.ke',
+                contact_phone: '0700000000',
+                industry: industry,
+                title: `${units.toLocaleString()} Units - ${industry} Uniform Production`,
+                total_units: units,
+                client_unit_rate: grossRate,
+                hub_unit_rate: hubRate,
+                gross_contract_value: grossTotal,
+                platform_margin_rate: parseFloat(marginPct),
+                platform_margin_amount: margin,
+                target_delivery_date: deliveryDate,
+                status: 'quoting'
+            };
+
+            try {
+                const { error } = await sb
+                    .from('corporate_contracts')
+                    .insert([payload]);
+
+                if (error) throw error;
+                alert(`Contract for ${client} (${units} units) saved to Supabase in realtime!`);
+                closeModals();
+                await loadEnterpriseData();
+            } catch (err) {
+                console.error("Save contract error:", err);
+                alert("Error saving contract: " + err.message);
+            }
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.admin-modal').forEach(m => m.classList.remove('active'));
+        }
+
+        function calcContractMargin() {
+            const units = parseInt(document.getElementById('contract-units').value) || 0;
+            const grossRate = parseFloat(document.getElementById('contract-gross-rate').value) || 0;
+            const hubRate = parseFloat(document.getElementById('contract-hub-rate').value) || 0;
+
+            const totalGross = units * grossRate;
+            const totalHub = units * hubRate;
+            const margin = totalGross - totalHub;
+            const marginPct = totalGross > 0 ? ((margin / totalGross) * 100).toFixed(1) : 0;
+
+            document.getElementById('contract-projected-margin').textContent = `Ksh ${margin.toLocaleString()} (${marginPct}% platform margin)`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+            })[m]);
+        }
+    </script>
+</body>
+
+</html>
+

@@ -126,8 +126,112 @@ async function checkUnreadMessages() {
                 }
             }
         }
+
+        // Also check Enterprise Manufacturing Batches
+        await checkEnterpriseNotifications();
+
     } catch (err) {
         console.warn("Error checking unread messages:", err);
+    }
+}
+
+async function checkEnterpriseNotifications() {
+    if (typeof USER_PROFILE === 'undefined' || !USER_PROFILE || !window.supabaseClient) return;
+    try {
+        // 1. Resolve user's shop(s)
+        let shopIds = [];
+        if (USER_PROFILE.shop_id) {
+            shopIds.push(USER_PROFILE.shop_id);
+        }
+        if (USER_PROFILE.organization_id) {
+            const { data: shops } = await supabaseClient.from('shops').select('id').eq('organization_id', USER_PROFILE.organization_id);
+            if (shops) shops.forEach(s => { if (!shopIds.includes(s.id)) shopIds.push(s.id); });
+        }
+
+        if (shopIds.length === 0) return;
+
+        // 2. Fetch Hub record
+        const { data: hubs } = await supabaseClient
+            .from('tailor_hub_capacities')
+            .select('id, workshop_name, status')
+            .in('shop_id', shopIds);
+
+        if (!hubs || hubs.length === 0) return;
+        const verifiedHubIds = hubs.filter(h => h.status === 'verified').map(h => h.id);
+
+        if (verifiedHubIds.length === 0) return;
+
+        // 3. Fetch Open / Dispatched Batches
+        const { data: batches } = await supabaseClient
+            .from('corporate_batches')
+            .select('id, batch_code, garment_title, units_count, total_hub_payout, status, fabric_roll_code')
+            .in('assigned_hub_id', verifiedHubIds)
+            .in('status', ['open', 'fabric_dispatched']);
+
+        const quickBatchBtn = document.getElementById('quick-batch-btn');
+        const mainContent = document.querySelector('.main-content');
+
+        if (batches && batches.length > 0) {
+            // Update quick action button badge
+            if (quickBatchBtn && !quickBatchBtn.querySelector('.batch-notif-badge')) {
+                const badge = document.createElement('span');
+                badge.className = 'batch-notif-badge';
+                badge.style.cssText = 'background:#ef4444; color:#ffffff; font-size:0.75em; padding:1px 6px; border-radius:10px; margin-left:6px; font-weight:800; animation:pulse 2s infinite; vertical-align:middle;';
+                badge.textContent = `${batches.length} NEW`;
+                quickBatchBtn.appendChild(badge);
+            }
+
+            // Render top alert banner if on admin-dashboard.html
+            if (mainContent && !document.getElementById('enterprise-batch-alert')) {
+                const b = batches[0];
+                const safeCode = (typeof escapeHtml === 'function') ? escapeHtml(b.batch_code) : (b.batch_code || '');
+                const safeTitle = (typeof escapeHtml === 'function') ? escapeHtml(b.garment_title || 'Garments') : (b.garment_title || 'Garments');
+                const banner = document.createElement('div');
+                banner.id = 'enterprise-batch-alert';
+                banner.style.cssText = 'background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(15,23,42,0.95)); border: 1px solid #d4af37; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 15px; box-shadow: 0 4px 20px rgba(212,175,55,0.2); animation: pulse 2s infinite;';
+                banner.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="background: #d4af37; color: #0f172a; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2em; flex-shrink: 0;">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: #d4af37; font-size: 1.05em;">🧵 New Corporate Production Batch Assigned!</div>
+                            <div style="color: #cbd5e1; font-size: 0.88em; margin-top: 2px;">
+                                <strong>${safeCode}</strong> (${safeTitle} - ${b.units_count} pcs | Payout: <strong style="color:#10b981;">Ksh ${Math.round(b.total_hub_payout || 0).toLocaleString()}</strong>) is assigned to your workshop.
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/views/manager/enterprise-batches.html" style="background: #d4af37; color: #0f172a; font-weight: 800; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-size: 0.88em; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.3);">
+                        View &amp; Accept Batch →
+                    </a>
+                `;
+                const header = mainContent.querySelector('header');
+                if (header && header.nextSibling) {
+                    mainContent.insertBefore(banner, header.nextSibling);
+                } else {
+                    mainContent.prepend(banner);
+                }
+            }
+
+            // Browser Notification
+            if ('Notification' in window && Notification.permission === 'granted') {
+                const lastNotifiedBatch = localStorage.getItem('last_notified_batch_' + USER_PROFILE.id);
+                if (lastNotifiedBatch !== batches[0].id) {
+                    localStorage.setItem('last_notified_batch_' + USER_PROFILE.id, batches[0].id);
+                    new Notification('New Corporate Batch Assigned! | Tailors.co.ke', {
+                        body: `${batches[0].units_count} pcs (${batches[0].garment_title || 'Uniforms'}) allocated to your workshop. Click to accept.`,
+                        icon: '/icon-192.png'
+                    });
+                }
+            }
+        } else {
+            const bBadge = batchLink?.querySelector('.batch-notif-badge');
+            if (bBadge) bBadge.remove();
+            const bBanner = document.getElementById('enterprise-batch-alert');
+            if (bBanner) bBanner.remove();
+        }
+    } catch (e) {
+        console.warn("Enterprise notification check error:", e);
     }
 }
 

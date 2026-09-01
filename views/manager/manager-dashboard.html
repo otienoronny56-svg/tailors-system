@@ -18,7 +18,7 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788262162148"></script>
+    <script src="/js/core/offline-store.js?v=1788281444057"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -86,14 +86,14 @@
             </div>
 
             <p id="user-info">Logged in as: Owner</p>
-                        <nav>
-                <a href="../../views/admin/admin-dashboard.html" id="nav-dashboard" ><i class="fas fa-crown" style="margin-right: 8px;"></i> Admin Dashboard</a>
+            <nav>
+                <a href="../../views/admin/admin-dashboard.html" id="nav-dashboard"><i class="fas fa-crown" style="margin-right: 8px;"></i> Admin Dashboard</a>
                 
                 <a href="../../views/admin/admin-orders.html" id="nav-orders"><i class="fas fa-folder-open" style="margin-right: 8px;"></i> Global Orders</a>
                 
                 <div class="sidebar-dropdown">
                     <button class="dropdown-trigger" onclick="toggleSidebarDropdown(this)">
-                        <span><i class="fas fa-address-book" style="margin-right: 8px;"></i> Clients & Inbox</span>
+                        <span><i class="fas fa-address-book" style="margin-right: 8px;"></i> Clients &amp; Inbox</span>
                         <i class="fas fa-chevron-down dropdown-arrow"></i>
                     </button>
                     <div class="dropdown-content">
@@ -104,7 +104,7 @@
 
                 <div class="sidebar-dropdown">
                     <button class="dropdown-trigger" onclick="toggleSidebarDropdown(this)">
-                        <span><i class="fas fa-boxes-stacked" style="margin-right: 8px;"></i> Products & Stock</span>
+                        <span><i class="fas fa-boxes-stacked" style="margin-right: 8px;"></i> Products &amp; Stock</span>
                         <i class="fas fa-chevron-down dropdown-arrow"></i>
                     </button>
                     <div class="dropdown-content">
@@ -115,17 +115,19 @@
 
                 <div class="sidebar-dropdown">
                     <button class="dropdown-trigger" onclick="toggleSidebarDropdown(this)">
-                        <span><i class="fas fa-wallet" style="margin-right: 8px;"></i> Finance & Analytics</span>
+                        <span><i class="fas fa-wallet" style="margin-right: 8px;"></i> Finance &amp; Analytics</span>
                         <i class="fas fa-chevron-down dropdown-arrow"></i>
                     </button>
                     <div class="dropdown-content">
                         <a href="../../views/admin/financial-overview.html" id="nav-finance"><i class="fas fa-chart-line" style="margin-right: 8px;"></i> Financial Overview</a>
-                        <a href="../../views/admin/admin-analytics.html" id="nav-analytics"><i class="fas fa-chart-bar" style="margin-right: 8px;"></i> BI Analytics & AI</a>
+                        <a href="../../views/admin/admin-analytics.html" id="nav-analytics"><i class="fas fa-chart-bar" style="margin-right: 8px;"></i> BI Analytics &amp; AI</a>
                         <a href="../../views/admin/admin-transactions.html" id="nav-transactions"><i class="fas fa-list-ul" style="margin-right: 8px;"></i> Transactions</a>
                         <a href="../../views/admin/admin-expenses.html" id="nav-expenses"><i class="fas fa-file-invoice-dollar" style="margin-right: 8px;"></i> Expenses</a>
                     </div>
                 </div>
+
                 <a href="manager-blog.html" id="nav-blog"><i class="fas fa-pen-nib" style="margin-right: 8px;"></i> Manage Blog</a>
+                <a href="../../enterprise-hub-apply.html" id="nav-enterprise-hub" style="background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--brand-gold); border-radius: 8px; font-weight: 600;"><i class="fas fa-industry" style="margin-right: 8px;"></i> Enterprise Hub Apply</a>
 
                 <a href="../../views/admin/admin-order-form.html" class="nav-cta" id="nav-new-order"><i class="fas fa-plus" style="margin-right: 8px;"></i> New Global Order</a>
 
@@ -153,21 +155,19 @@
                     <h1 class="dashboard-main-title" style="margin: 0; font-size: 1.5em; color: var(--brand-navy);">
                         Manager Dashboard</h1>
                     <div class="top-header-actions" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end;">
-                        
                         <button onclick="loadOrders('open')" title="Refresh Data"
                             style="background: white; border: 1px solid #e2e8f0; color: #475569; width: 42px; height: 42px; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: all 0.2s; display: flex; align-items: center; justify-content: center; font-size: 1.1em;"
                             onmouseover="this.style.background='#f8fafc'; this.style.color='#0f172a'; this.style.transform='translateY(-1px)'"
                             onmouseout="this.style.background='white'; this.style.color='#475569'; this.style.transform='translateY(0)'">
                             <i class="fa-solid fa-arrows-rotate"></i>
                         </button>
-                        
-                          <button onclick="toggleTheme()" class="top-right-theme-toggle" title="Toggle Dark Mode"
-                              style="background: transparent; border: 1px solid var(--glass-border, #e2e8f0); color: var(--brand-slate, #475569); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1em;"
-                              onmouseover="this.style.background='var(--card-bg, #f8fafc)'; this.style.transform='translateY(-1px)'"
-                              onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)'">
-                              <i class="fa-solid fa-moon theme-toggle-icon"></i>
-                          </button>
-                          <button onclick="handleLogout()" title="Logout"
+                        <button onclick="toggleTheme()" class="top-right-theme-toggle" title="Toggle Dark Mode"
+                            style="background: transparent; border: 1px solid var(--glass-border, #e2e8f0); color: var(--brand-slate, #475569); width: 38px; height: 38px; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1em;"
+                            onmouseover="this.style.background='var(--card-bg, #f8fafc)'; this.style.transform='translateY(-1px)'"
+                            onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)'">
+                            <i class="fa-solid fa-moon theme-toggle-icon"></i>
+                        </button>
+                        <button onclick="handleLogout()" title="Logout"
                             style="background: #ef4444; border: none; color: white; width: 42px; height: 42px; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 4px rgba(239,68,68,0.2); transition: all 0.2s; display: flex; align-items: center; justify-content: center; font-size: 1.1em;"
                             onmouseover="this.style.background='#dc2626'; this.style.transform='translateY(-1px)'"
                             onmouseout="this.style.background='#ef4444'; this.style.transform='translateY(0)'">
@@ -383,26 +383,26 @@
             <span>Costs</span>
         </a>
     </nav>
-    <script src="../../js/core/config.js?v=1788262162148"></script>
+    <script src="../../js/core/config.js?v=1788281444057"></script>
     
     <!-- Core & Utils -->
-    <script src="../../js/utils/helpers.js?v=1788262162148"></script>
-    <script src="../../js/ui/theme.js?v=1788262162148"></script>
-    <script src="../../js/core/globals.js?v=1788262162148"></script>
-    <script src="../../js/core/init.js?v=1788262162148"></script>
-    <script src="../../js/core/auth.js?v=1788262162148"></script>
-    <script src="../../js/ui/sidebar.js?v=1788262162148"></script>
-    <script src="../../js/ui/modals.js?v=1788262162148"></script>
-    <script src="../../js/features/inventory.js?v=1788262162148"></script>
-    <script src="../../js/features/clients.js?v=1788262162148"></script>
+    <script src="../../js/utils/helpers.js?v=1788281444057"></script>
+    <script src="../../js/ui/theme.js?v=1788281444057"></script>
+    <script src="../../js/core/globals.js?v=1788281444057"></script>
+    <script src="../../js/core/init.js?v=1788281444057"></script>
+    <script src="../../js/core/auth.js?v=1788281444057"></script>
+    <script src="../../js/ui/sidebar.js?v=1788281444057"></script>
+    <script src="../../js/ui/modals.js?v=1788281444057"></script>
+    <script src="../../js/features/inventory.js?v=1788281444057"></script>
+    <script src="../../js/features/clients.js?v=1788281444057"></script>
     
-    <script src="../../js/features/orders.js?v=1788262162148"></script>
-    <script src="../../js/features/payments.js?v=1788262162148"></script>
-    <script src="../../js/features/analytics.js?v=1788262162148"></script>
-    <script src="../../js/features/messaging.js?v=1788262162148"></script>
-    <script src="../../js/features/management.js?v=1788262162148"></script>
-    <script src="../../app.js?v=20260725_JPDF_V1"></script>
-    <script src="../../mobile-nav.js?v=1788262162148"></script>
+    <script src="../../js/features/orders.js?v=1788281444057"></script>
+    <script src="../../js/features/payments.js?v=1788281444057"></script>
+    <script src="../../js/features/analytics.js?v=1788281444057"></script>
+    <script src="../../js/features/messaging.js?v=1788281444057"></script>
+    <script src="../../js/features/management.js?v=1788281444057"></script>
+    <script src="../../app.js?v=1788281444057_JPDF_V1"></script>
+    <script src="../../mobile-nav.js?v=1788281444057"></script>
 </body>
 
 </html>

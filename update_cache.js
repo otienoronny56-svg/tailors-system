@@ -33,9 +33,8 @@ for (const file of htmlFiles) {
     let content = fs.readFileSync(file, 'utf8');
     let updated = false;
 
-    if (content.includes(`v=${oldVersion}`)) {
-        const regex = new RegExp(`v=${oldVersion}`, 'g');
-        content = content.replace(regex, `v=${newVersion}`);
+    if (/[?&]v=\d+/.test(content)) {
+        content = content.replace(/([?&]v=)\d+/g, `$1${newVersion}`);
         updated = true;
     }
 
@@ -47,9 +46,14 @@ for (const file of htmlFiles) {
         }
     }
 
+    if (file.endsWith('sw.js')) {
+        content = content.replace(/const CACHE_NAME = ['"]tailors-cache-v\d+['"];/, `const CACHE_NAME = 'tailors-cache-v${newVersion}';`);
+        updated = true;
+    }
+
     if (updated) {
         fs.writeFileSync(file, content);
         count++;
     }
 }
-console.log(`Updated cache buster from ${oldVersion} to ${newVersion} in ${count} files.`);
+console.log(`Updated cache buster and SW cache to ${newVersion} in ${count} files.`);

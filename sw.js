@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tailors-cache-v3020';
+const CACHE_NAME = 'tailors-cache-v1788281444057';
 
 const urlsToCache = [
   '/about.html',
@@ -34,6 +34,7 @@ const urlsToCache = [
   '/views/client/track.html',
   '/views/manager/all-orders.html',
   '/views/manager/clients.html',
+  '/views/manager/enterprise-batches.html',
   '/views/manager/expenses.html',
   '/views/manager/manager-blog.html',
   '/views/manager/manager-dashboard.html',
@@ -45,6 +46,7 @@ const urlsToCache = [
   '/views/manager/shop.html',
   '/views/superadmin/superadmin-blog.html',
   '/views/superadmin/superadmin-dashboard.html',
+  '/views/superadmin/superadmin-enterprise.html',
   '/views/superadmin/superadmin-ledger.html',
   '/views/superadmin/superadmin-orgs.html',
   '/views/superadmin/superadmin-users-list.html',
@@ -164,21 +166,18 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2. Static Assets (CSS, JS, Fonts, Images): Cache First with Network Fallback
+  // 2. Static Assets (CSS, JS, Fonts, Images): Network First with Cache Fallback for instant updates
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(cachedResponse => {
-      if (cachedResponse) return cachedResponse;
-
-      return fetch(request).then(networkResponse => {
+    fetch(request)
+      .then(networkResponse => {
         if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(request, responseToCache));
         }
         return networkResponse;
-      }).catch(err => {
-        console.warn('Network fetch failed for asset:', request.url);
-        return new Response('', { status: 503, statusText: 'Offline Asset Unavailable' });
-      });
-    })
+      })
+      .catch(() => {
+        return caches.match(request, { ignoreSearch: true });
+      })
   );
 });

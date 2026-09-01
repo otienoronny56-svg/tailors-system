@@ -43,7 +43,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Supabase Client & App Config -->
-    <script src="js/core/config.js?v=1788262162148"></script>
+    <script src="js/core/config.js?v=1788281444057"></script>
     <script src="js/lib/supabase.min.js"></script>
 
     <style>
@@ -883,12 +883,12 @@
                 <a href="views/client/track.html">Track Order</a>
             </div>
 
-            <div style="display: flex; align-items: center; gap: 12px;">
+            <div id="nav-auth-container" style="display: flex; align-items: center; gap: 12px;">
                 <button onclick="openRFPModal()" class="btn-gold" style="padding: 8px 16px; font-size: 0.85em;">
                     <i class="fas fa-file-signature"></i> Request RFP
                 </button>
-                <a href="login.html" class="btn-outline" style="padding: 8px 14px; font-size: 0.85em;">
-                    Sign In
+                <a href="login.html" id="nav-signin-btn" class="btn-outline" style="padding: 8px 14px; font-size: 0.85em;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
                 </a>
             </div>
         </nav>
@@ -1273,7 +1273,7 @@
             <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 25px;">
                 Join the Stitch &amp; Styles Enterprise Manufacturing Network. Receive pre-paid bulk fabric, steady high-volume production batches, and guaranteed weekly payouts.
             </p>
-            <a href="tailor-onboarding.html" class="btn-gold" style="padding: 12px 28px;">
+            <a href="enterprise-hub-apply.html" class="btn-gold" style="padding: 12px 28px;">
                 <i class="fas fa-handshake"></i> Apply as a Verified Manufacturing Hub
             </a>
         </div>
@@ -1578,9 +1578,61 @@ Estimated Total: ${totalVal}`;
             }
         }
 
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag] || tag));
+        }
+
+        // Check user session and update navbar dynamically
+        async function checkNavAuth() {
+            try {
+                let supabaseClient = null;
+                if (typeof APP_CONFIG !== 'undefined' && typeof supabase !== 'undefined') {
+                    supabaseClient = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
+                }
+                if (!supabaseClient) return;
+
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                const user = session?.user;
+                if (!user) return;
+
+                const { data: profile } = await supabaseClient
+                    .from('user_profiles')
+                    .select('role, full_name')
+                    .eq('id', user.id)
+                    .maybeSingle();
+
+                const role = profile?.role || 'client';
+                const name = profile?.full_name || 'Account';
+                const firstName = name.split(' ')[0];
+
+                const signinBtn = document.getElementById('nav-signin-btn');
+                if (signinBtn) {
+                    if (role === 'owner') {
+                        signinBtn.outerHTML = `<a href="views/admin/admin-dashboard.html" class="btn-gold" style="padding: 8px 16px; font-size: 0.85em;"><i class="fas fa-crown"></i> ${escapeHTML(firstName)} Dashboard</a>`;
+                    } else if (role === 'superadmin') {
+                        signinBtn.outerHTML = `<a href="views/superadmin/superadmin-enterprise.html" class="btn-gold" style="padding: 8px 16px; font-size: 0.85em;"><i class="fas fa-shield-alt"></i> Enterprise Command</a>`;
+                    } else if (role === 'manager') {
+                        signinBtn.outerHTML = `<a href="views/manager/enterprise-batches.html" class="btn-gold" style="padding: 8px 16px; font-size: 0.85em;"><i class="fas fa-industry"></i> Production Hub</a>`;
+                    } else {
+                        signinBtn.outerHTML = `<a href="views/client/client-dashboard.html" class="btn-gold" style="padding: 8px 16px; font-size: 0.85em;"><i class="fas fa-user-circle"></i> ${escapeHTML(firstName)}</a>`;
+                    }
+                }
+            } catch (err) {
+                console.warn("Nav auth check error:", err);
+            }
+        }
+
         // Initialize calculator on page load
         document.addEventListener('DOMContentLoaded', () => {
             recalculateBulkEstimate();
+            checkNavAuth();
 
             // Header scroll effect
             window.addEventListener('scroll', () => {

@@ -221,6 +221,117 @@ serve(async (req) => {
         });
       }
     }
+    // 3b. Enterprise Hub Capacity Approved
+    else if (table === 'tailor_hub_capacities' && type === 'UPDATE' && record.status === 'verified' && (!old_record || old_record.status !== 'verified')) {
+      const hubName = record.workshop_name || "Manufacturing Hub";
+      const managerName = record.manager_name || "Workshop Manager";
+      const domain = "https://tailors.co.ke";
+      
+      let hubEmail = "";
+      if (record.shop_id && supabase) {
+        const { data: shop } = await supabase.from('shops').select('organization_id').eq('id', record.shop_id).single();
+        if (shop && shop.organization_id) {
+          const { data: owners } = await supabase.from('user_profiles').select('email').eq('organization_id', shop.organization_id).limit(1).single();
+          if (owners) hubEmail = owners.email;
+        }
+      }
+
+      clientEmail = hubEmail || "otienoronny56@gmail.com";
+      clientName = managerName;
+      clientPhone = record.phone || "";
+
+      textMessage = `Congratulations ${managerName}! Your workshop "${hubName}" is now APPROVED as a Verified Enterprise Manufacturing Hub on Tailors.co.ke.`;
+      emailSubject = `🎉 Workshop Approved for Enterprise Bulk Manufacturing: ${hubName}`;
+      emailHtml = `
+        <div style="font-family: sans-serif; max-width: 600px; margin: auto; color: #1e293b;">
+          <div style="background: #0f172a; padding: 24px; border-radius: 10px 10px 0 0; text-align: center;">
+            <h1 style="color: #D4AF37; margin: 0; font-size: 24px;">🎉 Workshop Approved!</h1>
+            <p style="color: #94a3b8; margin: 6px 0 0; font-size: 14px;">Enterprise Decentralized Manufacturing Network</p>
+          </div>
+          <div style="background: #ffffff; padding: 24px; border: 1px solid #e2e8f0; border-radius: 0 0 10px 10px;">
+            <p>Dear <strong>${managerName}</strong>,</p>
+            <p>Congratulations! Your workshop <strong>${hubName}</strong> has completed physical capacity audit and is now verified as an official <strong>Enterprise Manufacturing Hub</strong> on Tailors.co.ke.</p>
+            
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+              <div style="font-size: 14px; margin-bottom: 6px;"><strong>Status:</strong> <span style="color: #10b981; font-weight: bold;">Verified (Tier 2 Certified)</span></div>
+              <div style="font-size: 14px; margin-bottom: 6px;"><strong>Machinery:</strong> ${record.industrial_machine_count || 0} Industrial Machines</div>
+              <div style="font-size: 14px; margin-bottom: 6px;"><strong>Weekly Capacity:</strong> ${(record.weekly_capacity_units || 0).toLocaleString()} Units/wk</div>
+              <div style="font-size: 14px;"><strong>Location:</strong> ${record.town || ''}, ${record.county || ''}</div>
+            </div>
+
+            <p>You will now receive high-volume corporate uniform and apparel production batch assignments with <strong>guaranteed escrow milestone payouts</strong> and centralized fabric roll dispatches.</p>
+            
+            <div style="text-align: center; margin: 24px 0;">
+              <a href="${domain}/views/manager/enterprise-batches.html" style="background: #d4af37; color: #0f172a; font-weight: bold; text-decoration: none; padding: 12px 28px; border-radius: 6px; display: inline-block;">Open Production Batches Dashboard →</a>
+            </div>
+
+            <p style="color: #64748b; font-size: 13px;">— The Tailors.co.ke Enterprise Team</p>
+          </div>
+        </div>
+      `;
+    }
+    // 3c. Enterprise Corporate Batch Dispatched / Assigned
+    else if (table === 'corporate_batches' && (type === 'INSERT' || (type === 'UPDATE' && record.assigned_hub_id && record.assigned_hub_id !== old_record?.assigned_hub_id))) {
+      const batchCode = record.batch_code || "BATCH";
+      const units = record.units_count || 0;
+      const garment = record.garment_title || "Uniforms";
+      const fabricRoll = record.fabric_roll_code || "Pending";
+      const payout = Math.round(record.total_hub_payout || 0).toLocaleString();
+      const deadline = record.production_deadline || "TBD";
+      const domain = "https://tailors.co.ke";
+
+      let hubName = "Workshop";
+      let managerName = "Workshop Manager";
+      let hubEmail = "";
+
+      if (record.assigned_hub_id && supabase) {
+        const { data: hub } = await supabase.from('tailor_hub_capacities').select('*, shops(organization_id)').eq('id', record.assigned_hub_id).single();
+        if (hub) {
+          hubName = hub.workshop_name || "Workshop";
+          managerName = hub.manager_name || "Workshop Manager";
+          clientPhone = hub.phone || "";
+          if (hub.shops?.organization_id) {
+            const { data: owners } = await supabase.from('user_profiles').select('email').eq('organization_id', hub.shops.organization_id).limit(1).single();
+            if (owners) hubEmail = owners.email;
+          }
+        }
+      }
+
+      clientEmail = hubEmail || "otienoronny56@gmail.com";
+      clientName = managerName;
+
+      textMessage = `New Corporate Batch Alert! ${units} pcs (${garment}) assigned to ${hubName}. Roll: ${fabricRoll}. Payout: Ksh ${payout}. Accept at tailors.co.ke.`;
+      emailSubject = `🧵 New Corporate Production Batch Assigned: ${batchCode} (${units} pcs)`;
+      emailHtml = `
+        <div style="font-family: sans-serif; max-width: 600px; margin: auto; color: #1e293b;">
+          <div style="background: #0f172a; padding: 24px; border-radius: 10px 10px 0 0; text-align: center;">
+            <h1 style="color: #D4AF37; margin: 0; font-size: 24px;">🧵 New Production Batch Assigned!</h1>
+            <p style="color: #94a3b8; margin: 6px 0 0; font-size: 14px;">Action Required: Accept Allocation &amp; Lock Capacity</p>
+          </div>
+          <div style="background: #ffffff; padding: 24px; border: 1px solid #e2e8f0; border-radius: 0 0 10px 10px;">
+            <p>Dear <strong>${managerName}</strong> (${hubName}),</p>
+            <p>A new corporate production batch has been sliced and assigned to your manufacturing workshop:</p>
+            
+            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 16px 0;">
+              <div style="font-size: 14px; margin-bottom: 6px;"><strong>Batch Code:</strong> <span style="color: #d4af37; font-family: monospace; font-weight: bold;">${batchCode}</span></div>
+              <div style="font-size: 14px; margin-bottom: 6px;"><strong>Garment Specs:</strong> ${garment}</div>
+              <div style="font-size: 14px; margin-bottom: 6px;"><strong>Allocated Units:</strong> <span style="font-weight: bold;">${units.toLocaleString()} pcs</span></div>
+              <div style="font-size: 14px; margin-bottom: 6px;"><strong>Guaranteed Hub Payout:</strong> <span style="color: #10b981; font-weight: bold;">Ksh ${payout}</span></div>
+              <div style="font-size: 14px; margin-bottom: 6px;"><strong>Fabric Roll Code:</strong> <span style="color: #3b82f6; font-weight: bold;">#${fabricRoll}</span></div>
+              <div style="font-size: 14px;"><strong>Target Completion Deadline:</strong> <span style="color: #f59e0b; font-weight: bold;">${deadline}</span></div>
+            </div>
+
+            <p>Please log in to your workshop dashboard to accept this batch, acknowledge delivery of the fabric rolls, and log daily production milestones.</p>
+            
+            <div style="text-align: center; margin: 24px 0;">
+              <a href="${domain}/views/manager/enterprise-batches.html" style="background: #d4af37; color: #0f172a; font-weight: bold; text-decoration: none; padding: 12px 28px; border-radius: 6px; display: inline-block;">Accept Batch &amp; View Details →</a>
+            </div>
+
+            <p style="color: #64748b; font-size: 13px;">— The Tailors.co.ke Enterprise Team</p>
+          </div>
+        </div>
+      `;
+    }
     // 4. NEW: Chat Message Notifications
     else if (table === 'messages' && type === 'INSERT') {
       if (!supabase) {

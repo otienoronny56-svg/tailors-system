@@ -20,9 +20,9 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <link rel="icon" type="image/png" href="../../logo.jpeg">
-    <link rel="stylesheet" href="../../styles.css?v=20260629_2">
+    <link rel="stylesheet" href="../../styles.css?v=1788281444057_2">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788262162148"></script>
+    <script src="/js/core/offline-store.js?v=1788281444057"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -262,7 +262,13 @@
                 </script>
 
                 <!-- QUICK ACTIONS -->
-                <div class="quick-actions-toolbar" style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <div class="quick-actions-toolbar" style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+                    <button id="quick-batch-btn" onclick="window.location.href='/views/manager/enterprise-batches.html'"
+                        style="background: linear-gradient(135deg, #1e293b, #0f172a); color: var(--brand-gold, #d4af37); border: 1px solid var(--brand-gold, #d4af37); padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; box-shadow: 0 2px 6px rgba(212,175,55,0.25);"
+                        onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 12px rgba(212,175,55,0.4)';"
+                        onmouseout="this.style.transform='translateY(0)';">
+                        <i class="fas fa-industry"></i> Corporate Batches
+                    </button>
                     <button onclick="window.location.href='/views/admin/admin-expenses.html'"
                         style="background: white; color: var(--brand-navy); border: 1px solid var(--brand-navy); padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);"
                         onmouseover="this.style.background='#f8fafc'; this.style.transform='translateY(-1px)'"
@@ -275,63 +281,6 @@
                         onmouseout="this.style.background='white'; this.style.transform='translateY(0)'">
                         <i class="fas fa-share-nodes"></i> Share My Storefront
                     </button>
-                    <script>
-                        window.shareMyStorefront = async function() {
-                            let targetShopId = typeof USER_PROFILE !== 'undefined' && USER_PROFILE ? USER_PROFILE.shop_id : null;
-                            let targetShopName = "";
-                            
-                            if (!targetShopId && typeof USER_PROFILE !== 'undefined' && USER_PROFILE && USER_PROFILE.organization_id) {
-                                // Admin/Owner might have multiple shops, fetch them
-                                const { data: shops, error } = await window.supabaseClient
-                                    .from('shops')
-                                    .select('id, name')
-                                    .eq('organization_id', USER_PROFILE.organization_id);
-                                    
-                                if (!error && shops && shops.length > 0) {
-                                    if (shops.length === 1) {
-                                        targetShopId = shops[0].id;
-                                        targetShopName = shops[0].name;
-                                    } else {
-                                        // Multiple shops, check if the UI dropdown is set to a specific one
-                                        const filterVal = document.getElementById('shop-filter')?.value;
-                                        if (filterVal && filterVal !== 'all') {
-                                            targetShopId = filterVal;
-                                            const selectedOption = document.querySelector(`#shop-filter option[value="${filterVal}"]`);
-                                            if (selectedOption) targetShopName = selectedOption.text;
-                                        } else {
-                                            alert("You manage multiple shops! Please select a specific shop from the 'Filter by Shop' dropdown below first, then click Share.");
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-
-                            if (!targetShopId) {
-                                alert("We couldn't find your shop ID. Please ensure your setup is complete or you have created a shop.");
-                                return;
-                            }
-                            
-                            if (!targetShopName && typeof window.supabaseClient !== 'undefined') {
-                                // Fetch the name if we only had the ID
-                                const { data } = await window.supabaseClient.from('shops').select('name').eq('id', targetShopId).single();
-                                if (data && data.name) targetShopName = data.name;
-                            }
-                            
-                            // Use shop name in URL if available, fallback to ID
-                            let shopUrl = "";
-                            if (targetShopName) {
-                                shopUrl = `${window.location.origin}/views/manager/shop.html?shop=${encodeURIComponent(targetShopName.trim())}`;
-                            } else {
-                                shopUrl = `${window.location.origin}/views/manager/shop.html?id=${targetShopId}`;
-                            }
-                            
-                            navigator.clipboard.writeText(shopUrl).then(() => {
-                                alert("✅ Storefront link copied to clipboard!\n\nShare this link with your clients:\n" + shopUrl);
-                            }).catch(err => {
-                                alert("Your Storefront link is:\n\n" + shopUrl);
-                            });
-                        };
-                    </script>
                     <button onclick="window.location.href='/views/admin/admin-order-form.html'"
                         style="background: var(--brand-navy); color: var(--brand-gold); border: none; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);"
                         onmouseover="this.style.transform='translateY(-1px)'"
@@ -778,26 +727,26 @@
         </a>
     </nav>
 
-    <script src="../../js/core/config.js?v=1788262162148"></script>
+    <script src="../../js/core/config.js?v=1788281444057"></script>
 
     <!-- Core & Utils -->
-    <script src="../../js/utils/helpers.js?v=1788262162148"></script>
-    <script src="../../js/ui/theme.js?v=1788262162148"></script>
-    <script src="../../js/core/globals.js?v=1788262162148"></script>
-    <script src="../../js/core/init.js?v=1788262162148"></script>
-    <script src="../../js/core/auth.js?v=1788262162148"></script>
-    <script src="../../js/ui/sidebar.js?v=1788262162148"></script>
-    <script src="../../js/ui/modals.js?v=1788262162148"></script>
-    <script src="../../js/features/inventory.js?v=1788262162148"></script>
-    <script src="../../js/features/clients.js?v=1788262162148"></script>
+    <script src="../../js/utils/helpers.js?v=1788281444057"></script>
+    <script src="../../js/ui/theme.js?v=1788281444057"></script>
+    <script src="../../js/core/globals.js?v=1788281444057"></script>
+    <script src="../../js/core/init.js?v=1788281444057"></script>
+    <script src="../../js/core/auth.js?v=1788281444057"></script>
+    <script src="../../js/ui/sidebar.js?v=1788281444057"></script>
+    <script src="../../js/ui/modals.js?v=1788281444057"></script>
+    <script src="../../js/features/inventory.js?v=1788281444057"></script>
+    <script src="../../js/features/clients.js?v=1788281444057"></script>
 
-    <script src="../../js/features/orders.js?v=1788262162148"></script>
-    <script src="../../js/features/payments.js?v=1788262162148"></script>
-    <script src="../../js/features/analytics.js?v=1788262162148"></script>
-    <script src="../../js/features/messaging.js?v=1788262162148"></script>
-    <script src="../../js/features/management.js?v=1788262162148"></script>
-    <script src="../../app.js?v=20260725_JPDF_V1"></script>
-    <script src="../../mobile-nav.js?v=1788262162148"></script>
+    <script src="../../js/features/orders.js?v=1788281444057"></script>
+    <script src="../../js/features/payments.js?v=1788281444057"></script>
+    <script src="../../js/features/analytics.js?v=1788281444057"></script>
+    <script src="../../js/features/messaging.js?v=1788281444057"></script>
+    <script src="../../js/features/management.js?v=1788281444057"></script>
+    <script src="../../app.js?v=1788281444057_JPDF_V1"></script>
+    <script src="../../mobile-nav.js?v=1788281444057"></script>
 </body>
 
 </html>
