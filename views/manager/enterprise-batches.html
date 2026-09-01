@@ -17,17 +17,17 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788282162103"></script>
+    <script src="/js/core/offline-store.js?v=1788288074003"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../../js/core/config.js?v=1788282162103"></script>
-    <script src="../../js/utils/helpers.js?v=1788282162103"></script>
-    <script src="../../js/ui/theme.js?v=1788282162103"></script>
-    <script src="../../js/core/globals.js?v=1788282162103"></script>
-    <script src="../../js/core/init.js?v=1788282162103"></script>
-    <script src="../../js/core/auth.js?v=1788282162103"></script>
-    <script src="../../js/ui/sidebar.js?v=1788282162103"></script>
-    <script src="../../mobile-nav.js?v=1788282162103"></script>
+    <script src="../../js/core/config.js?v=1788288074003"></script>
+    <script src="../../js/utils/helpers.js?v=1788288074003"></script>
+    <script src="../../js/ui/theme.js?v=1788288074003"></script>
+    <script src="../../js/core/globals.js?v=1788288074003"></script>
+    <script src="../../js/core/init.js?v=1788288074003"></script>
+    <script src="../../js/core/auth.js?v=1788288074003"></script>
+    <script src="../../js/ui/sidebar.js?v=1788288074003"></script>
+    <script src="../../mobile-nav.js?v=1788288074003"></script>
 
     <style>
         .main-content {
@@ -273,19 +273,19 @@
                     }
                 }
 
-                // 3. Fetch Batches
-                let query = sb.from('corporate_batches')
-                    .select('*, corporate_contracts(client_name, title, industry), tailor_hub_capacities(workshop_name)')
-                    .order('created_at', { ascending: false });
-
+                // 3. Fetch Batches specifically allocated to this workshop hub
+                let batches = [];
                 if (MY_HUB_CAPACITY && MY_HUB_CAPACITY.id) {
-                    query = query.or(`assigned_hub_id.eq.${MY_HUB_CAPACITY.id},status.eq.open`);
+                    const { data, error } = await sb.from('corporate_batches')
+                        .select('*, corporate_contracts(client_name, title, industry), tailor_hub_capacities(workshop_name)')
+                        .eq('assigned_hub_id', MY_HUB_CAPACITY.id)
+                        .order('created_at', { ascending: false });
+
+                    if (error) throw error;
+                    batches = data || [];
                 }
 
-                const { data: batches, error } = await query;
-
-                if (error) throw error;
-                ALL_MANAGER_BATCHES = batches || [];
+                ALL_MANAGER_BATCHES = batches;
                 renderManagerBatches();
 
             } catch (err) {
@@ -517,8 +517,7 @@
             if (!sb) return;
             const b = ALL_MANAGER_BATCHES.find(x => x.id === batchId);
             const batchCode = b ? b.batch_code : 'Batch';
-            const reason = prompt(`Specify reason for declining ${batchCode} (e.g. currently at full machine capacity, tight timeline):`);
-            if (reason !== null && reason.trim() !== '') {
+            if (confirm(`Are you sure you want to decline ${batchCode}?\n\nThis will return the batch to the platform dispatch queue to be re-routed to another workshop.`)) {
                 try {
                     const { error } = await sb
                         .from('corporate_batches')
@@ -529,7 +528,7 @@
                         .eq('id', batchId);
 
                     if (error) throw error;
-                    alert(`ℹ️ Batch ${batchCode} has been declined and returned to the SuperAdmin dispatch queue.`);
+                    alert(`ℹ️ Batch ${batchCode} has been declined and removed from your board.`);
                     await loadManagerBatches();
                 } catch (err) {
                     console.error("Decline error:", err);
