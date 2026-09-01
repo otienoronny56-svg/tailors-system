@@ -17,10 +17,10 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788289611036"></script>
+    <script src="/js/core/offline-store.js?v=1788289857913"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../../js/core/config.js?v=1788289611036"></script>
+    <script src="../../js/core/config.js?v=1788289857913"></script>
 
     <style>
         .main-content {
@@ -1352,23 +1352,25 @@
 
             if (existingContainer) {
                 if (existingBatches.length === 0) {
-                    existingContainer.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 0.85em; padding: 10px;">No batches have been sliced for this contract yet.</div>`;
+                    existingContainer.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 0.88em; padding: 14px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px dashed rgba(255,255,255,0.06);">No batches currently active for this contract. All units are available for slicing.</div>`;
                 } else {
                     existingContainer.innerHTML = existingBatches.map(b => {
                         const hubName = b.tailor_hub_capacities ? b.tailor_hub_capacities.workshop_name : 'Unassigned';
                         return `
-                            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 0.84em;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(15,23,42,0.9); border: 1px solid rgba(59,130,246,0.35); border-radius: 10px; padding: 12px 16px;">
                                 <div>
-                                    <strong style="color: #d4af37; font-family: monospace;">${escapeHtml(b.batch_code)}</strong> &mdash; 
-                                    <strong style="color: #f1f5f9;">${b.units_count} pcs</strong> 
-                                    <small style="color: #94a3b8;">(${escapeHtml(hubName)})</small>
-                                    <span class="badge" style="font-size: 0.72em; margin-left: 6px; padding: 2px 6px;">${b.status}</span>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <strong style="color: #d4af37; font-family: monospace; font-size: 1.05em;">${escapeHtml(b.batch_code)}</strong>
+                                        <span class="badge" style="font-size: 0.72em; padding: 2px 8px; background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); text-transform: uppercase;">${b.status}</span>
+                                    </div>
+                                    <div style="color: #f1f5f9; font-weight: 700; font-size: 0.95em; margin-top: 3px;">
+                                        ${b.units_count} pcs &bull; <span style="color: #cbd5e1;">${escapeHtml(hubName)}</span>
+                                    </div>
+                                    <div style="color: #94a3b8; font-size: 0.78em; margin-top: 2px;">${escapeHtml(b.garment_title || 'Custom Garments')} &bull; Due: ${b.production_deadline || 'N/A'}</div>
                                 </div>
-                                <div style="display: flex; gap: 6px;">
-                                    <button onclick="deleteBatch('${b.id}', '${escapeHtml(b.batch_code)}')" style="background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.4); color: #ef4444; border-radius: 4px; padding: 3px 8px; font-size: 0.78em; cursor: pointer; display: flex; align-items: center; gap: 4px;">
-                                        <i class="fas fa-trash"></i> Cancel &amp; Delete
-                                    </button>
-                                </div>
+                                <button onclick="deleteBatch('${b.id}', '${escapeHtml(b.batch_code)}')" style="background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #ef4444; border-radius: 6px; padding: 8px 14px; font-size: 0.85em; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;" title="Cancel & restore units">
+                                    <i class="fas fa-trash"></i> Cancel &amp; Delete
+                                </button>
                             </div>
                         `;
                     }).join('');
@@ -1384,9 +1386,13 @@
             const defaultUnits = Math.min(500, remainingToSlice || 500);
             const defaultDeadline = new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0];
 
-            const optionsHtml = ALL_HUBS.map(h => 
-                `<option value="${h.id}">${escapeHtml(h.workshop_name)} &bull; ${escapeHtml(h.manager_name || 'Mgr')} (${(h.weekly_capacity_units || 0).toLocaleString()} pcs/wk)</option>`
-            ).join('');
+            const optionsHtml = ALL_HUBS.map(h => {
+                const hubBatches = existingBatches.filter(b => b.assigned_hub_id === h.id);
+                const assignedNote = hubBatches.length > 0 
+                    ? ` ⚠️ (Has ${hubBatches.length} active batch - ${hubBatches.reduce((s, x) => s + (parseInt(x.units_count)||0), 0)} pcs assigned)` 
+                    : '';
+                return `<option value="${h.id}">${escapeHtml(h.workshop_name)} &bull; ${escapeHtml(h.manager_name || 'Mgr')} (${(h.weekly_capacity_units || 0).toLocaleString()} pcs/wk)${assignedNote}</option>`;
+            }).join('');
 
             container.innerHTML = `
                 <div class="manual-slice-row" style="background: rgba(15,23,42,0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px; transition: all 0.2s;">
