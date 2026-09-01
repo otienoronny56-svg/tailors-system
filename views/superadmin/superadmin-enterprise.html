@@ -17,10 +17,10 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788288648238"></script>
+    <script src="/js/core/offline-store.js?v=1788289168746"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../../js/core/config.js?v=1788288648238"></script>
+    <script src="../../js/core/config.js?v=1788289168746"></script>
 
     <style>
         .main-content {
@@ -781,6 +781,17 @@
                 <button id="slicer-dispatch-btn" onclick="executeManualBatchDispatch()" class="btn-gold" style="width: 100%; padding: 14px; justify-content: center; font-size: 1em;">
                     <i class="fas fa-paper-plane"></i> Dispatch Manual Batches to Selected Factories
                 </button>
+
+                <!-- EXISTING ACTIVE BATCHES FOR THIS CONTRACT -->
+                <div id="slicer-existing-batches-section" style="margin-top: 22px; border-top: 1px solid #334155; padding-top: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="margin: 0; color: #f1f5f9; font-size: 0.92em;"><i class="fas fa-list-check" style="color: #3b82f6;"></i> Previously Dispatched Batches (<span id="slicer-existing-batches-count">0</span>)</h4>
+                        <small style="color: #94a3b8;">Cancelling/Deleting a batch immediately restores its units to this contract</small>
+                    </div>
+                    <div id="slicer-existing-batches-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto;">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1034,6 +1045,62 @@
             }
         }
 
+        async function deleteBatch(batchId, batchCode) {
+            if (!sb) return;
+            if (!confirm(`Are you sure you want to cancel and delete batch ${batchCode || ''}?\n\nThis will permanently remove the batch and return its units back to the contract pool for re-slicing.`)) {
+                return;
+            }
+            try {
+                const { error } = await sb.from('corporate_batches').delete().eq('id', batchId);
+                if (error) throw error;
+                alert(`🗑️ Batch ${batchCode || ''} has been cancelled and deleted. Contract units restored!`);
+                await loadEnterpriseData();
+                if (currentContractId && document.getElementById('modal-batch-slicer').classList.contains('active')) {
+                    openBatchSlicerModal(currentContractId);
+                }
+            } catch(err) {
+                console.error("Delete batch error:", err);
+                alert("Error deleting batch: " + err.message);
+            }
+        }
+
+        async function withdrawBatchAllocation(batchId, batchCode) {
+            if (!sb) return;
+            if (!confirm(`Withdraw ${batchCode || 'batch'} from assigned workshop?\n\nThis will unassign the workshop and return the batch to the SuperAdmin open pool.`)) {
+                return;
+            }
+            try {
+                const { error } = await sb.from('corporate_batches').update({
+                    assigned_hub_id: null,
+                    status: 'open'
+                }).eq('id', batchId);
+                if (error) throw error;
+                alert(`↩️ Batch ${batchCode || ''} withdrawn and returned to open dispatch pool.`);
+                await loadEnterpriseData();
+            } catch(err) {
+                alert("Error withdrawing batch: " + err.message);
+            }
+        }
+
+        async function togglePauseBatch(batchId, currentStatus, batchCode) {
+            if (!sb) return;
+            const newStatus = currentStatus === 'paused' ? 'in_production' : 'paused';
+            const actionLabel = newStatus === 'paused' ? 'pause production on' : 'resume production on';
+            if (!confirm(`Are you sure you want to ${actionLabel} ${batchCode || 'batch'}?`)) {
+                return;
+            }
+            try {
+                const { error } = await sb.from('corporate_batches').update({
+                    status: newStatus
+                }).eq('id', batchId);
+                if (error) throw error;
+                alert(`Batch ${batchCode || ''} is now ${newStatus === 'paused' ? 'PAUSED ⏸️' : 'ACTIVE IN PRODUCTION 🏭'}.`);
+                await loadEnterpriseData();
+            } catch(err) {
+                alert("Error updating status: " + err.message);
+            }
+        }
+
         function renderBatchesTable() {
             const tbody = document.getElementById('batches-table-body');
             if (!tbody) return;
@@ -1043,7 +1110,7 @@
             const countClaimed = ALL_BATCHES.filter(b => b.status === 'claimed').length;
             const countPending = ALL_BATCHES.filter(b => b.status === 'open' && b.assigned_hub_id).length;
             const countDeclined = ALL_BATCHES.filter(b => b.status === 'open' && !b.assigned_hub_id).length;
-            const countProd = ALL_BATCHES.filter(b => ['fabric_dispatched', 'in_production', 'qa_pending', 'qa_passed'].includes(b.status)).length;
+            const countProd = ALL_BATCHES.filter(b => ['fabric_dispatched', 'in_production', 'qa_pending', 'qa_passed', 'paused'].includes(b.status)).length;
 
             if (document.getElementById('count-batch-all')) document.getElementById('count-batch-all').textContent = countAll;
             if (document.getElementById('count-batch-claimed')) document.getElementById('count-batch-claimed').textContent = countClaimed;
@@ -1059,7 +1126,7 @@
                 if (CURRENT_BATCH_FILTER === 'claimed') return b.status === 'claimed';
                 if (CURRENT_BATCH_FILTER === 'pending') return b.status === 'open' && b.assigned_hub_id;
                 if (CURRENT_BATCH_FILTER === 'declined') return b.status === 'open' && !b.assigned_hub_id;
-                if (CURRENT_BATCH_FILTER === 'production') return ['fabric_dispatched', 'in_production', 'qa_pending', 'qa_passed'].includes(b.status);
+                if (CURRENT_BATCH_FILTER === 'production') return ['fabric_dispatched', 'in_production', 'qa_pending', 'qa_passed', 'paused'].includes(b.status);
                 return true;
             });
 
@@ -1126,6 +1193,12 @@
                             <i class="fas fa-industry"></i> IN PRODUCTION
                         </span>
                     `;
+                } else if (b.status === 'paused') {
+                    statusBadge = `
+                        <span class="badge" style="background: rgba(245,158,11,0.25); color: #f59e0b; border: 1px solid #f59e0b; font-weight: 800;">
+                            <i class="fas fa-pause"></i> PAUSED
+                        </span>
+                    `;
                 } else if (b.status === 'qa_pending') {
                     statusBadge = `
                         <span class="badge" style="background: rgba(168,85,247,0.2); color: #a855f7; border: 1px solid #a855f7; font-weight: 800;">
@@ -1136,20 +1209,50 @@
                     statusBadge = `<span class="badge badge-active">${b.status}</span>`;
                 }
 
-                // Action Buttons
-                let actionBtn = `
-                    <button onclick="openQALogModal('${b.id}')" class="btn-outline" style="padding: 4px 10px; font-size: 0.8em;">
-                        <i class="fas fa-clipboard-check"></i> QA Audit
+                // Comprehensive SuperAdmin Action Buttons
+                let actionBtn = `<div style="display: flex; gap: 4px; flex-wrap: wrap; align-items: center;">`;
+
+                // QA Audit Button (always available for QA stage)
+                actionBtn += `
+                    <button onclick="openQALogModal('${b.id}')" class="btn-outline" style="padding: 4px 8px; font-size: 0.78em;" title="QA Inspection">
+                        <i class="fas fa-clipboard-check"></i> QA
                     </button>
                 `;
 
+                // If Unassigned -> Allow assigning
                 if (!b.assigned_hub_id) {
-                    actionBtn = `
-                        <button onclick="reassignBatchHub('${b.id}')" class="btn-gold" style="padding: 4px 10px; font-size: 0.8em; white-space: nowrap;">
-                            <i class="fas fa-arrows-rotate"></i> Assign Factory
+                    actionBtn += `
+                        <button onclick="reassignBatchHub('${b.id}')" class="btn-gold" style="padding: 4px 8px; font-size: 0.78em; white-space: nowrap;" title="Assign Factory Hub">
+                            <i class="fas fa-arrows-rotate"></i> Assign
+                        </button>
+                    `;
+                } else if (b.status === 'open') {
+                    // Assigned but not claimed yet -> Allow withdrawing back to SuperAdmin
+                    actionBtn += `
+                        <button onclick="withdrawBatchAllocation('${b.id}', '${escapeHtml(b.batch_code)}')" style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color: #f59e0b; padding: 4px 8px; font-size: 0.78em; border-radius: 4px; cursor: pointer;" title="Withdraw from hub">
+                            <i class="fas fa-arrow-rotate-left"></i>
+                        </button>
+                    `;
+                } else if (['claimed', 'fabric_dispatched', 'in_production', 'paused'].includes(b.status)) {
+                    // Production active -> Allow Pause / Resume
+                    const isPaused = b.status === 'paused';
+                    actionBtn += `
+                        <button onclick="togglePauseBatch('${b.id}', '${b.status}', '${escapeHtml(b.batch_code)}')" style="background: ${isPaused ? 'rgba(16,185,129,0.15)' : 'rgba(245,158,11,0.15)'}; border: 1px solid ${isPaused ? '#10b981' : '#f59e0b'}; color: ${isPaused ? '#10b981' : '#f59e0b'}; padding: 4px 8px; font-size: 0.78em; border-radius: 4px; cursor: pointer;" title="${isPaused ? 'Resume Production' : 'Pause Production'}">
+                            <i class="fas ${isPaused ? 'fa-play' : 'fa-pause'}"></i>
                         </button>
                     `;
                 }
+
+                // Delete / Cancel Button (Available on open/unassigned/paused batches)
+                if (['open', 'paused'].includes(b.status) || !b.assigned_hub_id) {
+                    actionBtn += `
+                        <button onclick="deleteBatch('${b.id}', '${escapeHtml(b.batch_code)}')" style="background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #ef4444; padding: 4px 8px; font-size: 0.78em; border-radius: 4px; cursor: pointer;" title="Cancel and delete batch">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                }
+
+                actionBtn += `</div>`;
 
                 return `
                     <tr>
@@ -1227,6 +1330,36 @@
             document.getElementById('slicer-contract-title').textContent = c.client_name;
             document.getElementById('slicer-total-contract-units').textContent = `${(c.total_units || 0).toLocaleString()} pcs`;
             document.getElementById('slicer-already-dispatched').textContent = `${currentContractDispatched.toLocaleString()} pcs`;
+            
+            // Populate Existing Batches section in modal
+            const existingContainer = document.getElementById('slicer-existing-batches-list');
+            const countEl = document.getElementById('slicer-existing-batches-count');
+            if (countEl) countEl.textContent = existingBatches.length;
+
+            if (existingContainer) {
+                if (existingBatches.length === 0) {
+                    existingContainer.innerHTML = `<div style="text-align: center; color: #64748b; font-size: 0.85em; padding: 10px;">No batches have been sliced for this contract yet.</div>`;
+                } else {
+                    existingContainer.innerHTML = existingBatches.map(b => {
+                        const hubName = b.tailor_hub_capacities ? b.tailor_hub_capacities.workshop_name : 'Unassigned';
+                        return `
+                            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 0.84em;">
+                                <div>
+                                    <strong style="color: #d4af37; font-family: monospace;">${escapeHtml(b.batch_code)}</strong> &mdash; 
+                                    <strong style="color: #f1f5f9;">${b.units_count} pcs</strong> 
+                                    <small style="color: #94a3b8;">(${escapeHtml(hubName)})</small>
+                                    <span class="badge" style="font-size: 0.72em; margin-left: 6px; padding: 2px 6px;">${b.status}</span>
+                                </div>
+                                <div style="display: flex; gap: 6px;">
+                                    <button onclick="deleteBatch('${b.id}', '${escapeHtml(b.batch_code)}')" style="background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.4); color: #ef4444; border-radius: 4px; padding: 3px 8px; font-size: 0.78em; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                                        <i class="fas fa-trash"></i> Cancel &amp; Delete
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
             
             // Clean client prefix (e.g. SER for Serena)
             const cleanPrefix = (c.client_name || 'CORP').replace(/[^A-Za-z0-9]/g, '').substring(0, 3).toUpperCase() || 'CORP';
