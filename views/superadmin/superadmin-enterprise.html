@@ -17,10 +17,10 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788281444057"></script>
+    <script src="/js/core/offline-store.js?v=1788288648238"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../../js/core/config.js?v=1788281444057"></script>
+    <script src="../../js/core/config.js?v=1788288648238"></script>
 
     <style>
         .main-content {
@@ -702,24 +702,30 @@
                 <button onclick="closeModals()" style="background: none; border: none; color: #fff; font-size: 1.3em; cursor: pointer;">&times;</button>
             </div>
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3); border: 1px solid #334155; border-radius: 10px; padding: 12px 18px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+                <!-- CLEAR QUANTITY BREAKDOWN HEADER -->
+                <div style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; background: rgba(0,0,0,0.35); border: 1px solid #334155; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; gap: 12px; align-items: center;">
                     <div>
-                        <span style="font-size: 0.75em; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Contract:</span>
-                        <div id="slicer-contract-title" style="font-size: 1.1em; font-weight: 700; color: #f8fafc;">Serena Hotels &amp; Resorts</div>
+                        <span style="font-size: 0.72em; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.5px;">Master Contract</span>
+                        <div id="slicer-contract-title" style="font-size: 1.05em; font-weight: 700; color: #f8fafc; margin-top: 2px;">Serena Hotels &amp; Resorts</div>
                     </div>
                     <div>
-                        <span style="font-size: 0.75em; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Total Quantity:</span>
-                        <div id="slicer-total-contract-units" style="font-size: 1.1em; font-weight: 800; color: #d4af37;">1,500 pcs</div>
+                        <span style="font-size: 0.72em; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.5px;">Total Order</span>
+                        <div id="slicer-total-contract-units" style="font-size: 1.1em; font-weight: 800; color: #f1f5f9; margin-top: 2px;">2,000 pcs</div>
                     </div>
                     <div>
-                        <span style="font-size: 0.75em; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Allocated / Remaining:</span>
-                        <div id="slicer-remaining-badge" style="font-size: 1em; font-weight: 700; color: #10b981;">1,500 / 0 remaining</div>
+                        <span style="font-size: 0.72em; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.5px;">Previously Dispatched</span>
+                        <div id="slicer-already-dispatched" style="font-size: 1.1em; font-weight: 800; color: #3b82f6; margin-top: 2px;">0 pcs</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.72em; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.5px;">This Slicing Draft</span>
+                        <div id="slicer-remaining-badge" style="font-size: 1em; font-weight: 800; color: #d4af37; margin-top: 2px;">500 pcs (1,500 unallocated)</div>
                     </div>
                 </div>
 
-                <p style="color: #94a3b8; font-size: 0.85em; margin-bottom: 12px;">
-                    <i class="fas fa-info-circle" style="color: #d4af37;"></i> Manually assign production quantities, fabric codes, and payout rates directly to verified factory hubs:
-                </p>
+                <!-- DYNAMIC HELPER BANNER -->
+                <div id="slicer-helper-bar" style="background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.25); border-radius: 8px; padding: 8px 14px; margin-bottom: 14px; color: #cbd5e1; font-size: 0.85em; display: flex; align-items: center; justify-content: space-between;">
+                    <span><i class="fas fa-scissors" style="color: #d4af37; margin-right: 6px;"></i> <span id="slicer-status-text">Slicing 500 pcs into factory micro-batches (1,500 pcs will remain in contract for future slicing).</span></span>
+                </div>
 
                 <!-- Batch Rows Container -->
                 <div id="manual-batch-rows" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
@@ -772,7 +778,7 @@
                     </div>
                 </div>
 
-                <button onclick="executeManualBatchDispatch()" class="btn-gold" style="width: 100%; padding: 14px; justify-content: center; font-size: 1em;">
+                <button id="slicer-dispatch-btn" onclick="executeManualBatchDispatch()" class="btn-gold" style="width: 100%; padding: 14px; justify-content: center; font-size: 1em;">
                     <i class="fas fa-paper-plane"></i> Dispatch Manual Batches to Selected Factories
                 </button>
             </div>
@@ -1204,6 +1210,8 @@
             document.getElementById('modal-new-contract').classList.add('active');
         }
 
+        let currentContractDispatched = 0;
+
         function openBatchSlicerModal(contractId) {
             const c = ALL_CONTRACTS.find(x => x.id === contractId);
             if (!c) return;
@@ -1212,15 +1220,21 @@
             currentContractClient = c.client_name;
             currentContractTotalUnits = c.total_units || 0;
 
+            // Calculate how many units have ALREADY been dispatched in existing batches
+            const existingBatches = ALL_BATCHES.filter(b => b.contract_id === contractId);
+            currentContractDispatched = existingBatches.reduce((acc, b) => acc + (parseInt(b.units_count) || 0), 0);
+
             document.getElementById('slicer-contract-title').textContent = c.client_name;
             document.getElementById('slicer-total-contract-units').textContent = `${(c.total_units || 0).toLocaleString()} pcs`;
+            document.getElementById('slicer-already-dispatched').textContent = `${currentContractDispatched.toLocaleString()} pcs`;
             
             // Clean client prefix (e.g. SER for Serena)
             const cleanPrefix = (c.client_name || 'CORP').replace(/[^A-Za-z0-9]/g, '').substring(0, 3).toUpperCase() || 'CORP';
             const uniqueCode1 = `#BATCH-${cleanPrefix}-${Math.floor(100 + Math.random() * 900)}`;
 
             const container = document.getElementById('manual-batch-rows');
-            const defaultUnits = Math.min(500, c.total_units || 500);
+            const remainingToSlice = Math.max(0, currentContractTotalUnits - currentContractDispatched);
+            const defaultUnits = Math.min(500, remainingToSlice || 500);
             const defaultDeadline = new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0];
 
             const optionsHtml = ALL_HUBS.map(h => 
@@ -1330,30 +1344,64 @@
         }
 
         function updateSlicerTotals() {
-            let allocated = 0;
+            let allocatedDraft = 0;
             let totalPayout = 0;
+            const rows = document.querySelectorAll('.manual-slice-row');
 
-            document.querySelectorAll('.manual-slice-row').forEach(row => {
+            rows.forEach(row => {
                 const units = parseInt(row.querySelector('.slice-units')?.value) || 0;
                 const payout = parseFloat(row.querySelector('.slice-payout')?.value) || 0;
-                allocated += units;
+                allocatedDraft += units;
                 totalPayout += (units * payout);
             });
 
-            const remaining = currentContractTotalUnits - allocated;
+            const totalAccounted = currentContractDispatched + allocatedDraft;
+            const unallocatedLeft = currentContractTotalUnits - totalAccounted;
+
             const badge = document.getElementById('slicer-remaining-badge');
-            if (remaining === 0) {
-                badge.style.color = '#10b981';
-                badge.textContent = `${allocated.toLocaleString()} / 0 remaining (100% Allocated)`;
-            } else if (remaining > 0) {
-                badge.style.color = '#f59e0b';
-                badge.textContent = `${allocated.toLocaleString()} / ${remaining.toLocaleString()} pcs remaining`;
+            const statusText = document.getElementById('slicer-status-text');
+            const helperBar = document.getElementById('slicer-helper-bar');
+            const dispatchBtn = document.getElementById('slicer-dispatch-btn');
+
+            if (unallocatedLeft === 0) {
+                if (badge) {
+                    badge.style.color = '#10b981';
+                    badge.textContent = `${allocatedDraft.toLocaleString()} pcs (All ${currentContractTotalUnits.toLocaleString()} pcs Allocated)`;
+                }
+                if (statusText) statusText.innerHTML = `<strong>100% of order covered.</strong> This dispatch of <strong>${allocatedDraft.toLocaleString()} pcs</strong> completely fulfills the ${currentContractTotalUnits.toLocaleString()} pcs contract.`;
+                if (helperBar) {
+                    helperBar.style.background = 'rgba(16,185,129,0.1)';
+                    helperBar.style.borderColor = 'rgba(16,185,129,0.3)';
+                }
+            } else if (unallocatedLeft > 0) {
+                if (badge) {
+                    badge.style.color = '#d4af37';
+                    badge.textContent = `${allocatedDraft.toLocaleString()} pcs (${unallocatedLeft.toLocaleString()} unassigned)`;
+                }
+                if (statusText) statusText.innerHTML = `Drafting <strong>${allocatedDraft.toLocaleString()} pcs</strong> across ${rows.length} factory batch(es). <strong>${unallocatedLeft.toLocaleString()} pcs</strong> will remain in the contract for future slicing.`;
+                if (helperBar) {
+                    helperBar.style.background = 'rgba(212,175,55,0.08)';
+                    helperBar.style.borderColor = 'rgba(212,175,55,0.25)';
+                }
             } else {
-                badge.style.color = '#ef4444';
-                badge.textContent = `${allocated.toLocaleString()} / Over-allocated by ${Math.abs(remaining)} pcs`;
+                if (badge) {
+                    badge.style.color = '#ef4444';
+                    badge.textContent = `${allocatedDraft.toLocaleString()} pcs (Over by ${Math.abs(unallocatedLeft).toLocaleString()} pcs)`;
+                }
+                if (statusText) statusText.innerHTML = `<span style="color:#ef4444; font-weight:700;">⚠️ Over-allocation:</span> Total of drafted + dispatched (${totalAccounted.toLocaleString()} pcs) exceeds contract total (${currentContractTotalUnits.toLocaleString()} pcs) by ${Math.abs(unallocatedLeft).toLocaleString()} pcs.`;
+                if (helperBar) {
+                    helperBar.style.background = 'rgba(239,68,68,0.1)';
+                    helperBar.style.borderColor = 'rgba(239,68,68,0.3)';
+                }
             }
 
-            document.getElementById('slicer-total-payouts').textContent = `Ksh ${totalPayout.toLocaleString()}`;
+            if (document.getElementById('slicer-total-payouts')) {
+                document.getElementById('slicer-total-payouts').textContent = `Ksh ${totalPayout.toLocaleString()}`;
+            }
+
+            if (dispatchBtn) {
+                dispatchBtn.innerHTML = `<i class="fas fa-paper-plane"></i> Dispatch ${allocatedDraft.toLocaleString()} pcs (${rows.length} Batch${rows.length > 1 ? 'es' : ''}) to Selected Factories`;
+            }
         }
 
         async function executeManualBatchDispatch() {
