@@ -22,6 +22,14 @@
       <priority>0.95</priority>
    </url>
 
+   <!-- Corporate Uniforms — high-value enterprise contracts -->
+   <url>
+      <loc>https://www.tailors.co.ke/corporate-uniforms.html</loc>
+      <lastmod>2026-09-01</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.90</priority>
+   </url>
+
    <!-- Tailor Onboarding — business growth -->
    <url>
       <loc>https://www.tailors.co.ke/tailor-onboarding.html</loc>

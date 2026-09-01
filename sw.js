@@ -3,6 +3,7 @@ const CACHE_NAME = 'tailors-cache-v3020';
 const urlsToCache = [
   '/about.html',
   '/choose-role.html',
+  '/corporate-uniforms.html',
   '/index.html',
   '/login.html',
   '/old_dashboard.html',
