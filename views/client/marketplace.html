@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase SDK -->
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788256385410"></script>
+    <script src="/js/core/offline-store.js?v=1788256783107"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <style>
         :root {
@@ -2944,25 +2944,13 @@
                 <button id="modal-tryon-btn" type="button" style="width: 100%; text-align: center; margin-top: 10px; padding: 10px 18px; font-weight: 700; font-size: 0.90em; border-radius: 10px; background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--brand-gold); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;" onmouseover="this.style.background='rgba(212, 175, 55, 0.25)';" onmouseout="this.style.background='rgba(212, 175, 55, 0.12)';">
                     <i class="fas fa-wand-magic-sparkles"></i> Try On with My Measurements
                 </button>
-        .ai-chat-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            cursor: pointer;
-            z-index: 1000;
-            transition: all 0.3s ease;
-            border: none;
-        }
+                <a id="modal-inquire-btn" href="#" style="text-align: center; margin-top: 8px; padding: 10px 20px; font-weight: 800; font-size: 0.92em; display: block; border-radius: 10px; background: linear-gradient(135deg, var(--brand-gold) 0%, #f3e5ab 50%, var(--brand-gold) 100%); color: #060c18; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3); transition: all 0.3s ease; flex-shrink: 0;" onmouseover="this.style.transform='translateY(-2px) scale(1.02)'; this.style.boxShadow='0 10px 24px rgba(212, 175, 55, 0.5)';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 6px 18px rgba(212, 175, 55, 0.3)';">Inquire About This <i class="fas fa-paper-plane" style="margin-left: 6px;"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Style Assistant Chatbot -->
+    <style>
         .ai-chat-btn {
             position: fixed;
             bottom: 30px;
