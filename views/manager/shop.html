@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase Client -->
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788257713061"></script>
+    <script src="/js/core/offline-store.js?v=1788258137872"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <style>
         :root {
@@ -721,6 +721,14 @@
                 padding: 0 5%;
             }
 
+            .shop-info-sidebar {
+                position: static !important;
+                max-height: none !important;
+                overflow-y: visible !important;
+                top: auto !important;
+                align-self: stretch !important;
+            }
+
             .form-row {
                 grid-template-columns: 1fr;
                 gap: 0;
@@ -1096,6 +1104,11 @@
                 gap: 8px;
             }
             .shop-info-sidebar {
+                position: static !important;
+                max-height: none !important;
+                overflow-y: visible !important;
+                top: auto !important;
+                align-self: stretch !important;
                 width: 100%;
             }
             .shop-profile-card {
@@ -1708,7 +1721,7 @@
     </footer>
 
     <!-- Scripting -->
-    <script src="../../js/core/config.js?v=1788257713061"></script>
+    <script src="../../js/core/config.js?v=1788258137872"></script>
     <script src="../../js/core/algorithm.js"></script>
     <script>
         var supabaseClient = window.supabaseClient || null;
