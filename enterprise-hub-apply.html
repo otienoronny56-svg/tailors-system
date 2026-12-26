@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Supabase Client & Master Config -->
-    <script src="js/core/config.js?v=1788281444057"></script>
+    <script src="js/core/config.js?v=1788294876558"></script>
     <script src="js/lib/supabase.min.js"></script>
 
     <style>
@@ -453,22 +453,14 @@
             margin: 15px 0;
         }
     </style>
+    <link id="ss-public-theme-css" rel="stylesheet" href="css/public-theme.css">
 </head>
 
 <body>
-    <!-- 🧭 TOP HEADER -->
-    <header>
-        <a href="index.html" class="logo-group">
-            <span class="logo-text">STITCH &amp; STYLES</span>
-            <span class="logo-sub">ENTERPRISE HUB NETWORK</span>
-        </a>
-
-        <div style="display: flex; gap: 10px; align-items: center;">
-            <a href="corporate-uniforms.html" class="btn-outline">
-                <i class="fas fa-arrow-left"></i> Back to Enterprise Overview
-            </a>
-        </div>
-    </header>
+    <!-- 🧭 UNIFIED STATIC HEADER -->
+    <div id="site-header-mount"></div>
+    <script src="js/ui/site-header.js"></script>
+    <div style="height: 68px;"></div>
 
     <div class="apply-container">
         <!-- Hero Title -->
@@ -893,6 +885,9 @@
             }
         }
     </script>
+    <!-- ===== UNIFIED STATIC FOOTER ===== -->
+    <div id="site-footer-mount"></div>
+    <script src="js/ui/site-footer.js"></script>
 </body>
 
 </html>

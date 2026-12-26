@@ -214,14 +214,10 @@ async function loadPlatformUsers() {
     if (!tbody) return;
 
     try {
-        // Fetch profiles and orgs in parallel using adminClient to bypass RLS and fetch clients
-        const adminClient = window.supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.serviceRoleKey, {
-            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-        });
-        
+        // Fetch profiles and orgs in parallel using authenticated client (enforced by RLS)
         const [profileRes, orgsRes] = await Promise.all([
-            adminClient.from('user_profiles').select('*'),
-            adminClient.from('organizations').select('id, name')
+            supabaseClient.from('user_profiles').select('*'),
+            supabaseClient.from('organizations').select('id, name')
         ]);
 
         if (profileRes.error) throw profileRes.error;

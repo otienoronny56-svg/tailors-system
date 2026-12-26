@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase Client -->
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788281444057"></script>
+    <script src="/js/core/offline-store.js?v=1788294876558"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <script src="/js/core/config.js"></script>
 
@@ -434,6 +434,7 @@
         }
     </style>
     <link rel="manifest" href="/manifest.json">
+    <link id="ss-public-theme-css" rel="stylesheet" href="../../css/public-theme.css">
 </head>
 
 <body>
@@ -450,31 +451,10 @@
             }
         })();
     </script>
-    <!-- Header -->
-    <header>
-        <a href="../../index.html" class="logo-group" style="text-decoration: none;">
-            <div class="logo-img-wrap">
-                <img src="../../logo.jpeg" alt="Logo">
-            </div>
-            <div class="logo-text-wrap">
-                <span class="logo-text">Stitch &amp; Styles</span>
-                <span class="logo-sub">Find Your Perfect Fit</span>
-            </div>
-        </a>
-        <nav>
-            <div class="nav-links">
-                <a href="../../index.html#categories-section">Categories</a>
-                <a href="../../index.html#providers-section">Providers</a>
-                <a href="marketplace.html">Marketplace</a>
-                <a href="blog.html" style="color: var(--gold);">Style Blog</a>
-                <a href="../../index.html#hiw-section">How It Works</a>
-            </div>
-            <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleBlogTheme()"
-                title="Toggle light/dark mode">
-                <i class="fas fa-moon" id="theme-icon"></i>
-            </button>
-        </nav>
-    </header>
+    <!-- ===== UNIFIED STATIC HEADER ===== -->
+    <div id="site-header-mount"></div>
+    <script src="../../js/ui/site-header.js" data-base="../../"></script>
+    <div style="height: 68px;"></div>
 
     <!-- Page Header & SEO Intro -->
     <section class="page-header">
@@ -599,6 +579,9 @@
         }
     </script>
     <script src="/js/core/init.js"></script>
+    <!-- ===== UNIFIED STATIC FOOTER ===== -->
+    <div id="site-footer-mount"></div>
+    <script src="../../js/ui/site-footer.js" data-base="../../"></script>
 </body>
 
 </html>

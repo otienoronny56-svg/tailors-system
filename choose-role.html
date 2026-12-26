@@ -34,7 +34,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase Client -->
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788281444057"></script>
+    <script src="/js/core/offline-store.js?v=1788294876558"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <style>
         :root {
@@ -267,7 +267,7 @@
         <a class="logout-link" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Cancel & Logout</a>
     </div>
 
-    <script src="js/core/config.js?v=1788281444057"></script>
+    <script src="js/core/config.js?v=1788294876558"></script>
     <script>
         var supabaseClient = window.supabaseClient || null;
         let currentUser = null;
@@ -275,10 +275,6 @@
         // Initialize clients
         try {
             supabaseClient = window.supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
-            // Lazy load admin client with service role privileges to bypass RLS during setup
-            window.adminClient = window.supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.serviceRoleKey, {
-                auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-            });
         } catch (e) {
             console.error("Initialization error:", e);
         }
@@ -329,7 +325,7 @@
             try {
                 if (role === 'client') {
                     // Create customer profile immediately using adminClient to bypass RLS
-                    const { error: profileError } = await window.adminClient.from('user_profiles').insert([{
+                    const { error: profileError } = await supabaseClient.from('user_profiles').insert([{
                         id: currentUser.id,
                         full_name: currentUser.user_metadata?.full_name || 'Customer',
                         role: 'client',

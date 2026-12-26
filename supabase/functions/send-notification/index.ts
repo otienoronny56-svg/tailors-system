@@ -4,8 +4,17 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
 // Utility for CORS
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-webhook-secret',
 };
+
+function escapeHtml(str: string): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 serve(async (req) => {
   // Handle CORS preflight
@@ -14,6 +23,17 @@ serve(async (req) => {
   }
 
   try {
+    // SECURITY: Require shared webhook secret so public callers cannot forge notifications
+    const expectedSecret = Deno.env.get('WEBHOOK_SECRET');
+    const providedSecret = req.headers.get('x-webhook-secret');
+    if (!expectedSecret || providedSecret !== expectedSecret) {
+      console.warn('🚫 Rejected unauthorized call to send-notification');
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 401,
+      });
+    }
+
     const body = await req.json();
     console.log("🔔 Webhook Payload Received:", JSON.stringify(body, null, 2));
     
@@ -361,8 +381,21 @@ serve(async (req) => {
       const domain = "https://tailors.co.ke";
 
       // SMART RECIPIENT RESOLUTION:
-      // Since 'recipient_id' might be bypassed (nuclear hack) or missing emails, we look up based on the sender
-      const isClientSender = (record.sender_id === inquiry.client_id) || (record.sender_id === record.recipient_id);
+      // marketplace_inquiries has no client_id column, so check client_email match and shop membership
+      const { data: shop } = await supabase.from('shops').select('organization_id, name').eq('id', inquiry.shop_id).single();
+      const senderEmail = (sender?.email || '').toLowerCase();
+      const inquiryEmail = (inquiry.client_email || '').toLowerCase();
+      const isShopStaff = !!(sender && shop?.organization_id && (await supabase
+        .from('user_profiles')
+        .select('id')
+        .eq('id', record.sender_id)
+        .eq('organization_id', shop.organization_id)
+        .in('role', ['owner', 'manager'])
+        .maybeSingle()).data);
+      const isClientSender = (record.sender_id === inquiry.client_id)
+        || (!!senderEmail && !!inquiryEmail && senderEmail === inquiryEmail)
+        || (record.sender_id === record.recipient_id)
+        || !isShopStaff;
       
       let recipientEmails: string[] = [];
       let recipientRole: string = 'client';
@@ -371,7 +404,6 @@ serve(async (req) => {
       if (isClientSender) {
         // Client sent a message. Notify the SHOP owners/managers
         recipientRole = 'owner';
-        const { data: shop } = await supabase.from('shops').select('organization_id').eq('id', inquiry.shop_id).single();
         if (shop && shop.organization_id) {
            const { data: managers } = await supabase
               .from('user_profiles')
@@ -426,13 +458,18 @@ serve(async (req) => {
         ? (record.message_text || '').substring(0, 50) + '...'
         : (record.message_text || '(media message)');
 
+      const safeSender = escapeHtml(senderName);
+      const safeClient = escapeHtml(clientName);
+      const safeShop = escapeHtml(shopDisplayName);
+      const safePreview = escapeHtml(preview);
+
       textMessage = `New message from ${senderName}. Log in to reply.`;
       emailSubject = `New Message from ${senderName}`;
-      emailHtml = `<h3>Hello ${clientName},</h3>
-                   <p>You have received a new message from <strong>${senderName}</strong>.</p>
-                   <p><em>"${preview}"</em></p>
+      emailHtml = `<h3>Hello ${safeClient},</h3>
+                   <p>You have received a new message from <strong>${safeSender}</strong>.</p>
+                   <p><em>"${safePreview}"</em></p>
                    <a href="${dashboardLink}" style="display:inline-block; padding:12px 20px; background-color:#1e293b; color:white; text-decoration:none; border-radius:6px; font-weight:bold;">View Message in Dashboard →</a>
-                   <p style="color:#888; font-size:0.85em; margin-top:16px;">This notification was sent from ${shopDisplayName} via tailors.co.ke</p>`;
+                   <p style="color:#888; font-size:0.85em; margin-top:16px;">This notification was sent from ${safeShop} via tailors.co.ke</p>`;
       
       console.log(`Determined recipient email: ${clientEmail} (Name: ${clientName})`);
     }

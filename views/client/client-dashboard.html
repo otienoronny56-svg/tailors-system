@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase Client -->
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788281444057"></script>
+    <script src="/js/core/offline-store.js?v=1788294876558"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <!-- Paystack Client -->
     <script src="https://js.paystack.co/v1/inline.js"></script>
@@ -2430,11 +2430,11 @@
         </div>
     </div>
 
-    <script src="../../js/core/config.js?v=1788281444057"></script>
-    <script src="../../js/core/algorithm.js?v=1788281444057"></script>
-    <script src="../../js/features/tryon-engine.js?v=1788281444057"></script>
-    <script src="../../js/ui/tryon-modal.js?v=1788281444057"></script>
-    <script src="../../js/features/dashboard-marketplace.js?v=1788281444057"></script>
+    <script src="../../js/core/config.js?v=1788294876558"></script>
+    <script src="../../js/core/algorithm.js?v=1788294876558"></script>
+    <script src="../../js/features/tryon-engine.js?v=1788294876558"></script>
+    <script src="../../js/ui/tryon-modal.js?v=1788294876558"></script>
+    <script src="../../js/features/dashboard-marketplace.js?v=1788294876558"></script>
 <script>
         var supabaseClient = window.supabaseClient || null;
         let currentUser = null;
@@ -3397,9 +3397,7 @@
                 const inquiryIds = thread.inquiries.map(i => i.id);
 
                 // Initialize an admin client to bypass RLS for hard deletion
-                const adminClient = window.supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.serviceRoleKey, {
-                    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'client-delete-key' }
-                });
+                const adminClient = supabaseClient;
 
                 const { error: msgErr } = await adminClient
                     .from('messages')
@@ -3473,9 +3471,7 @@
             if (inquiryIds.length === 0) return;
 
             try {
-                const adminClient = window.supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.serviceRoleKey, {
-                    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'client-delete-key' }
-                });
+                const adminClient = supabaseClient;
 
                 const { error: msgErr } = await adminClient
                     .from('messages')

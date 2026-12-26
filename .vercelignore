@@ -1,0 +1,12 @@
+# Prevent dev scripts, SQL schemas, raw originals, and sub-apps from being served publicly
+developer_tools/
+database/
+scratch/
+supabase/
+employee salary management/
+Pretty Stitches and Apparel/
+sir_george_suits/
+New folder/
+*.sql
+*.py
+.env

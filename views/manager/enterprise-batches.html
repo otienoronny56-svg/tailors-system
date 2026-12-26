@@ -17,17 +17,17 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788290227716"></script>
+    <script src="/js/core/offline-store.js?v=1788294876558"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../../js/core/config.js?v=1788290227716"></script>
-    <script src="../../js/utils/helpers.js?v=1788290227716"></script>
-    <script src="../../js/ui/theme.js?v=1788290227716"></script>
-    <script src="../../js/core/globals.js?v=1788290227716"></script>
-    <script src="../../js/core/init.js?v=1788290227716"></script>
-    <script src="../../js/core/auth.js?v=1788290227716"></script>
-    <script src="../../js/ui/sidebar.js?v=1788290227716"></script>
-    <script src="../../mobile-nav.js?v=1788290227716"></script>
+    <script src="../../js/core/config.js?v=1788294876558"></script>
+    <script src="../../js/utils/helpers.js?v=1788294876558"></script>
+    <script src="../../js/ui/theme.js?v=1788294876558"></script>
+    <script src="../../js/core/globals.js?v=1788294876558"></script>
+    <script src="../../js/core/init.js?v=1788294876558"></script>
+    <script src="../../js/core/auth.js?v=1788294876558"></script>
+    <script src="../../js/ui/sidebar.js?v=1788294876558"></script>
+    <script src="../../mobile-nav.js?v=1788294876558"></script>
 
     <style>
         .main-content {
@@ -225,7 +225,7 @@
 
         document.addEventListener('DOMContentLoaded', async () => {
             if (typeof APP_CONFIG !== 'undefined' && typeof supabase !== 'undefined') {
-                window.supabaseClient = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.serviceRoleKey || APP_CONFIG.supabaseKey);
+                window.supabaseClient = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
                 sb = window.supabaseClient;
             }
             if (typeof checkSession === 'function') {

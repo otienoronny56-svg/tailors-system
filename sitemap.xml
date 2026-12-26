@@ -25,9 +25,29 @@
    <!-- Corporate Uniforms — high-value enterprise contracts -->
    <url>
       <loc>https://www.tailors.co.ke/corporate-uniforms.html</loc>
-      <lastmod>2026-09-01</lastmod>
+      <lastmod>2026-11-19</lastmod>
       <changefreq>weekly</changefreq>
-      <priority>0.90</priority>
+      <priority>0.95</priority>
+      <image:image>
+         <image:loc>https://www.tailors.co.ke/corporate/web/pexels-arc-touche-1884694748-35685914.jpg</image:loc>
+         <image:title>Double-Breasted Executive Corporate Suits in Nairobi — Stitch &amp; Styles Kenya</image:title>
+      </image:image>
+      <image:image>
+         <image:loc>https://www.tailors.co.ke/corporate/web/pexels-cottonbro-9199091.jpg</image:loc>
+         <image:title>Luxury Hotel Hospitality Waistcoat Uniform Kenya — Stitch &amp; Styles</image:title>
+      </image:image>
+      <image:image>
+         <image:loc>https://www.tailors.co.ke/corporate/web/pexels-ifeyinkastudios-30952836.jpg</image:loc>
+         <image:title>Executive Double-Breasted Chef Coat Nairobi — Stitch &amp; Styles Kenya</image:title>
+      </image:image>
+   </url>
+
+   <!-- Enterprise Hub Onboarding -->
+   <url>
+      <loc>https://www.tailors.co.ke/enterprise-hub-apply.html</loc>
+      <lastmod>2026-11-25</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.85</priority>
    </url>
 
    <!-- Tailor Onboarding — business growth -->

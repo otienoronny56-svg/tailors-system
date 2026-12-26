@@ -2874,175 +2874,17 @@
 
     </style>
     <link rel="manifest" href="manifest.json">
+    <link id="ss-public-theme-css" rel="stylesheet" href="css/public-theme.css">
 </head>
 
 <body>
 
-    <!-- ===== HEADER ===== -->
-    <header id="main-header">
-        <a href="#" class="logo-group" style="flex-direction: row; align-items: center; gap: 10px; text-decoration: none;">
-            <div style="width: 36px; height: 36px; border-radius: 8px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(212, 175, 55, 0.15); border: 1px solid var(--gold-border); flex-shrink: 0;">
-                <img src="logo.jpeg" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
-            </div>
-            <div style="display: flex; flex-direction: column;">
-                <span class="logo-text" style="font-size: 1.1em; line-height: 1.1; margin-bottom: 1px;">Stitch &amp; Styles</span>
-                <span class="logo-sub" style="font-size: 0.5em; letter-spacing: 1.5px;">Find Your Perfect Fit</span>
-            </div>
-        </a>
-        
-        <nav id="main-nav">
-            <div class="nav-links">
-                <!-- Dropdown 1: Tailoring Services -->
-                <div class="nav-dropdown-item">
-                    <a href="#categories-section">Services <i class="fas fa-chevron-down chevron-icon"></i></a>
-                    <div class="mega-dropdown-menu">
-                        <div class="mega-grid">
-                            <a href="views/client/marketplace.html?category=suits" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-user-tie"></i></div>
-                                <div>
-                                    <div class="mega-title">Custom Suits <span class="mega-badge">Hot</span></div>
-                                    <div class="mega-desc">2-piece & 3-piece bespoke tailored suits.</div>
-                                </div>
-                            </a>
-                            <a href="views/client/marketplace.html?category=african" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-vest"></i></div>
-                                <div>
-                                    <div class="mega-title">African Wear</div>
-                                    <div class="mega-desc">Kaftans, Kaunda & Senator suits.</div>
-                                </div>
-                            </a>
-                            <a href="views/client/marketplace.html?category=dresses" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-female"></i></div>
-                                <div>
-                                    <div class="mega-title">Women's Fashion</div>
-                                    <div class="mega-desc">Custom gowns, skirt suits & dresses.</div>
-                                </div>
-                            </a>
-                            <a href="views/client/marketplace.html?tab=listings" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-cut"></i></div>
-                                <div>
-                                    <div class="mega-title">Alterations & Fitting</div>
-                                    <div class="mega-desc">Precision resizing & style tweaks.</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+    <!-- ===== UNIFIED STATIC HEADER ===== -->
+    <div id="site-header-mount"></div>
+    <script src="js/ui/site-header.js"></script>
 
-                <!-- Dropdown 2: Marketplace & Solutions -->
-                <div class="nav-dropdown-item">
-                    <a href="views/client/marketplace.html">Marketplace <i class="fas fa-chevron-down chevron-icon"></i></a>
-                    <div class="mega-dropdown-menu">
-                        <div class="mega-grid">
-                            <a href="views/client/marketplace.html?tab=listings" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-th-large"></i></div>
-                                <div>
-                                    <div class="mega-title">Browse Garments</div>
-                                    <div class="mega-desc">Explore ready & custom designs.</div>
-                                </div>
-                            </a>
-                            <a href="views/client/marketplace.html?tab=shops" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-store"></i></div>
-                                <div>
-                                    <div class="mega-title">Verified Tailor Shops</div>
-                                    <div class="mega-desc">Top fashion houses in Kenya.</div>
-                                </div>
-                            </a>
-                            <a href="views/client/track.html" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-route"></i></div>
-                                <div>
-                                    <div class="mega-title">Order Tracker <span class="mega-badge">Live</span></div>
-                                    <div class="mega-desc">Real-time status from stitch to delivery.</div>
-                                </div>
-                            </a>
-                            <a href="tailor-onboarding.html" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-chart-line"></i></div>
-                                <div>
-                                    <div class="mega-title">Tailor SaaS Portal</div>
-                                    <div class="mega-desc">Grow your tailor shop business.</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Dropdown 3: Resources & Company -->
-                <div class="nav-dropdown-item">
-                    <a href="about.html">Resources <i class="fas fa-chevron-down chevron-icon"></i></a>
-                    <div class="mega-dropdown-menu" style="width: 500px;">
-                        <div class="mega-grid">
-                            <a href="views/client/blog.html" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-newspaper"></i></div>
-                                <div>
-                                    <div class="mega-title">Style Blog</div>
-                                    <div class="mega-desc">Fashion guides & trend analysis.</div>
-                                </div>
-                            </a>
-                            <a href="pricing.html" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-tags"></i></div>
-                                <div>
-                                    <div class="mega-title">Pricing & Plans</div>
-                                    <div class="mega-desc">Transparent pricing for clients & tailors.</div>
-                                </div>
-                            </a>
-                            <a href="about.html" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-info-circle"></i></div>
-                                <div>
-                                    <div class="mega-title">About Us</div>
-                                    <div class="mega-desc">Our story, mission & fashion tech vision.</div>
-                                </div>
-                            </a>
-                            <a href="support.html" class="mega-link-card">
-                                <div class="mega-icon-wrap"><i class="fas fa-headset"></i></div>
-                                <div>
-                                    <div class="mega-title">Support Center</div>
-                                    <div class="mega-desc">24/7 help desk & inquiry assistance.</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="corporate-uniforms.html" style="color: var(--gold); font-weight: 700;"><i class="fas fa-shield-alt" style="margin-right: 4px;"></i> Corporate Uniforms</a>
-                <a href="pricing.html">Pricing</a>
-                <a href="#hiw-section">How It Works</a>
-            </div>
-            
-            <div id="nav-auth-area">
-                <button class="theme-toggle" onclick="toggleTheme()" style="background:transparent; border:none; color:var(--gold); cursor:pointer; font-size:1.2em; margin-right: 15px;"><i class="fas fa-moon theme-toggle-icon"></i></button>
-                <button id="installAppBtn" style="display: none;" class="btn-signup"><i class="fas fa-download"></i> Install App</button>
-                <a href="./login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Log In</a>
-                <a href="./login.html?mode=signup" class="btn-signup"><i class="fas fa-user-plus"></i> Sign Up</a>
-            </div>
-
-            <div class="mobile-actions">
-                <div id="mobile-quick-auth">
-                    <a href="./login.html" class="mobile-auth-icon" aria-label="Log In"><i class="fas fa-user-circle"></i></a>
-                </div>
-                <button class="mobile-menu-btn" id="mobile-toggle-btn" aria-label="Toggle Navigation Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <!-- ===== MOBILE DRAWER MENU ===== -->
-    <div class="mobile-drawer-overlay" id="mobile-overlay"></div>
-    <div class="mobile-drawer" id="mobile-drawer">
-        <div class="mobile-drawer-links">
-            <a href="corporate-uniforms.html" onclick="closeDrawer()" style="color: var(--gold); font-weight: 700;"><i class="fas fa-shield-alt"></i> Corporate Uniforms</a>
-            <a href="#categories-section" onclick="closeDrawer()"><i class="fas fa-th-large"></i> Categories</a>
-            <a href="#providers-section" onclick="closeDrawer()"><i class="fas fa-store"></i> Providers</a>
-            <a href="pricing.html" onclick="closeDrawer()"><i class="fas fa-tags"></i> Pricing</a>
-            <a href="about.html" onclick="closeDrawer()"><i class="fas fa-info-circle"></i> About Us</a>
-            <a href="views/client/blog.html" onclick="closeDrawer()"><i class="fas fa-newspaper"></i> Style Blog</a>
-            <a href="#hiw-section" onclick="closeDrawer()"><i class="fas fa-question-circle"></i> How It Works</a>
-        </div>
-        <div id="mobile-drawer-auth" style="display:flex; flex-direction:column; gap:16px;">
-            <a href="./login.html" class="btn-login" style="text-align:center; display:block;"><i class="fas fa-sign-in-alt"></i> Log In</a>
-            <a href="./login.html?mode=signup" class="btn-signup" style="text-align:center; display:block;"><i class="fas fa-user-plus"></i> Sign Up</a>
-        </div>
-    </div>
+    
+    
 
     <!-- ===== HERO SECTION ===== -->
     <section class="hero">
@@ -3262,7 +3104,7 @@
         </div>
 
         <div class="showcase-visual-wrap">
-            <img src="./assets/events_gala_fashion.jpg" alt="East African couple in bespoke evening gala attire in natural golden hour sunlight" class="showcase-visual-img" loading="lazy">
+            <img src="./assets/open_gala_gown.jpg" alt="Bespoke crimson evening gala gown tailored for formal events" class="showcase-visual-img" loading="lazy" style="object-position: center 20%;">
             <div class="showcase-visual-badge">
                 <i class="fas fa-sun" style="color: #f59e0b;"></i> Natural Lighting &bull; Gala Couture 2026
             </div>
@@ -3272,7 +3114,7 @@
     <!-- ===== CORPORATE WEAR & BULK MANUFACTURING SHOWCASE ===== -->
     <div class="showcase-banner-grid reverse" id="corporate-manufacturing-section">
         <div class="showcase-visual-wrap">
-            <img src="./assets/corporate_wear_showcase.jpg" alt="Kenyan corporate executives in tailored corporate suits and blazers in modern sunlit Nairobi atrium" class="showcase-visual-img" loading="lazy">
+            <img src="./corporate/web/pexels-arc-touche-1884694748-35685914.jpg" alt="Kenyan corporate executives in tailored double-breasted corporate suits by Stitch &amp; Styles" class="showcase-visual-img" loading="lazy" style="object-position: center 15%;">
             <div class="showcase-visual-badge">
                 <i class="fas fa-industry" style="color: #10b981;"></i> Enterprise Manufacturing &bull; 50 to 5,000+ pcs
             </div>
@@ -3355,7 +3197,7 @@
         </div>
 
         <div class="showcase-visual-wrap">
-            <img src="./assets/artisan_tailor_workshop.jpg" alt="Master Kenyan tailor hand-measuring and chalking wool fabric on wooden workshop bench in bright morning natural sunlight" class="showcase-visual-img" loading="lazy">
+            <img src="./assets/open_suit_mannequin.jpg" alt="Master tailor measuring a bespoke waistcoat in a sunlit atelier" class="showcase-visual-img" loading="lazy" style="object-position: center 20%;">
             <div class="showcase-visual-badge">
                 <i class="fas fa-check-double" style="color: #10b981;"></i> Verified Kenyan Atelier Craftsmanship
             </div>
@@ -3460,7 +3302,7 @@
                 <a href="./login.html" class="btn-feature">See it in action <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="feature-image-wrap">
-                <div class="feature-mockup" style="background-image: url('./assets/mpesa_integration.png'); background-size: contain; background-repeat: no-repeat; background-position: center; cursor: pointer;" onclick="openSimpleImageModal('./assets/mpesa_integration.png')"></div>
+                <div class="feature-mockup" style="background-image: url('./assets/open_mobile_pay_wm.jpg'); background-size: cover; background-repeat: no-repeat; background-position: center; cursor: pointer;" onclick="openSimpleImageModal('./assets/open_mobile_pay_wm.jpg')"></div>
             </div>
         </div>
 
@@ -3479,7 +3321,7 @@
                 <a href="./login.html" class="btn-feature">See it in action <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="feature-image-wrap">
-                <div class="feature-mockup" style="background-image: url('./assets/automated_communications.png'); background-size: contain; background-repeat: no-repeat; background-position: center; cursor: pointer;" onclick="openSimpleImageModal('./assets/automated_communications.png')"></div>
+                <div class="feature-mockup" style="background-image: url('./assets/open_comms_wm.jpg'); background-size: cover; background-repeat: no-repeat; background-position: center; cursor: pointer;" onclick="openSimpleImageModal('./assets/open_comms_wm.jpg')"></div>
             </div>
         </div>
 
@@ -3502,7 +3344,7 @@
                 <a href="views/client/marketplace.html" class="btn-feature">Explore Marketplace <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="feature-image-wrap">
-                <div class="feature-mockup" style="background-image: url('./assets/real_time_tracking.png'); background-size: contain; background-repeat: no-repeat; background-position: center; cursor: pointer;" onclick="openSimpleImageModal('./assets/real_time_tracking.png')"></div>
+                <div class="feature-mockup" style="background-image: url('./assets/open_order_tracking.jpg'); background-size: cover; background-repeat: no-repeat; background-position: center; cursor: pointer;" onclick="openSimpleImageModal('./assets/open_order_tracking.jpg')"></div>
             </div>
         </div>
 
@@ -3653,50 +3495,9 @@
     </div>
 
     <!-- ===== FOOTER ===== -->
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand">
-                <div class="logo-group">
-                    <span class="logo-text">Stitch & Styles Kenya</span>
-                    <span class="logo-sub">Find Your Perfect Fit</span>
-                </div>
-                <p>Empowering Kenya's creative fashion ecosystem by connecting clients with verified custom designers and tailors.</p>
-            </div>
-            <div class="footer-col">
-                <h5>Explore</h5>
-                <ul>
-                    <li><a href="views/client/marketplace.html?tab=shops">Browse Shops</a></li>
-                    <li><a href="views/client/marketplace.html">Bespoke Design</a></li>
-                    <li><a href="views/client/marketplace.html?category=Watches">Luxury Watches</a></li>
-                    <li><a href="views/client/marketplace.html?category=Shoes">Custom Shoes</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h5>Business Portals</h5>
-                <ul>
-                    <li><a href="corporate-uniforms.html" style="color: var(--gold); font-weight: 700;">Corporate Uniforms</a></li>
-                    <li><a href="./login.html">Provider Login</a></li>
-                    <li><a href="./login.html?mode=signup">Register Shop</a></li>
-                    <li><a href="pricing.html">Pricing</a></li>
-                    <li><a href="./login.html">Order Management</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h5>Company</h5>
-                <ul>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="#hiw-section">How It Works</a></li>
-                    <li><a href="terms.html">Terms &amp; Conditions</a></li>
-                    <li><a href="privacy.html">Privacy Policy</a></li>
-                    <li><a href="support.html">Support Center</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Stitch & Styles Kenya. All Rights Reserved. Crafted with care in Kenya.<br>
-            <a href="https://wa.me/254745806488" target="_blank" style="color: var(--brand-gold); text-decoration: none; font-size: 0.9em; margin-top: 8px; display: inline-block;">Designed and Engineered by Systems By Ronny</a></p>
-        </div>
-    </footer>
+        <!-- ===== UNIFIED STATIC FOOTER ===== -->
+    <div id="site-footer-mount"></div>
+    <script src="js/ui/site-footer.js"></script>
 
     <!-- ===== SCRIPTS ===== -->
     <script src="js/core/config.js?v=1788294876558"></script>

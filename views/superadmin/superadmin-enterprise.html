@@ -17,10 +17,10 @@
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
     <script src="/js/lib/supabase.min.js"></script>
-    <script src="/js/core/offline-store.js?v=1788291109917"></script>
+    <script src="/js/core/offline-store.js?v=1788294876558"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="../../js/core/config.js?v=1788291109917"></script>
+    <script src="../../js/core/config.js?v=1788294876558"></script>
 
     <style>
         .main-content {
@@ -950,7 +950,7 @@
 
         document.addEventListener('DOMContentLoaded', async () => {
             if (typeof APP_CONFIG !== 'undefined' && typeof supabase !== 'undefined') {
-                sb = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.serviceRoleKey || APP_CONFIG.supabaseKey);
+                sb = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
             }
             document.getElementById('contract-search')?.addEventListener('input', () => renderContractsTable());
             await loadEnterpriseData();
