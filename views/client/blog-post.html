@@ -5,16 +5,16 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKKW51QFZ5"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-TKKW51QFZ5');
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TKKW51QFZ5');
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Post | Stitch & Styles Kenya</title>
-    <!-- Dynamic SEO tags will be injected via JS -->
-    <link rel="icon" type="image/png" href="../../logo.jpeg">
+    <title>Article | Stitch &amp; Styles Kenya</title>
+    <link rel="canonical" id="canonical-link" href="https://www.tailors.co.ke/views/client/blog.html">
+    <link rel="icon" type="image/jpeg" href="../../logo.jpeg">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
     <!-- FontAwesome -->
@@ -29,99 +29,535 @@
         /* ===== DESIGN TOKENS ===== */
         :root {
             --bg-deep: #030712;
-            --bg-card: rgba(17, 24, 39, 0.7);
+            --bg-surface: #0b1220;
+            --bg-card: #0f172a;
+            --bg-card-translucent: rgba(15, 23, 42, 0.85);
             --gold: #d4af37;
-            --gold-border: rgba(212, 175, 55, 0.25);
-            --gold-glow: rgba(212, 175, 55, 0.15);
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --text-slate: #d1d5db;
-            --border-glass: rgba(255, 255, 255, 0.08);
-            --font-display: 'Playfair Display', serif;
-            --font-sans: 'Plus Jakarta Sans', sans-serif;
-            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            --bg-header: rgba(3, 7, 18, 0.9);
+            --gold-light: #f3cd57;
+            --gold-border: rgba(212, 175, 55, 0.3);
+            --gold-glow: rgba(212, 175, 55, 0.14);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-slate: #cbd5e1;
+            --border-glass: rgba(255, 255, 255, 0.09);
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
             --meta-pill-bg: rgba(255, 255, 255, 0.05);
-            --article-title-color: #fff;
-            --share-icon-color: #fff;
+            --shadow-article: 0 24px 60px rgba(0, 0, 0, 0.45);
+            --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         [data-theme="light"] {
-            --bg-deep: #f5f5f0;
+            --bg-deep: #f7f6f2;
+            --bg-surface: #efede6;
             --bg-card: #ffffff;
-            --text-main: #111827;
-            --text-muted: #4b5563;
-            --text-slate: #374151;
-            --border-glass: rgba(0, 0, 0, 0.08);
-            --gold-glow: rgba(212, 175, 55, 0.1);
-            --meta-pill-bg: rgba(0, 0, 0, 0.04);
-            --article-title-color: #111827;
-            --share-icon-color: #374151;
+            --bg-card-translucent: rgba(255, 255, 255, 0.96);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-slate: #334155;
+            --border-glass: rgba(15, 23, 42, 0.09);
+            --gold-glow: rgba(212, 175, 55, 0.12);
+            --meta-pill-bg: rgba(15, 23, 42, 0.045);
+            --shadow-article: 0 18px 44px rgba(15, 23, 42, 0.09);
         }
 
-        /* ===== RESET & BASE ===== */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: var(--font-sans); background-color: var(--bg-deep); color: var(--text-main); line-height: 1.8; font-size: 1.1em; transition: background-color 0.3s, color 0.3s; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-        /* ===== HEADER ===== */
-        header { position: fixed; top: 0; left: 0; width: 100%; padding: 14px 8%; background: rgba(3, 7, 18, 0.9); backdrop-filter: blur(20px); display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        .logo-group { display: flex; flex-direction: row; align-items: center; gap: 14px; text-decoration: none; }
-        .logo-img-wrap { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.25); flex-shrink: 0; }
-        .logo-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
-        .logo-text-wrap { display: flex; flex-direction: column; }
-        .logo-text { font-family: var(--font-display); font-weight: 700; font-size: 1.25em; color: var(--gold); letter-spacing: 0.5px; line-height: 1.1; margin-bottom: 2px; }
-        .logo-sub { font-size: 0.5em; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
-        nav { display: flex; align-items: center; gap: 32px; }
-        .nav-links { display: flex; align-items: center; gap: 28px; }
-        .nav-links a { color: var(--text-slate); text-decoration: none; font-weight: 500; font-size: 0.92em; transition: var(--transition-smooth); position: relative; padding: 4px 0; }
-        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--gold); transition: var(--transition-smooth); }
-        .nav-links a:hover { color: var(--gold); }
-        .nav-links a:hover::after { width: 100%; }
-        .theme-toggle-btn { background: transparent; border: none; color: var(--gold); cursor: pointer; font-size: 1.15em; padding: 6px; border-radius: 6px; transition: var(--transition-smooth); }
-        .theme-toggle-btn:hover { background: var(--gold-glow); }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
 
-        /* ===== ARTICLE STYLES ===== */
-        .article-hero { margin-top: 80px; width: 100%; height: 50vh; min-height: 400px; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-glass); }
-        .article-hero img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
-        
-        .article-container { max-width: 800px; margin: -100px auto 80px; position: relative; z-index: 10; background: var(--bg-deep); padding: 40px; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
-        
-        .article-header { text-align: center; margin-bottom: 40px; }
-        .article-date { color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85em; margin-bottom: 15px; display: block; }
-        .article-title { font-family: var(--font-display); font-size: 3em; color: var(--article-title-color); line-height: 1.2; font-weight: 600; margin-bottom: 20px;}
-        
-        .article-body { color: var(--text-slate); font-weight: 300; }
-        .article-body p { margin-bottom: 25px; }
-        .article-body h2, .article-body h3 { font-family: var(--font-display); color: var(--gold); margin: 40px 0 20px; font-weight: 600; }
-        
-        .meta-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 25px; }
-        .meta-pill { background: var(--meta-pill-bg); color: var(--text-slate); font-size: 0.7em; padding: 6px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid var(--border-glass); }
-        .views-pill { color: var(--gold); background: var(--gold-glow); border-color: var(--gold-border); }
-        
-        /* Share & Back */
-        .article-footer { margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border-glass); display: flex; justify-content: space-between; align-items: center; }
-        .back-link { color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.3s; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; }
-        .back-link:hover { color: var(--gold); }
-        
-        .share-links { display: flex; gap: 15px; }
-        .share-links a { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-card); display: flex; align-items: center; justify-content: center; color: var(--share-icon-color); text-decoration: none; transition: var(--transition-smooth); border: 1px solid var(--border-glass); }
-        .share-links a:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-3px); }
+        .page-main {
+            flex: 1;
+            width: 100%;
+        }
 
-        /* Loading */
-        #loading-state { text-align: center; padding: 150px 0; color: var(--text-muted); }
-        #loading-state i { color: var(--gold); font-size: 3em; margin-bottom: 15px; }
+        /* ===== HERO ===== */
+        .article-hero {
+            width: 100%;
+            height: clamp(280px, 48vh, 500px);
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-surface);
+        }
 
-        @media (max-width: 768px) {
-            header { flex-direction: column; gap: 12px; padding: 12px 5%; align-items: center; }
-            nav { width: 100%; display: flex; justify-content: space-between; align-items: center; }
-            .nav-links { display: flex; gap: 16px; overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .theme-toggle-btn { flex-shrink: 0; margin-left: 10px; }
-            .article-hero { margin-top: 100px; height: 35vh; min-height: 250px; }
-            .article-container { margin: 0 auto; border-radius: 0; padding: 20px 15px; border-left: none; border-right: none; }
-            .article-title { font-size: 1.3em; margin-bottom: 15px; }
-            .article-body { font-size: 0.95em; }
-            .article-footer { flex-direction: column; gap: 20px; align-items: flex-start; }
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .article-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(3, 7, 18, 0.2) 0%,
+                rgba(3, 7, 18, 0.05) 45%,
+                var(--bg-deep) 100%
+            );
+            pointer-events: none;
+        }
+
+        /* ===== ARTICLE CARD ===== */
+        .article-container {
+            max-width: 820px;
+            margin: -96px auto 56px;
+            position: relative;
+            z-index: 10;
+            background: var(--bg-card);
+            padding: 44px 48px;
+            border-radius: 18px;
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-article);
+        }
+
+        .breadcrumb-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb-top a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .breadcrumb-top a:hover {
+            text-decoration: underline;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 34px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .meta-pill {
+            background: var(--meta-pill-bg);
+            color: var(--text-slate);
+            font-size: 0.72rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .meta-pill i {
+            color: var(--gold);
+        }
+
+        .views-pill {
+            color: var(--gold);
+            background: var(--gold-glow);
+            border-color: var(--gold-border);
+        }
+
+        .article-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+            color: var(--text-main);
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        /* ===== ARTICLE BODY ===== */
+        .article-body {
+            color: var(--text-slate);
+            font-size: 1.03rem;
+            line-height: 1.85;
+            word-wrap: break-word;
+        }
+
+        .article-body p {
+            margin-bottom: 20px;
+        }
+
+        .article-body h2,
+        .article-body h3,
+        .article-body h4 {
+            font-family: var(--font-display);
+            color: var(--gold);
+            margin: 34px 0 14px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .article-body h2 { font-size: 1.65rem; }
+        .article-body h3 { font-size: 1.32rem; }
+
+        .article-body ul,
+        .article-body ol {
+            margin: 0 0 22px 24px;
+        }
+
+        .article-body li {
+            margin-bottom: 8px;
+        }
+
+        .article-body strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .article-body a {
+            color: var(--gold);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .article-body blockquote {
+            border-left: 3px solid var(--gold);
+            background: var(--gold-glow);
+            padding: 16px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 24px 0;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        .article-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 24px 0;
+            display: block;
+            border: 1px solid var(--border-glass);
+        }
+
+        .article-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 0.92rem;
+            display: block;
+            overflow-x: auto;
+        }
+
+        .article-body th,
+        .article-body td {
+            border: 1px solid var(--border-glass);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .article-body th {
+            background: var(--gold-glow);
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* ===== INLINE CTA ===== */
+        .article-cta {
+            margin-top: 38px;
+            padding: 24px 26px;
+            border-radius: 14px;
+            background: var(--gold-glow);
+            border: 1px solid var(--gold-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .article-cta h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .article-cta p {
+            font-size: 0.9rem;
+            color: var(--text-slate);
+            margin: 0;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold);
+            color: #030712;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 10px 20px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            white-space: nowrap;
+        }
+
+        .cta-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* ===== ARTICLE FOOTER (LIKE, SHARE, BACK) ===== */
+        .article-footer {
+            margin-top: 36px;
+            padding-top: 26px;
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s ease;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        .footer-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .like-btn {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border-glass);
+            background: var(--meta-pill-bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .like-btn:hover {
+            border-color: rgba(239, 68, 68, 0.45);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .like-btn i {
+            color: #ef4444;
+        }
+
+        .like-btn.liked {
+            border-color: rgba(239, 68, 68, 0.45);
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        .like-note {
+            font-size: 0.8rem;
+            color: var(--gold);
+            display: none;
+        }
+
+        .share-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .share-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .share-group a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--meta-pill-bg);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--border-glass);
+            font-size: 0.92rem;
+        }
+
+        .share-group a:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #030712;
+            transform: translateY(-2px);
+        }
+
+        /* ===== RELATED ARTICLES ===== */
+        .related-section {
+            max-width: 1120px;
+            margin: 0 auto 76px;
+            padding: 0 5%;
+        }
+
+        .related-heading {
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            color: var(--text-main);
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .related-heading span {
+            color: var(--gold);
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .related-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            overflow: hidden;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .related-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-border);
+        }
+
+        .related-media {
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: var(--bg-surface);
+        }
+
+        .related-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .related-body {
+            padding: 16px 18px;
+        }
+
+        .related-date {
+            font-size: 0.72rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .related-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: var(--text-main);
+            line-height: 1.32;
+            font-weight: 600;
+        }
+
+        /* ===== LOADING / ERROR ===== */
+        #loading-state {
+            text-align: center;
+            padding: 140px 20px;
+            color: var(--text-muted);
+        }
+
+        #loading-state i {
+            color: var(--gold);
+            font-size: 2.4rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .related-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 680px) {
+            .article-hero {
+                height: 260px;
+            }
+            .article-container {
+                margin: -42px 0 42px;
+                border-radius: 18px 18px 0 0;
+                padding: 26px 20px 30px;
+                border-left: none;
+                border-right: none;
+            }
+            .article-body {
+                font-size: 0.98rem;
+            }
+            .article-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
     <link rel="manifest" href="/manifest.json">
@@ -131,7 +567,7 @@
 <body>
     <!-- Theme Initializer -->
     <script>
-        (function() {
+        (function () {
             const saved = localStorage.getItem('theme');
             if (saved === 'light') {
                 document.documentElement.setAttribute('data-theme', 'light');
@@ -142,169 +578,401 @@
             }
         })();
     </script>
+
     <!-- ===== UNIFIED STATIC HEADER ===== -->
     <div id="site-header-mount"></div>
     <script src="../../js/ui/site-header.js" data-base="../../"></script>
     <div style="height: 68px;"></div>
 
-    <div id="loading-state">
-        <i class="fas fa-circle-notch fa-spin"></i>
-        <p>Loading article...</p>
-    </div>
-
-    <div id="article-content" style="display: none;">
-        <div class="article-hero">
-            <img id="hero-img" src="../../hero_bg.png" alt="Hero Image">
+    <div class="page-main">
+        <div id="loading-state">
+            <i class="fas fa-circle-notch fa-spin"></i>
+            <p>Loading article...</p>
         </div>
 
-        <main class="article-container">
-            <header class="article-header">
-                <div class="meta-tags" id="post-meta"></div>
-                <h1 class="article-title" id="post-title"></h1>
-            </header>
-            
-            <div class="article-body" id="post-body">
-                <!-- Content injected here -->
+        <div id="article-content" style="display: none;">
+            <div class="article-hero">
+                <img id="hero-img" src="../../assets/open_suit_mannequin.jpg" alt="Stitch &amp; Styles Kenya" onerror="this.onerror=null;this.src='../../assets/open_suit_mannequin.jpg';">
             </div>
-            
-                <!-- ===== UNIFIED STATIC FOOTER ===== -->
-    <div id="site-footer-mount"></div>
-    <script src="../../js/ui/site-footer.js" data-base="../../"></script>
-        </main>
+
+            <main class="article-container">
+                <div class="breadcrumb-top">
+                    <a href="blog.html"><i class="fas fa-arrow-left"></i> The Style Edit</a>
+                    <span id="post-read-time"></span>
+                </div>
+
+                <header class="article-header">
+                    <div class="meta-tags" id="post-meta"></div>
+                    <h1 class="article-title" id="post-title"></h1>
+                </header>
+
+                <article class="article-body" id="post-body"></article>
+
+                <section class="article-cta">
+                    <div>
+                        <h3>Work with Verified Nairobi Tailoring Hubs</h3>
+                        <p>Explore custom corporate uniforms, protective wear, or bespoke tailoring across Kenya.</p>
+                    </div>
+                    <a href="../../corporate-catalog.html" class="cta-btn">Request a Quote <i class="fas fa-arrow-right"></i></a>
+                </section>
+
+                <footer class="article-footer">
+                    <a href="blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to All Articles</a>
+
+                    <div class="footer-actions">
+                        <button type="button" id="like-btn" class="like-btn" onclick="toggleLike()" aria-label="Like this article">
+                            <i id="like-icon" class="far fa-heart"></i>
+                            <span id="like-count">0</span>
+                            <span>Likes</span>
+                        </button>
+                        <span id="like-note" class="like-note"></span>
+
+                        <div class="share-group">
+                            <span class="share-label">Share</span>
+                            <a id="share-wa" href="#" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a id="share-fb" href="#" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a id="share-tw" href="#" target="_blank" rel="noopener" aria-label="Share on X"><i class="fab fa-twitter"></i></a>
+                            <a id="share-copy" href="#" aria-label="Copy link" onclick="copyArticleLink(event)"><i class="fas fa-link"></i></a>
+                        </div>
+                    </div>
+                </footer>
+            </main>
+
+            <section id="related-section" class="related-section" style="display: none;">
+                <h2 class="related-heading">More from <span>The Style Edit</span></h2>
+                <div id="related-grid" class="related-grid"></div>
+            </section>
+        </div>
     </div>
 
+    <!-- ===== UNIFIED STATIC FOOTER (FULL WIDTH) ===== -->
+    <div id="site-footer-mount"></div>
+    <script src="../../js/ui/site-footer.js" data-base="../../"></script>
+
     <script>
+        const FALLBACK_BLOG_IMG = '../../assets/open_suit_mannequin.jpg';
+        const SLUG_REAL_COVERS = {
+            'sustainable-fashion-future-kenyan-tailoring': 'https://www.tailors.co.ke/assets/open_suit_mannequin.jpg',
+            'choosing-perfect-fabric-bespoke-suit-nairobi': 'https://www.tailors.co.ke/corporate/web/pexels-kazys-photography-2151238955-31882325.jpg',
+            'mastering-stitch-and-styles-tutorial': 'https://www.tailors.co.ke/assets/open_corporate_exec.jpg',
+            'top-5-african-print-trends-2026': 'https://www.tailors.co.ke/corporate/web/pexels-jeimedia-38499734.jpg',
+            'future-of-fashion-tech-nairobi': 'https://www.tailors.co.ke/corporate/web/pexels-arc-touche-1884694748-35685913.jpg',
+            'business-trip-sourcing-fabrics-east-africa': 'https://www.tailors.co.ke/assets/open_suit_unsplash1.jpg',
+            'best-tailor-shop-software-kenya': 'https://www.tailors.co.ke/assets/open_comms_wm.jpg',
+            'pen-paper-vs-tailor-shop-software': 'https://www.tailors.co.ke/assets/open_tailor_measuring.jpg',
+            '7-must-have-features-tailor-shop-software': 'https://www.tailors.co.ke/corporate/web/pexels-arc-touche-1884694748-35685912.jpg'
+        };
         const client = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function resolveBlogImage(rawUrl, slug) {
+            if (!rawUrl || typeof rawUrl !== 'string') return SLUG_REAL_COVERS[slug] || FALLBACK_BLOG_IMG;
+            const trimmed = rawUrl.trim();
+            const lower = trimmed.toLowerCase();
+            if (
+                !trimmed ||
+                lower.includes('hero_bg.png') ||
+                lower.includes('hero_slide') ||
+                lower.includes('assets/blog/')
+            ) {
+                return SLUG_REAL_COVERS[slug] || FALLBACK_BLOG_IMG;
+            }
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (trimmed.startsWith('../../') || trimmed.startsWith('/')) return trimmed;
+            return '../../' + trimmed.replace(/^\.?\//, '');
+        }
+
+        function toAbsoluteImageUrl(imgUrl) {
+            if (/^https?:\/\//i.test(imgUrl)) return imgUrl;
+            const clean = imgUrl.replace(/^(\.\.\/)+/, '').replace(/^\//, '');
+            return 'https://www.tailors.co.ke/' + clean;
+        }
+
+        function stripHtmlToText(html) {
+            if (!html) return '';
+            const doc = new DOMParser().parseFromString(String(html), 'text/html');
+            return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function sanitizeArticleHtml(html) {
+            if (!html) return '<p>No article content available yet.</p>';
+            const doc = new DOMParser().parseFromString(String(html), 'text/html');
+            // Strip scripts, inline event handlers, and any accidental AI image references inside content
+            doc.querySelectorAll('script, iframe, object, embed').forEach(el => el.remove());
+            doc.querySelectorAll('*').forEach(el => {
+                [...el.attributes].forEach(attr => {
+                    if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+                });
+                if (el.tagName === 'IMG') {
+                    const src = el.getAttribute('src') || '';
+                    if (/hero_bg\.png|hero_slide|assets\/blog\//i.test(src)) {
+                        el.setAttribute('src', FALLBACK_BLOG_IMG);
+                    }
+                    el.setAttribute('loading', 'lazy');
+                }
+            });
+            return doc.body.innerHTML;
+        }
+
+        function setMetaTag(attrName, attrValue, content) {
+            let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+            if (!tag) {
+                tag = document.createElement('meta');
+                tag.setAttribute(attrName, attrValue);
+                document.head.appendChild(tag);
+            }
+            tag.setAttribute('content', content);
+        }
+
+        function injectArticleSchema(post, absImgUrl, excerpt, canonicalUrl) {
+            const existing = document.getElementById('article-jsonld');
+            if (existing) existing.remove();
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.id = 'article-jsonld';
+            script.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'Article',
+                headline: post.title,
+                description: excerpt,
+                image: [absImgUrl],
+                datePublished: post.created_at,
+                dateModified: post.updated_at || post.created_at,
+                author: {
+                    '@type': 'Organization',
+                    name: post.user_profiles?.full_name || 'Stitch & Styles Kenya'
+                },
+                publisher: {
+                    '@type': 'Organization',
+                    name: 'Stitch & Styles Kenya',
+                    logo: {
+                        '@type': 'ImageObject',
+                        url: 'https://www.tailors.co.ke/logo.jpeg'
+                    }
+                },
+                mainEntityOfPage: canonicalUrl
+            });
+            document.head.appendChild(script);
+        }
+
+        async function loadRelated(currentSlug) {
+            const { data, error } = await client
+                .from('blogs')
+                .select('title,slug,image_url,created_at')
+                .eq('status', 'published')
+                .neq('slug', currentSlug)
+                .order('created_at', { ascending: false })
+                .limit(3);
+
+            if (error || !data || data.length === 0) return;
+            const grid = document.getElementById('related-grid');
+            grid.innerHTML = data.map(p => {
+                const img = escapeHtml(resolveBlogImage(p.image_url, p.slug));
+                const title = escapeHtml(p.title);
+                const date = p.created_at
+                    ? new Date(p.created_at).toLocaleDateString('en-KE', { year: 'numeric', month: 'short', day: 'numeric' })
+                    : '';
+                return `
+                    <a href="blog-post.html?slug=${encodeURIComponent(p.slug)}" class="related-card">
+                        <div class="related-media">
+                            <img src="${img}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_BLOG_IMG}';">
+                        </div>
+                        <div class="related-body">
+                            <span class="related-date">${escapeHtml(date)}</span>
+                            <div class="related-title">${title}</div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+            document.getElementById('related-section').style.display = 'block';
+        }
+
+        function showNotFound(msg) {
+            document.getElementById('loading-state').innerHTML = `
+                <i class="fas fa-newspaper"></i>
+                <p style="margin-bottom: 18px; color: var(--text-slate);">${escapeHtml(msg)}</p>
+                <a href="blog.html" class="cta-btn"><i class="fas fa-arrow-left"></i> Back to The Style Edit</a>
+            `;
+        }
 
         async function fetchPost() {
             const params = new URLSearchParams(window.location.search);
             const slug = params.get('slug');
-            
+
             if (!slug) {
-                document.getElementById('loading-state').innerHTML = '<p style="text-align:center; color:red;">Article not found.</p>';
+                showNotFound('Article not specified.');
                 return;
             }
 
-            // Increment views (fails silently if RPC doesn't exist yet)
-            client.rpc('increment_blog_views', { blog_slug: slug }).then(({error}) => {
-                if (error) console.log("Views not tracked yet:", error.message);
+            // Increment views silently if RPC exists
+            client.rpc('increment_blog_views', { blog_slug: slug }).then(({ error }) => {
+                if (error) console.log('Views not tracked:', error.message);
             });
 
-            const { data, error } = await client
+            let { data, error } = await client
                 .from('blogs')
-                .select('*, user_profiles(full_name), blog_likes(id, user_id)')
+                .select('id,title,slug,content,image_url,created_at,updated_at,views,status,user_profiles(full_name),blog_likes(id,user_id)')
                 .eq('slug', slug)
                 .single();
 
+            if (error && !data) {
+                const retry = await client
+                    .from('blogs')
+                    .select('id,title,slug,content,image_url,created_at,updated_at,views,status,user_profiles(full_name)')
+                    .eq('slug', slug)
+                    .single();
+                data = retry.data;
+                error = retry.error;
+            }
+
             if (error || !data) {
-                console.error("Error fetching article:", error);
-                document.getElementById('loading-state').innerHTML = `<p style="color:red;">Article not found.</p><br><a href="blog.html" class="back-link" style="justify-content:center"><i class="fas fa-arrow-left"></i> Back to Blog</a>`;
+                console.error('Error fetching article:', error);
+                showNotFound('Sorry, we could not find that article.');
                 return;
             }
 
-            // Populate Data
+            const plainText = stripHtmlToText(data.content);
+            const readMin = Math.max(1, Math.ceil(plainText.split(/\s+/).filter(Boolean).length / 200));
+            const excerpt = plainText.length > 155 ? plainText.slice(0, 155).trimEnd() + '…' : plainText;
+            const imgUrl = resolveBlogImage(data.image_url, data.slug);
+            const absImgUrl = toAbsoluteImageUrl(imgUrl);
+            const canonicalUrl = `https://www.tailors.co.ke/views/client/blog-post.html?slug=${encodeURIComponent(data.slug)}`;
+
+            // Show article
             document.getElementById('loading-state').style.display = 'none';
             document.getElementById('article-content').style.display = 'block';
 
-            document.getElementById('post-title').innerText = data.title;
+            document.getElementById('post-title').textContent = data.title;
+            document.getElementById('post-read-time').innerHTML = `<i class="far fa-clock" style="color:var(--gold);margin-right:4px;"></i> ${readMin} min read`;
             document.title = `${data.title} | Stitch & Styles Kenya`;
-            
-            // Inject SEO Meta Tags for Google
-            const excerpt = data.excerpt || data.content.replace(/<[^>]+>/g, '').substring(0, 150) + '...';
-            const imgUrl = data.image_url ? (data.image_url.startsWith('http') ? data.image_url : `../../${data.image_url}`) : '../../hero_bg.png';
-            
-            const metaDescription = document.createElement('meta');
-            metaDescription.name = "description";
-            metaDescription.content = excerpt + " | Read more on Stitch & Styles Kenya, the #1 tailor management system and fashion marketplace in Nairobi, Kenya.";
-            document.head.appendChild(metaDescription);
 
-            const ogTitle = document.createElement('meta');
-            ogTitle.property = "og:title";
-            ogTitle.content = data.title;
-            document.head.appendChild(ogTitle);
+            const canonicalEl = document.getElementById('canonical-link');
+            if (canonicalEl) canonicalEl.href = canonicalUrl;
 
-            const ogImage = document.createElement('meta');
-            ogImage.property = "og:image";
-            ogImage.content = imgUrl;
-            document.head.appendChild(ogImage);
-            
-            const date = new Date(data.created_at).toLocaleDateString('en-KE', { 
-                year: 'numeric', month: 'long', day: 'numeric' 
-            });
-            
+            setMetaTag('name', 'description', `${excerpt} | Read more on Stitch & Styles Kenya.`);
+            setMetaTag('property', 'og:type', 'article');
+            setMetaTag('property', 'og:title', data.title);
+            setMetaTag('property', 'og:description', excerpt);
+            setMetaTag('property', 'og:url', canonicalUrl);
+            setMetaTag('property', 'og:image', absImgUrl);
+            setMetaTag('name', 'twitter:card', 'summary_large_image');
+            injectArticleSchema(data, absImgUrl, excerpt, canonicalUrl);
+
+            const date = data.created_at
+                ? new Date(data.created_at).toLocaleDateString('en-KE', { year: 'numeric', month: 'long', day: 'numeric' })
+                : '';
             const authorName = data.user_profiles?.full_name || 'Stitch & Styles';
-            const viewsCount = data.views || 0;
-            
+            const viewsCount = Number(data.views) || 0;
+
             document.getElementById('post-meta').innerHTML = `
-                <span class="meta-pill"><i class="far fa-calendar-alt"></i> ${date}</span>
-                <span class="meta-pill"><i class="far fa-user"></i> ${authorName}</span>
+                <span class="meta-pill"><i class="far fa-calendar-alt"></i> ${escapeHtml(date)}</span>
+                <span class="meta-pill"><i class="far fa-user"></i> ${escapeHtml(authorName)}</span>
                 <span class="meta-pill views-pill"><i class="far fa-eye"></i> ${viewsCount} Views</span>
             `;
-            
-            window.currentPostId = data.id;
-            const likes = data.blog_likes || [];
-            document.getElementById('like-count').innerText = likes.length;
-            
-            const { data: { session } } = await client.auth.getSession();
-            if (session) {
-                const userLiked = likes.some(l => l.user_id === session.user.id);
-                if (userLiked) {
-                    document.getElementById('like-icon').classList.replace('far', 'fas');
-                }
-            }
-            
-            document.getElementById('post-body').innerHTML = data.content;
-            document.getElementById('hero-img').src = imgUrl;
 
-            // Setup Share Links
-            const currentUrl = encodeURIComponent(window.location.href);
+            const heroImg = document.getElementById('hero-img');
+            heroImg.src = imgUrl;
+            heroImg.alt = data.title;
+
+            document.getElementById('post-body').innerHTML = sanitizeArticleHtml(data.content);
+
+            // Likes
+            window.currentPostId = data.id;
+            const likes = Array.isArray(data.blog_likes) ? data.blog_likes : [];
+            const countEl = document.getElementById('like-count');
+            const iconEl = document.getElementById('like-icon');
+            const likeBtn = document.getElementById('like-btn');
+            countEl.textContent = likes.length;
+
+            try {
+                const { data: { session } } = await client.auth.getSession();
+                if (session && likes.some(l => l.user_id === session.user.id)) {
+                    iconEl.classList.replace('far', 'fas');
+                    likeBtn.classList.add('liked');
+                }
+            } catch (_) {
+                // ignore auth read failure for guests
+            }
+
+            // Share links
+            const shareUrl = encodeURIComponent(canonicalUrl);
             const titleEncoded = encodeURIComponent(data.title);
-            document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${titleEncoded}%20${currentUrl}`;
-            document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${currentUrl}`;
-            document.getElementById('share-tw').href = `https://twitter.com/intent/tweet?url=${currentUrl}&text=${titleEncoded}`;
+            document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${titleEncoded}%20${shareUrl}`;
+            document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+            document.getElementById('share-tw').href = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${titleEncoded}`;
+
+            loadRelated(data.slug);
         }
 
         async function toggleLike() {
-            const { data: { session } } = await client.auth.getSession();
+            const noteEl = document.getElementById('like-note');
+            let session = null;
+            try {
+                const res = await client.auth.getSession();
+                session = res.data?.session || null;
+            } catch (_) {}
+
             if (!session) {
-                alert("Please log in to like articles.");
+                noteEl.innerHTML = 'Please <a href="../../login.html" style="color:var(--gold);text-decoration:underline;">sign in</a> to like articles.';
+                noteEl.style.display = 'inline';
                 return;
             }
-            
+
             const icon = document.getElementById('like-icon');
+            const btn = document.getElementById('like-btn');
             const countEl = document.getElementById('like-count');
-            let currentCount = parseInt(countEl.innerText);
-            
-            if (icon.classList.contains('fas')) {
-                // Unlike
+            const currentCount = parseInt(countEl.textContent, 10) || 0;
+            const isLiked = icon.classList.contains('fas');
+
+            noteEl.style.display = 'none';
+            if (isLiked) {
                 icon.classList.replace('fas', 'far');
-                countEl.innerText = currentCount - 1;
-                await client.from('blog_likes').delete().eq('blog_id', window.currentPostId).eq('user_id', session.user.id);
+                btn.classList.remove('liked');
+                countEl.textContent = Math.max(0, currentCount - 1);
+                const { error } = await client.from('blog_likes').delete().eq('blog_id', window.currentPostId).eq('user_id', session.user.id);
+                if (error) {
+                    icon.classList.replace('far', 'fas');
+                    btn.classList.add('liked');
+                    countEl.textContent = currentCount;
+                }
             } else {
-                // Like
                 icon.classList.replace('far', 'fas');
-                countEl.innerText = currentCount + 1;
-                await client.from('blog_likes').insert([{ blog_id: window.currentPostId, user_id: session.user.id }]);
+                btn.classList.add('liked');
+                countEl.textContent = currentCount + 1;
+                const { error } = await client.from('blog_likes').insert([{ blog_id: window.currentPostId, user_id: session.user.id }]);
+                if (error) {
+                    icon.classList.replace('fas', 'far');
+                    btn.classList.remove('liked');
+                    countEl.textContent = currentCount;
+                }
             }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            fetchPost();
-            // Sync icon with saved theme
-            const saved = localStorage.getItem('theme') || 'dark';
-            const icon = document.getElementById('theme-icon');
-            if (icon) icon.className = saved === 'light' ? 'fas fa-sun' : 'fas fa-moon';
-        });
-
-        function togglePostTheme() {
-            const current = document.documentElement.getAttribute('data-theme') || 'dark';
-            const next = current === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            const icon = document.getElementById('theme-icon');
-            if (icon) icon.className = next === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+        function copyArticleLink(e) {
+            e.preventDefault();
+            const link = document.getElementById('canonical-link')?.href || window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(link).then(() => {
+                    const noteEl = document.getElementById('like-note');
+                    noteEl.textContent = 'Link copied!';
+                    noteEl.style.display = 'inline';
+                    setTimeout(() => { noteEl.style.display = 'none'; }, 2400);
+                });
+            }
         }
+
+        document.addEventListener('DOMContentLoaded', fetchPost);
     </script>
     <script src="/js/core/init.js"></script>
 </body>
+
 </html>

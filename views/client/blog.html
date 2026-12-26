@@ -13,17 +13,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO & Metadata -->
-    <title>Style Blog & Tailoring Insights | Stitch & Styles Kenya</title>
+    <title>Style Blog &amp; Tailoring Insights | Stitch &amp; Styles Kenya</title>
     <meta name="description"
-        content="Read our style blog to discover the latest fashion trends, tailoring tips, and why Stitch & Styles Kenya is the #1 tailor management system and fashion marketplace in Nairobi and across Kenya.">
+        content="Read The Style Edit for Kenyan bespoke tailoring tips, corporate uniform procurement guides, hospitality fabrics, and modern tailor shop management insights from Stitch &amp; Styles Kenya.">
     <meta name="keywords"
-        content="kenyan fashion blog, best tailor system kenya, nairobi tailors, bespoke suits, african dresses, tailor management software, fashion marketplace kenya">
-    <link rel="canonical" href="https://tailors.co.ke/views/client/blog.html">
-    <meta property="og:title" content="Style Blog & Tailoring Insights | Stitch & Styles Kenya">
+        content="kenyan fashion blog, corporate uniforms kenya, best tailor system kenya, nairobi tailors, bespoke suits, african prints, tailor management software, fashion marketplace kenya">
+    <link rel="canonical" href="https://www.tailors.co.ke/views/client/blog.html">
+    <meta property="og:title" content="The Style Edit | Stitch &amp; Styles Kenya">
     <meta property="og:description"
-        content="Discover the latest fashion trends and learn how our tailoring platform is empowering the best designers in Kenya.">
+        content="Real photography, corporate uniform guides, bespoke tailoring insights, and digital shop advice from Kenya's tailoring network.">
     <meta property="og:type" content="blog">
-    <link rel="icon" type="image/png" href="../../logo.jpeg">
+    <meta property="og:url" content="https://www.tailors.co.ke/views/client/blog.html">
+    <meta property="og:image" content="https://www.tailors.co.ke/corporate/web/pexels-arc-touche-1884694748-35685914.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/jpeg" href="../../logo.jpeg">
     <!-- Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
@@ -40,41 +43,43 @@
         /* ===== DESIGN TOKENS ===== */
         :root {
             --bg-deep: #030712;
-            --bg-card: rgba(17, 24, 39, 0.7);
-            --bg-card-hover: rgba(31, 41, 55, 0.85);
+            --bg-surface: #0b1220;
+            --bg-card: rgba(17, 24, 39, 0.72);
+            --bg-card-hover: rgba(24, 35, 56, 0.92);
             --gold: #d4af37;
             --gold-light: #f3cd57;
-            --gold-glow: rgba(212, 175, 55, 0.15);
-            --gold-border: rgba(212, 175, 55, 0.25);
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --text-slate: #d1d5db;
+            --gold-glow: rgba(212, 175, 55, 0.14);
+            --gold-border: rgba(212, 175, 55, 0.3);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-slate: #cbd5e1;
             --border-glass: rgba(255, 255, 255, 0.08);
-            --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.5);
-            --font-display: 'Playfair Display', serif;
-            --font-sans: 'Plus Jakarta Sans', sans-serif;
-            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            --bg-header: rgba(3, 7, 18, 0.9);
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.32);
+            --shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.5);
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
             --meta-pill-bg: rgba(255, 255, 255, 0.05);
+            --input-bg: rgba(15, 23, 42, 0.85);
+            --transition-smooth: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         [data-theme="light"] {
-            --bg-deep: #f5f5f0;
+            --bg-deep: #f7f6f2;
+            --bg-surface: #efede6;
             --bg-card: #ffffff;
-            --bg-card-hover: #f3f4f6;
-            --text-main: #111827;
-            --text-muted: #4b5563;
-            --text-slate: #374151;
-            --border-glass: rgba(0, 0, 0, 0.08);
-            --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.12);
-            --gold-glow: rgba(212, 175, 55, 0.1);
-            --meta-pill-bg: rgba(0, 0, 0, 0.04);
+            --bg-card-hover: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-slate: #334155;
+            --border-glass: rgba(15, 23, 42, 0.09);
+            --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 16px 36px rgba(15, 23, 42, 0.12);
+            --gold-glow: rgba(212, 175, 55, 0.12);
+            --meta-pill-bg: rgba(15, 23, 42, 0.045);
+            --input-bg: #ffffff;
         }
 
-        /* ===== RESET & BASE ===== */
-        *,
-        *::before,
-        *::after {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -84,352 +89,492 @@
             font-family: var(--font-sans);
             background-color: var(--bg-deep);
             color: var(--text-main);
-            line-height: 1.6;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* ===== HEADER (Matched to Index) ===== */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 14px 8%;
-            background: rgba(3, 7, 18, 0.9);
-            backdrop-filter: blur(20px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .logo-group {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 14px;
-            text-decoration: none;
-        }
-
-        .logo-img-wrap {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            overflow: hidden;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            flex-shrink: 0;
-        }
-
-        .logo-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .logo-text-wrap {
+            line-height: 1.65;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .logo-text {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 1.25em;
-            color: var(--gold);
-            letter-spacing: 0.5px;
-            line-height: 1.1;
-            margin-bottom: 2px;
-        }
-
-        .logo-sub {
-            font-size: 0.5em;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-weight: 600;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 32px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            color: var(--text-slate);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.92em;
-            transition: var(--transition-smooth);
-            position: relative;
-            padding: 4px 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transition: var(--transition-smooth);
-        }
-
-        .nav-links a:hover {
-            color: var(--gold);
-        }
-
-        .nav-links a:hover::after {
+        .blog-shell {
             width: 100%;
-        }
-
-        .theme-toggle-btn {
-            background: transparent;
-            border: none;
-            color: var(--gold);
-            cursor: pointer;
-            font-size: 1.15em;
-            padding: 6px;
-            border-radius: 6px;
-            transition: var(--transition-smooth);
-        }
-
-        .theme-toggle-btn:hover {
-            background: var(--gold-glow);
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 48px 5% 84px;
+            flex: 1;
         }
 
         /* ===== PAGE HEADER ===== */
         .page-header {
-            margin-top: 100px;
-            padding: 60px 8% 40px;
             text-align: center;
+            max-width: 760px;
+            margin: 0 auto 36px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            background: var(--gold-glow);
+            border: 1px solid var(--gold-border);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
         }
 
         .page-header h1 {
             font-family: var(--font-display);
-            font-size: 3em;
-            color: var(--gold);
-            margin-bottom: 15px;
+            font-size: clamp(2.2rem, 4.5vw, 3.35rem);
+            color: var(--text-main);
+            margin-bottom: 12px;
             font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.12;
+        }
+
+        .page-header h1 span {
+            color: var(--gold);
+            font-style: italic;
         }
 
         .page-header p {
             color: var(--text-muted);
-            font-size: 1.1em;
-            max-width: 600px;
-            margin: 0 auto;
+            font-size: 1.02rem;
+            line-height: 1.7;
+        }
+
+        /* ===== FILTER TOOLBAR ===== */
+        .blog-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 34px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-pill {
+            appearance: none;
+            background: var(--meta-pill-bg);
+            border: 1px solid var(--border-glass);
+            color: var(--text-slate);
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-pill:hover {
+            border-color: var(--gold-border);
+            color: var(--gold);
+        }
+
+        .filter-pill.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #030712;
+        }
+
+        .search-wrap {
+            position: relative;
+            min-width: 240px;
+            flex: 0 1 300px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 9px 14px 9px 38px;
+            border-radius: 999px;
+            border: 1px solid var(--border-glass);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-glow);
+        }
+
+        /* ===== FEATURED LEAD CARD ===== */
+        .featured-wrap {
+            margin-bottom: 34px;
+        }
+
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            overflow: hidden;
+            text-decoration: none;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition-smooth);
+        }
+
+        .featured-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold-border);
+            background: var(--bg-card-hover);
+        }
+
+        .featured-media {
+            position: relative;
+            min-height: 320px;
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .featured-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .featured-card:hover .featured-media img {
+            transform: scale(1.04);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(3, 7, 18, 0.82);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-border);
+            backdrop-filter: blur(8px);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .featured-body {
+            padding: 34px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-body .blog-title {
+            font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+            margin-bottom: 14px;
         }
 
         /* ===== BLOG GRID ===== */
-        .blog-container {
-            padding: 0 8% 80px;
-        }
-
         .blog-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
         }
 
-        /* ===== BLOG CARD ===== */
         .blog-card {
             background: var(--bg-card);
             border: 1px solid var(--border-glass);
-            border-radius: 12px;
+            border-radius: 16px;
             overflow: hidden;
             transition: var(--transition-smooth);
             display: flex;
             flex-direction: column;
             text-decoration: none;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow-card);
         }
 
         .blog-card:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow-premium);
+            box-shadow: var(--shadow-hover);
             border-color: var(--gold-border);
             background: var(--bg-card-hover);
         }
 
-        .blog-img {
+        .blog-media {
+            position: relative;
+            aspect-ratio: 16 / 10;
             width: 100%;
-            height: 220px;
-            object-fit: cover;
+            overflow: hidden;
+            background: var(--bg-surface);
             border-bottom: 1px solid var(--border-glass);
         }
 
+        .blog-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .blog-card:hover .blog-img {
+            transform: scale(1.045);
+        }
+
+        .cat-chip {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(3, 7, 18, 0.78);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
         .blog-content {
-            padding: 25px;
+            padding: 22px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
         }
 
-        .meta-tags {
+        .meta-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 15px;
+            align-items: center;
+            gap: 10px 14px;
+            margin-bottom: 12px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
-        .meta-pill {
-            background: var(--meta-pill-bg);
-            color: var(--text-slate);
-            font-size: 0.7em;
-            padding: 6px 12px;
-            border-radius: 20px;
+        .meta-item {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: 1px solid var(--border-glass);
+            gap: 5px;
         }
 
-        .views-pill {
+        .meta-item i {
             color: var(--gold);
-            background: var(--gold-glow);
-            border-color: var(--gold-border);
+            font-size: 0.74rem;
         }
 
         .blog-title {
             font-family: var(--font-display);
-            font-size: 1.4em;
-            color: var(--gold);
-            margin-bottom: 15px;
-            line-height: 1.3;
+            font-size: 1.28rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.32;
             font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .blog-card:hover .blog-title,
+        .featured-card:hover .blog-title {
+            color: var(--gold);
         }
 
         .blog-excerpt {
             color: var(--text-slate);
-            font-size: 0.95em;
-            line-height: 1.6;
+            font-size: 0.9rem;
+            line-height: 1.62;
             flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
 
         .read-more {
-            margin-top: 20px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             color: var(--gold);
-            font-weight: 600;
-            font-size: 0.9em;
+            font-weight: 700;
+            font-size: 0.78rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
         }
 
         .read-more i {
-            transition: transform 0.3s;
+            transition: transform 0.25s ease;
         }
 
-        .blog-card:hover .read-more i {
-            transform: translateX(5px);
+        .blog-card:hover .read-more i,
+        .featured-card:hover .read-more i {
+            transform: translateX(4px);
         }
 
-        /* Loading & Empty States */
-        #loading-state {
-            text-align: center;
-            padding: 50px;
+        .stats-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
 
-        #loading-state i {
+        .stats-mini i {
+            margin-right: 4px;
+        }
+
+        /* ===== SEO CALLOUT ===== */
+        .seo-banner {
+            margin-top: 56px;
+            padding: 32px 34px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .seo-banner-text {
+            max-width: 680px;
+        }
+
+        .seo-banner h2 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
             color: var(--gold);
-            font-size: 2em;
-            margin-bottom: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .seo-banner p {
+            color: var(--text-slate);
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold);
+            color: #030712;
+            font-weight: 700;
+            font-size: 0.86rem;
+            padding: 12px 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            white-space: nowrap;
+        }
+
+        .cta-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* ===== STATES ===== */
+        .state-box {
+            text-align: center;
+            padding: 64px 20px;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+        }
+
+        .state-box i {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        /* ===== SKELETON ===== */
+        .results-count {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
         }
 
         @media (max-width: 1024px) {
+            .featured-card {
+                grid-template-columns: 1fr;
+            }
+            .featured-media {
+                min-height: 260px;
+                aspect-ratio: 16 / 9;
+            }
+            .featured-body {
+                padding: 26px;
+            }
             .blog-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
             }
         }
 
-        @media (max-width: 768px) {
-            header {
+        @media (max-width: 680px) {
+            .blog-shell {
+                padding: 32px 5% 64px;
+            }
+            .blog-toolbar {
                 flex-direction: column;
-                gap: 12px;
-                padding: 12px 5%;
-                align-items: center;
+                align-items: stretch;
             }
-
-            nav {
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
+            .search-wrap {
+                min-width: 0;
+                flex: 1 1 auto;
             }
-
-            .nav-links {
-                display: flex;
-                gap: 16px;
-                overflow-x: auto;
-                white-space: nowrap;
-                flex-wrap: nowrap;
-                width: 100%;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-                padding-bottom: 4px;
-            }
-
-            .nav-links::-webkit-scrollbar {
-                display: none;
-            }
-
-            .theme-toggle-btn {
-                flex-shrink: 0;
-                margin-left: 10px;
-            }
-
-            .page-header {
-                margin-top: 140px;
-                padding: 30px 5%;
-            }
-
-            .page-header h1 {
-                font-size: 2.2em;
-            }
-
             .blog-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 18px;
             }
-
-            .blog-container {
-                padding: 0 5% 50px;
-            }
-
-            .blog-img {
-                height: 180px;
-            }
-
             .blog-content {
                 padding: 18px;
             }
-
-            .blog-title {
-                font-size: 1.25em;
+            .featured-body {
+                padding: 20px;
             }
-
-            .meta-pill {
-                font-size: 0.65em;
-                padding: 4px 8px;
+            .seo-banner {
+                padding: 24px;
             }
         }
     </style>
@@ -438,7 +583,7 @@
 </head>
 
 <body>
-    <!-- Dark Mode Initializer -->
+    <!-- Theme Initializer -->
     <script>
         (function () {
             const saved = localStorage.getItem('theme');
@@ -451,137 +596,308 @@
             }
         })();
     </script>
+
     <!-- ===== UNIFIED STATIC HEADER ===== -->
     <div id="site-header-mount"></div>
     <script src="../../js/ui/site-header.js" data-base="../../"></script>
     <div style="height: 68px;"></div>
 
-    <!-- Page Header & SEO Intro -->
-    <section class="page-header">
-        <h1>The Style Edit</h1>
-        <p>Insights, trends, and expert tailoring advice from Kenya's finest designers and artisans.</p>
+    <main class="blog-shell">
+        <section class="page-header">
+            <span class="eyebrow"><i class="fas fa-pen-nib"></i> The Style Edit</span>
+            <h1>Tailoring Insights &amp; <span>Style Guides</span></h1>
+            <p>Practical advice on bespoke suiting, Kenyan corporate &amp; hospitality uniforms, fabric sourcing, and running a modern tailoring shop.</p>
+        </section>
 
-        <div class="seo-intro"
-            style="margin-top: 30px; padding: 25px; background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-            <h2
-                style="font-family: var(--font-display); font-size: 1.4em; color: var(--gold); margin-bottom: 12px; font-weight: 600;">
-                Kenya's #1 Tailor Management System & Fashion Marketplace</h2>
-            <p style="color: var(--text-slate); font-size: 0.95em; line-height: 1.7; text-align: center;">
-                Welcome to <strong>Stitch & Styles Kenya</strong>, the ultimate platform empowering the best tailors in
-                Nairobi and beyond. Our system connects you with top-rated designers for custom bespoke suits, authentic
-                African wear, and premium alterations. Explore our blog to discover how our innovative tailoring
-                software and marketplace are revolutionizing the fashion industry in Kenya.
-            </p>
-        </div>
-    </section>
+        <section class="blog-toolbar" aria-label="Filter articles">
+            <div class="filter-pills" id="filter-pills">
+                <button type="button" class="filter-pill active" data-cat="all">All Articles</button>
+                <button type="button" class="filter-pill" data-cat="corporate">Corporate &amp; Hospitality</button>
+                <button type="button" class="filter-pill" data-cat="style">Bespoke &amp; Style</button>
+                <button type="button" class="filter-pill" data-cat="software">Tailor Software</button>
+            </div>
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="search" id="blog-search" class="search-input" placeholder="Search guides &amp; articles..." aria-label="Search blog articles">
+            </div>
+        </section>
 
-    <!-- Blog Container -->
-    <section class="blog-container">
-        <div id="loading-state">
+        <div id="loading-state" class="state-box">
             <i class="fas fa-circle-notch fa-spin"></i>
             <p>Loading latest articles...</p>
         </div>
-        <div class="blog-grid" id="blog-grid" style="display: none;">
-            <!-- Dynamically populated -->
+
+        <div id="error-state" class="state-box" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="error-msg">Unable to load articles right now. Please refresh in a moment.</p>
         </div>
-    </section>
+
+        <div id="blog-content-wrap" style="display: none;">
+            <div id="results-count" class="results-count"></div>
+            <div id="featured-wrap" class="featured-wrap"></div>
+            <div class="blog-grid" id="blog-grid"></div>
+            <div id="empty-filter-state" class="state-box" style="display: none;">
+                <i class="fas fa-search"></i>
+                <p>No articles match your filter. Try another keyword or view all articles.</p>
+            </div>
+        </div>
+
+        <section class="seo-banner">
+            <div class="seo-banner-text">
+                <h2>Need Custom Uniforms or Bespoke Tailoring in Kenya?</h2>
+                <p><strong>Stitch &amp; Styles Kenya</strong> connects individuals, hotels, schools, and corporations with 250+ verified tailoring hubs across Nairobi and Kenya—with transparent pricing, M-Pesa escrow, and live order tracking.</p>
+            </div>
+            <a href="../../corporate-catalog.html" class="cta-btn">Browse Uniforms &amp; PPE <i class="fas fa-arrow-right"></i></a>
+        </section>
+    </main>
+
+    <!-- ===== UNIFIED STATIC FOOTER ===== -->
+    <div id="site-footer-mount"></div>
+    <script src="../../js/ui/site-footer.js" data-base="../../"></script>
 
     <script>
+        const FALLBACK_BLOG_IMG = '../../assets/open_suit_mannequin.jpg';
+        const SLUG_REAL_COVERS = {
+            'sustainable-fashion-future-kenyan-tailoring': 'https://www.tailors.co.ke/assets/open_suit_mannequin.jpg',
+            'choosing-perfect-fabric-bespoke-suit-nairobi': 'https://www.tailors.co.ke/corporate/web/pexels-kazys-photography-2151238955-31882325.jpg',
+            'mastering-stitch-and-styles-tutorial': 'https://www.tailors.co.ke/assets/open_corporate_exec.jpg',
+            'top-5-african-print-trends-2026': 'https://www.tailors.co.ke/corporate/web/pexels-jeimedia-38499734.jpg',
+            'future-of-fashion-tech-nairobi': 'https://www.tailors.co.ke/corporate/web/pexels-arc-touche-1884694748-35685913.jpg',
+            'business-trip-sourcing-fabrics-east-africa': 'https://www.tailors.co.ke/assets/open_suit_unsplash1.jpg',
+            'best-tailor-shop-software-kenya': 'https://www.tailors.co.ke/assets/open_comms_wm.jpg',
+            'pen-paper-vs-tailor-shop-software': 'https://www.tailors.co.ke/assets/open_tailor_measuring.jpg',
+            '7-must-have-features-tailor-shop-software': 'https://www.tailors.co.ke/corporate/web/pexels-arc-touche-1884694748-35685912.jpg'
+        };
         const client = supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseKey);
+        let allPosts = [];
+        let activeCategory = 'all';
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function resolveBlogImage(rawUrl, slug) {
+            if (!rawUrl || typeof rawUrl !== 'string') return SLUG_REAL_COVERS[slug] || FALLBACK_BLOG_IMG;
+            const trimmed = rawUrl.trim();
+            const lower = trimmed.toLowerCase();
+            if (
+                !trimmed ||
+                lower.includes('hero_bg.png') ||
+                lower.includes('hero_slide') ||
+                lower.includes('assets/blog/')
+            ) {
+                return SLUG_REAL_COVERS[slug] || FALLBACK_BLOG_IMG;
+            }
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (trimmed.startsWith('../../') || trimmed.startsWith('/')) return trimmed;
+            return '../../' + trimmed.replace(/^\.?\//, '');
+        }
+
+        function stripHtmlToText(html) {
+            if (!html) return '';
+            const doc = new DOMParser().parseFromString(String(html), 'text/html');
+            return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function estimateReadingTime(text) {
+            const words = (text || '').split(/\s+/).filter(Boolean).length;
+            return Math.max(1, Math.ceil(words / 200));
+        }
+
+        function classifyPost(post) {
+            const haystack = `${post.title || ''} ${post.slug || ''}`.toLowerCase();
+            if (/(uniform|hotel|hospitality|corporate|procurement|ppe)/.test(haystack)) {
+                return { key: 'corporate', label: 'Corporate & Hospitality' };
+            }
+            if (/(software|platform|tutorial|pen-paper|pen & paper|features|fashion tech|fashion-tech)/.test(haystack)) {
+                return { key: 'software', label: 'Tailor Software' };
+            }
+            return { key: 'style', label: 'Bespoke & Style' };
+        }
+
+        function formatDate(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return '';
+            return d.toLocaleDateString('en-KE', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function buildMeta(post) {
+            const plain = stripHtmlToText(post.content);
+            const excerpt = plain.length > 155 ? plain.slice(0, 155).trimEnd() + '…' : plain;
+            const cat = classifyPost(post);
+            return {
+                ...post,
+                _plain: plain,
+                _excerpt: excerpt,
+                _readMin: estimateReadingTime(plain),
+                _cat: cat,
+                _author: post.user_profiles?.full_name || 'Stitch & Styles',
+                _date: formatDate(post.created_at),
+                _views: Number(post.views) || 0,
+                _likes: Array.isArray(post.blog_likes) ? post.blog_likes.length : 0,
+                _img: resolveBlogImage(post.image_url, post.slug)
+            };
+        }
+
+        function renderCard(post, isFeatured = false) {
+            const href = `blog-post.html?slug=${encodeURIComponent(post.slug)}`;
+            const safeTitle = escapeHtml(post.title);
+            const safeAuthor = escapeHtml(post._author);
+            const safeExcerpt = escapeHtml(post._excerpt);
+            const safeImg = escapeHtml(post._img);
+            const safeCat = escapeHtml(post._cat.label);
+
+            if (isFeatured) {
+                return `
+                    <a href="${href}" class="featured-card">
+                        <div class="featured-media">
+                            <img src="${safeImg}" alt="${safeTitle}" loading="eager" onerror="this.onerror=null;this.src='${FALLBACK_BLOG_IMG}';">
+                            <span class="featured-badge"><i class="fas fa-star" style="margin-right:5px;"></i> Latest · ${safeCat}</span>
+                        </div>
+                        <div class="featured-body">
+                            <div class="meta-row">
+                                <span class="meta-item"><i class="far fa-calendar-alt"></i> ${escapeHtml(post._date)}</span>
+                                <span class="meta-item"><i class="far fa-user"></i> ${safeAuthor}</span>
+                                <span class="meta-item"><i class="far fa-clock"></i> ${post._readMin} min read</span>
+                            </div>
+                            <h2 class="blog-title">${safeTitle}</h2>
+                            <p class="blog-excerpt" style="-webkit-line-clamp: 4;">${safeExcerpt}</p>
+                            <div class="card-footer">
+                                <span class="read-more">Read Full Guide <i class="fas fa-arrow-right"></i></span>
+                                <span class="stats-mini">
+                                    <span><i class="far fa-eye"></i>${post._views}</span>
+                                    <span><i class="fas fa-heart" style="color:#ef4444;"></i>${post._likes}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }
+
+            return `
+                <a href="${href}" class="blog-card">
+                    <div class="blog-media">
+                        <img src="${safeImg}" alt="${safeTitle}" class="blog-img" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_BLOG_IMG}';">
+                        <span class="cat-chip">${safeCat}</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="meta-row">
+                            <span class="meta-item"><i class="far fa-calendar-alt"></i> ${escapeHtml(post._date)}</span>
+                            <span class="meta-item"><i class="far fa-clock"></i> ${post._readMin} min read</span>
+                        </div>
+                        <h2 class="blog-title">${safeTitle}</h2>
+                        <p class="blog-excerpt">${safeExcerpt}</p>
+                        <div class="card-footer">
+                            <span class="read-more">Read Article <i class="fas fa-arrow-right"></i></span>
+                            <span class="stats-mini">
+                                <span><i class="far fa-eye"></i>${post._views}</span>
+                                <span><i class="fas fa-heart" style="color:#ef4444;"></i>${post._likes}</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            `;
+        }
+
+        function renderPosts() {
+            const q = (document.getElementById('blog-search').value || '').trim().toLowerCase();
+            const filtered = allPosts.filter(p => {
+                const catOk = activeCategory === 'all' || p._cat.key === activeCategory;
+                const qOk = !q || p.title.toLowerCase().includes(q) || p._plain.toLowerCase().includes(q) || p._author.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+
+            const countEl = document.getElementById('results-count');
+            const featuredWrap = document.getElementById('featured-wrap');
+            const grid = document.getElementById('blog-grid');
+            const emptyState = document.getElementById('empty-filter-state');
+
+            if (filtered.length === 0) {
+                countEl.textContent = '0 articles shown';
+                featuredWrap.innerHTML = '';
+                grid.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}`;
+
+            const showFeatured = activeCategory === 'all' && !q && filtered.length >= 2;
+            if (showFeatured) {
+                featuredWrap.innerHTML = renderCard(filtered[0], true);
+                featuredWrap.style.display = 'block';
+                grid.innerHTML = filtered.slice(1).map(p => renderCard(p, false)).join('');
+            } else {
+                featuredWrap.innerHTML = '';
+                featuredWrap.style.display = 'none';
+                grid.innerHTML = filtered.map(p => renderCard(p, false)).join('');
+            }
+        }
 
         async function fetchBlogs() {
-            const { data, error } = await client
+            const loadingState = document.getElementById('loading-state');
+            const errorState = document.getElementById('error-state');
+            const contentWrap = document.getElementById('blog-content-wrap');
+
+            let { data, error } = await client
                 .from('blogs')
-                .select('*, user_profiles(full_name), blog_likes(id)')
+                .select('id,title,slug,content,image_url,created_at,views,status,user_profiles(full_name),blog_likes(id)')
                 .eq('status', 'published')
                 .order('created_at', { ascending: false });
 
-            const loadingState = document.getElementById('loading-state');
-            const grid = document.getElementById('blog-grid');
+            // Graceful fallback if blog_likes relationship is unavailable
+            if (error) {
+                const retry = await client
+                    .from('blogs')
+                    .select('id,title,slug,content,image_url,created_at,views,status,user_profiles(full_name)')
+                    .eq('status', 'published')
+                    .order('created_at', { ascending: false });
+                data = retry.data;
+                error = retry.error;
+            }
 
             loadingState.style.display = 'none';
 
             if (error) {
-                console.error("Error fetching blogs:", error);
-                grid.style.display = 'block';
-                grid.innerHTML = `<p style="color:red;">Error loading articles. Please try again later.</p>`;
+                console.error('Error fetching blogs:', error);
+                errorState.style.display = 'block';
                 return;
             }
 
             if (!data || data.length === 0) {
-                grid.style.display = 'block';
-                grid.innerHTML = `<p style="color: var(--text-muted); text-align: center; width: 100%;">No articles published yet. Check back soon!</p>`;
+                errorState.style.display = 'block';
+                document.getElementById('error-msg').textContent = 'No articles published yet. Check back soon!';
                 return;
             }
 
-            grid.style.display = 'grid';
-
-            data.forEach(post => {
-                const date = new Date(post.created_at).toLocaleDateString('en-KE', {
-                    year: 'numeric', month: 'long', day: 'numeric'
-                });
-
-                // Get author name
-                const authorName = post.user_profiles?.full_name || 'Stitch & Styles';
-
-                const views = post.views || 0;
-                const likes = post.blog_likes?.length || 0;
-
-                // Create excerpt (strip HTML and cut length)
-                const tmp = document.createElement("DIV");
-                tmp.innerHTML = post.content;
-                let excerptText = tmp.textContent || tmp.innerText || "";
-                if (excerptText.length > 120) {
-                    excerptText = excerptText.substring(0, 120) + '...';
-                }
-
-                const card = document.createElement('a');
-                card.href = `blog-post.html?slug=${post.slug}`;
-                card.className = 'blog-card';
-
-                const imgUrl = post.image_url ? (post.image_url.startsWith('http') ? post.image_url : `../../${post.image_url}`) : '../../hero_bg.png';
-
-                card.innerHTML = `
-                    <img src="${imgUrl}" alt="${post.title}" class="blog-img">
-                    <div class="blog-content">
-                        <div class="meta-tags">
-                            <span class="meta-pill"><i class="far fa-calendar-alt"></i> ${date}</span>
-                            <span class="meta-pill"><i class="far fa-user"></i> ${authorName}</span>
-                            <span class="meta-pill views-pill"><i class="far fa-eye"></i> ${views} Views</span>
-                            <span class="meta-pill" style="color: #ef4444; border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.05);"><i class="fas fa-heart"></i> ${likes} Likes</span>
-                        </div>
-                        <h2 class="blog-title">${post.title}</h2>
-                        <div class="blog-excerpt">${excerptText}</div>
-                        <div class="read-more">Read Article <i class="fas fa-arrow-right"></i></div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
+            allPosts = data.map(buildMeta);
+            contentWrap.style.display = 'block';
+            renderPosts();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            fetchBlogs();
-            // Sync icon with current theme
-            const saved = localStorage.getItem('theme') || 'dark';
-            const icon = document.getElementById('theme-icon');
-            if (icon) {
-                icon.className = saved === 'light' ? 'fas fa-sun' : 'fas fa-moon';
-            }
-        });
+            document.getElementById('filter-pills').addEventListener('click', (e) => {
+                const btn = e.target.closest('.filter-pill');
+                if (!btn) return;
+                document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.getAttribute('data-cat') || 'all';
+                renderPosts();
+            });
 
-        function toggleBlogTheme() {
-            const current = document.documentElement.getAttribute('data-theme') || 'dark';
-            const next = current === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            const icon = document.getElementById('theme-icon');
-            if (icon) icon.className = next === 'light' ? 'fas fa-sun' : 'fas fa-moon';
-        }
+            document.getElementById('blog-search').addEventListener('input', renderPosts);
+            fetchBlogs();
+        });
     </script>
     <script src="/js/core/init.js"></script>
-    <!-- ===== UNIFIED STATIC FOOTER ===== -->
-    <div id="site-footer-mount"></div>
-    <script src="../../js/ui/site-footer.js" data-base="../../"></script>
 </body>
 
 </html>

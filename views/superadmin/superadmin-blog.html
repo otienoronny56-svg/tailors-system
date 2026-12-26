@@ -294,9 +294,28 @@
             </div>
             <form id="blog-form" onsubmit="event.preventDefault(); savePost();">
                 <input type="hidden" id="edit-post-id">
+                <input type="hidden" id="edit-post-slug">
                 <div class="form-group">
                     <label>Title</label>
                     <input type="text" id="blog-title" required placeholder="e.g. 5 Ways to Style African Prints">
+                </div>
+                <div class="form-group">
+                    <label>Cover Image URL (real photography only)</label>
+                    <input type="url" id="blog-image-url" placeholder="https://www.tailors.co.ke/corporate/web/..." oninput="updateCoverPreview()">
+                    <select id="blog-image-preset" style="margin-top:8px;" onchange="if(this.value){document.getElementById('blog-image-url').value=this.value; updateCoverPreview();}">
+                        <option value="">— Quick-pick a verified real photo —</option>
+                        <option value="https://www.tailors.co.ke/corporate/web/pexels-arc-touche-1884694748-35685914.jpg">Corporate Suits Editorial</option>
+                        <option value="https://www.tailors.co.ke/corporate/web/pexels-cottonbro-9199091.jpg">Luxury Hotel &amp; Hospitality</option>
+                        <option value="https://www.tailors.co.ke/corporate/web/pexels-jeimedia-38499734.jpg">African Print Style</option>
+                        <option value="https://www.tailors.co.ke/corporate/web/pexels-kazys-photography-2151238955-31882325.jpg">Bespoke Navy Suit</option>
+                        <option value="https://www.tailors.co.ke/corporate/web/pexels-arc-touche-1884694748-35685912.jpg">Double-Breasted Tan &amp; Brown Suits</option>
+                        <option value="https://www.tailors.co.ke/assets/open_suit_mannequin.jpg">Master Tailor Fitting</option>
+                        <option value="https://www.tailors.co.ke/assets/open_tailor_measuring.jpg">Measuring Tape &amp; Craft</option>
+                        <option value="https://www.tailors.co.ke/assets/open_suit_unsplash1.jpg">Checked Wool Fabric Detail</option>
+                        <option value="https://www.tailors.co.ke/assets/open_corporate_exec.jpg">Executive Office &amp; Laptop</option>
+                        <option value="https://www.tailors.co.ke/assets/open_comms_wm.jpg">Phone &amp; Laptop Workspace</option>
+                    </select>
+                    <img id="blog-cover-preview" alt="Cover preview" style="display:none; width:100%; max-height:160px; object-fit:cover; object-position:center 20%; border-radius:8px; margin-top:8px; border:1px solid #cbd5e1;">
                 </div>
                 <div class="form-group">
                     <label>Content</label>
@@ -382,10 +401,18 @@
             });
         });
 
-        function openModal() { 
-            document.getElementById('blog-modal').style.display = 'flex'; 
+        function updateCoverPreview() {
+            const url = (document.getElementById('blog-image-url').value || '').trim();
+            const img = document.getElementById('blog-cover-preview');
+            if (url) { img.src = url; img.style.display = 'block'; } else { img.style.display = 'none'; }
+        }
+
+        function openModal() {
+            document.getElementById('blog-modal').style.display = 'flex';
             document.getElementById('edit-post-id').value = '';
+            document.getElementById('edit-post-slug').value = '';
             document.getElementById('blog-form').reset();
+            document.getElementById('blog-cover-preview').style.display = 'none';
             if (quill) quill.root.innerHTML = '';
             document.getElementById('modal-title').innerText = 'Write a Blog Post';
         }
@@ -395,7 +422,11 @@
             const p = window.CURRENT_BLOGS.find(b => b.id === id);
             if (!p) return;
             document.getElementById('edit-post-id').value = p.id;
+            document.getElementById('edit-post-slug').value = p.slug || '';
             document.getElementById('blog-title').value = p.title;
+            document.getElementById('blog-image-url').value = p.image_url || '';
+            document.getElementById('blog-image-preset').value = '';
+            updateCoverPreview();
             if (quill) quill.root.innerHTML = p.content || '';
             
             const actionSelect = document.getElementById('blog-action');
@@ -411,21 +442,26 @@
             if(!USER_PROFILE) return alert("Not logged in");
             
             const title = document.getElementById('blog-title').value;
+            const image_url = (document.getElementById('blog-image-url').value || '').trim();
             const content = quill ? quill.root.innerHTML : '';
             const status = document.getElementById('blog-action').value;
             const postId = document.getElementById('edit-post-id').value;
+            const existingSlug = document.getElementById('edit-post-slug').value;
 
             if (!content || content === '<p><br></p>') {
                 return alert("Content cannot be empty.");
             }
 
-            // Generate a slug
-            const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') + '-' + Date.now().toString().slice(-4);
+            // Preserve existing slug when editing so shared links & SEO don't break
+            const slug = (postId && existingSlug)
+                ? existingSlug
+                : title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') + '-' + Date.now().toString().slice(-4);
 
             const payload = {
                 author_id: USER_PROFILE.id,
                 title, content, slug, status
             };
+            if (image_url) { payload.image_url = image_url; }
             // Supabase table uses shop_id
             if (USER_PROFILE.organization_id) {
                 payload.shop_id = USER_PROFILE.organization_id;
