@@ -37,15 +37,47 @@ serve(async (req) => {
       Deno.env.get('SB_SECRET_KEY') || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
     );
 
-    // 1. Verify the order belongs to this client and is in a state to be approved
+    // 1. Verify the order exists AND belongs to the caller (client or authorized shop staff/admin)
     const { data: orderData, error: orderError } = await supabaseAdmin
       .from('orders')
-      .select('*, shop_id')
+      .select('*')
       .eq('id', order_id)
       .single();
       
     if (orderError || !orderData) {
       throw new Error("Order not found");
+    }
+
+    const { data: callerProfile } = await supabaseAdmin
+      .from('user_profiles')
+      .select('role, organization_id, shop_id, email')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const { data: escrowOwnerRows } = await supabaseAdmin
+      .from('escrow_payments')
+      .select('client_id')
+      .eq('order_id', order_id)
+      .eq('client_id', user.id)
+      .limit(1);
+
+    const callerEmail = (user.email || callerProfile?.email || '').toLowerCase();
+    const orderEmail = (orderData.customer_email || orderData.email || '').toLowerCase();
+    const isOrderClient =
+      (orderData.client_id && orderData.client_id === user.id) ||
+      (escrowOwnerRows && escrowOwnerRows.length > 0) ||
+      (!!callerEmail && !!orderEmail && callerEmail === orderEmail);
+    const isGlobalAdmin = callerProfile?.role === 'superadmin' || callerProfile?.role === 'admin';
+    const isShopStaff =
+      (callerProfile?.role === 'owner' || callerProfile?.role === 'manager') &&
+      ((orderData.shop_id && callerProfile?.shop_id === orderData.shop_id) ||
+       (orderData.organization_id && callerProfile?.organization_id === orderData.organization_id));
+
+    if (!isOrderClient && !isGlobalAdmin && !isShopStaff) {
+      return new Response(JSON.stringify({ error: "Forbidden: you are not authorized to approve or release funds for this order" }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 403
+      });
     }
 
     // 2. Fetch Escrow Payments for this order that are IN_ESCROW

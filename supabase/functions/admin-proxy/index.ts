@@ -41,11 +41,10 @@ serve(async (req) => {
       }
     })
 
-    // 3. Optional: Verify they are an admin or owner. 
-    // We check their user profile role in the DB using the adminClient.
+    // 3. Verify caller role and organization scope in DB using adminClient.
     const { data: callerProfile, error: profileErr } = await adminClient
       .from('user_profiles')
-      .select('role')
+      .select('role, organization_id, shop_id')
       .eq('id', user.id)
       .single();
 
@@ -53,8 +52,37 @@ serve(async (req) => {
       throw new Error('Could not verify user role');
     }
 
-    if (callerProfile.role !== 'owner' && callerProfile.role !== 'admin' && callerProfile.role !== 'superadmin') {
+    const isSuperadmin = callerProfile.role === 'superadmin';
+    const isGlobalAdmin = isSuperadmin || callerProfile.role === 'admin';
+    const isOwner = callerProfile.role === 'owner';
+
+    if (!isGlobalAdmin && !isOwner) {
       throw new Error(`Unauthorized: Role '${callerProfile.role}' cannot perform admin actions`);
+    }
+
+    // Helper: enforce that an owner can only inspect/modify staff inside their own organization
+    async function assertTargetInCallerOrg(targetId: string) {
+      const { data: targetProfile, error: tErr } = await adminClient
+        .from('user_profiles')
+        .select('id, role, organization_id')
+        .eq('id', targetId)
+        .maybeSingle();
+
+      if (tErr || !targetProfile) {
+        throw new Error('Target user profile not found');
+      }
+      if (targetProfile.role === 'superadmin' && !isSuperadmin) {
+        throw new Error('Unauthorized: cannot modify a superadmin account');
+      }
+      if (!isGlobalAdmin) {
+        if (!callerProfile.organization_id || targetProfile.organization_id !== callerProfile.organization_id) {
+          throw new Error('Unauthorized: user does not belong to your organization');
+        }
+        if (targetProfile.role === 'admin' || targetProfile.role === 'superadmin') {
+          throw new Error('Unauthorized: owners cannot manage platform admin accounts');
+        }
+      }
+      return targetProfile;
     }
 
     // 4. Parse request and execute
@@ -68,9 +96,23 @@ serve(async (req) => {
     let resultData = null;
 
     if (action === 'assignManager') {
-      const { email, password, full_name, shop_id, organization_id } = payload;
+      const { email, password, full_name, shop_id, organization_id } = payload || {};
       if (!email || !shop_id) {
         throw new Error('Missing email or shop_id for assignManager');
+      }
+
+      const { data: shopRow, error: shopErr } = await adminClient
+        .from('shops')
+        .select('id, organization_id')
+        .eq('id', shop_id)
+        .maybeSingle();
+      if (shopErr || !shopRow) {
+        throw new Error('Target shop not found');
+      }
+
+      const targetOrgId = isGlobalAdmin ? (organization_id || shopRow.organization_id) : callerProfile.organization_id;
+      if (!isGlobalAdmin && (!callerProfile.organization_id || shopRow.organization_id !== callerProfile.organization_id)) {
+        throw new Error('Unauthorized: shop does not belong to your organization');
       }
 
       let userId: string | null = null;
@@ -85,6 +127,25 @@ serve(async (req) => {
       );
 
       if (existingUser) {
+        // Prevent hijacking a superadmin/admin or another organization's owner/manager
+        const { data: existingProfile } = await adminClient
+          .from('user_profiles')
+          .select('id, role, organization_id')
+          .eq('id', existingUser.id)
+          .maybeSingle();
+        if (existingProfile) {
+          if (existingProfile.role === 'superadmin' && !isSuperadmin) {
+            throw new Error('Unauthorized: cannot reassign a superadmin account');
+          }
+          if (!isGlobalAdmin) {
+            if (existingProfile.role === 'admin' || existingProfile.role === 'superadmin') {
+              throw new Error('Unauthorized: cannot reassign platform admin accounts');
+            }
+            if (existingProfile.organization_id && existingProfile.organization_id !== callerProfile.organization_id) {
+              throw new Error('Unauthorized: that email already belongs to another organization');
+            }
+          }
+        }
         userId = existingUser.id;
         userObj = existingUser;
         if (password) {
@@ -112,8 +173,8 @@ serve(async (req) => {
         role: 'manager',
         shop_id: shop_id
       };
-      if (organization_id) {
-        profileData.organization_id = organization_id;
+      if (targetOrgId) {
+        profileData.organization_id = targetOrgId;
       }
 
       const { error: profileError } = await adminClient
@@ -124,28 +185,53 @@ serve(async (req) => {
 
       resultData = { user: userObj, shop_id };
     } else if (action === 'createUser') {
-      const { data, error } = await adminClient.auth.admin.createUser(payload);
+      const safePayload = isGlobalAdmin
+        ? payload
+        : {
+            email: payload?.email,
+            password: payload?.password,
+            email_confirm: true,
+            user_metadata: payload?.user_metadata || {}
+          };
+      const { data, error } = await adminClient.auth.admin.createUser(safePayload);
       if (error) throw new Error(error.message);
       resultData = data;
     } else if (action === 'deleteUser') {
-      const { id } = payload;
+      if (!isGlobalAdmin) {
+        throw new Error('Unauthorized: only platform admins can delete Auth users');
+      }
+      const { id } = payload || {};
       if (!id) throw new Error('Missing user id for deletion');
+      await assertTargetInCallerOrg(id);
       const { data, error } = await adminClient.auth.admin.deleteUser(id);
       if (error) throw new Error(error.message);
       resultData = data;
     } else if (action === 'updateUserById') {
-      const { id, ...updates } = payload;
+      const { id, ...rawUpdates } = payload || {};
       if (!id) throw new Error('Missing id for updateUserById');
+      await assertTargetInCallerOrg(id);
+
+      // Owners may only reset passwords for their own org's staff — never ban or alter app_metadata
+      const updates = isGlobalAdmin
+        ? rawUpdates
+        : (rawUpdates.password ? { password: rawUpdates.password } : null);
+      if (!updates || Object.keys(updates).length === 0) {
+        throw new Error('Unauthorized: owners may only update password for users in their organization');
+      }
       const { data, error } = await adminClient.auth.admin.updateUserById(id, updates);
       if (error) throw new Error(error.message);
       resultData = data;
     } else if (action === 'listUsers') {
+      if (!isGlobalAdmin) {
+        throw new Error('Unauthorized: only platform admins can list all users');
+      }
       const { data, error } = await adminClient.auth.admin.listUsers();
       if (error) throw new Error(error.message);
       resultData = data;
     } else if (action === 'getUserById') {
-      const { id } = payload;
+      const { id } = payload || {};
       if (!id) throw new Error('Missing id for getUserById');
+      await assertTargetInCallerOrg(id);
       const { data, error } = await adminClient.auth.admin.getUserById(id);
       if (error) throw new Error(error.message);
       resultData = data;

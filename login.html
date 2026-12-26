@@ -545,8 +545,10 @@
                     email,
                     password,
                     options: {
+                        emailRedirectTo: window.location.origin + '/choose-role.html',
                         data: {
-                            full_name: name
+                            full_name: name,
+                            pending_role: 'client'
                         }
                     }
                 });
@@ -554,7 +556,19 @@
                 if (error) throw error;
                 if (!data.user) throw new Error("Could not complete registration.");
 
-                // 2. Insert Client Profile record using admin client to bypass RLS
+                // If "Confirm email" is enabled in Supabase, wait until the user clicks their email link.
+                if (!data.session) {
+                    messageEl.style.background = '#dcfce7';
+                    messageEl.style.color = '#166534';
+                    messageEl.style.border = '1px solid #86efac';
+                    messageEl.textContent = "✅ Account created! Please check your email inbox (and spam folder) to confirm your account, then sign in.";
+                    messageEl.style.display = 'block';
+                    btn.disabled = false;
+                    btn.textContent = 'Create Client Account';
+                    return;
+                }
+
+                // 2. Insert Client Profile record immediately when session is active
                 const adminClient = getAdminClient();
                 const { error: profileError } = await adminClient.from('user_profiles').insert([{
                     id: data.user.id,
@@ -611,14 +625,29 @@
                     email,
                     password,
                     options: {
+                        emailRedirectTo: window.location.origin + '/choose-role.html',
                         data: {
-                            full_name: fullName
+                            full_name: fullName,
+                            pending_role: 'owner',
+                            pending_shop_name: shopName
                         }
                     }
                 });
 
                 if (signupError) throw signupError;
                 if (!data.user) throw new Error("Could not complete user registration.");
+
+                // If "Confirm email" is enabled in Supabase, finish creating org/shop/profile after confirmation.
+                if (!data.session) {
+                    messageEl.style.background = '#dcfce7';
+                    messageEl.style.color = '#166534';
+                    messageEl.style.border = '1px solid #86efac';
+                    messageEl.textContent = "✅ Registration started! Please check your email inbox (and spam folder) to confirm your email — we'll finish setting up your shop automatically once confirmed.";
+                    messageEl.style.display = 'block';
+                    btn.disabled = false;
+                    btn.textContent = 'Register Shop';
+                    return;
+                }
 
                 const adminClient = getAdminClient();
 

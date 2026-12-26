@@ -311,6 +311,60 @@
                 return;
             }
 
+            // Auto-complete profile setup for email/password signups returning from "Confirm email" link
+            const meta = user.user_metadata || {};
+            if (meta.pending_role === 'client') {
+                const { error: autoClientErr } = await supabaseClient.from('user_profiles').insert([{
+                    id: user.id,
+                    full_name: meta.full_name || 'Customer',
+                    role: 'client',
+                    email: user.email,
+                    organization_id: null,
+                    shop_id: null,
+                    status: 'Active'
+                }]);
+                if (!autoClientErr) {
+                    location.href = '/views/client/client-dashboard.html';
+                    return;
+                }
+                console.warn("Auto client profile setup skipped:", autoClientErr);
+            } else if (meta.pending_role === 'owner' && meta.pending_shop_name) {
+                try {
+                    const shopName = String(meta.pending_shop_name).trim();
+                    const { data: orgData, error: orgErr } = await supabaseClient
+                        .from('organizations')
+                        .insert([{ name: shopName }])
+                        .select()
+                        .single();
+                    if (orgErr) throw orgErr;
+
+                    const { data: shopData, error: shopErr } = await supabaseClient
+                        .from('shops')
+                        .insert([{ organization_id: orgData.id, name: shopName }])
+                        .select()
+                        .single();
+                    if (shopErr) throw shopErr;
+
+                    const { error: ownerErr } = await supabaseClient
+                        .from('user_profiles')
+                        .insert([{
+                            id: user.id,
+                            organization_id: orgData.id,
+                            shop_id: shopData.id,
+                            full_name: meta.full_name || 'Shop Owner',
+                            role: 'owner',
+                            status: 'Pending',
+                            email: user.email
+                        }]);
+                    if (ownerErr) throw ownerErr;
+
+                    location.href = '/views/admin/admin-dashboard.html';
+                    return;
+                } catch (autoOwnerErr) {
+                    console.warn("Auto tailor shop setup failed, falling back to role picker:", autoOwnerErr);
+                }
+            }
+
             // Hide loading screen
             document.getElementById('loading-screen').style.opacity = '0';
             setTimeout(() => {

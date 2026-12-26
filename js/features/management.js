@@ -1391,6 +1391,20 @@ async function toggleUserStatus(userId, currentStatus) {
                             .eq('id', userId);
 
                         if (error) throw error;
+
+                        // Also ban/unban at Supabase Auth level so suspended users cannot sign back in
+                        const { error: authBanError } = await window.supabaseClient.functions.invoke('admin-proxy', {
+                            body: {
+                                action: 'updateUserById',
+                                payload: {
+                                    id: userId,
+                                    ban_duration: newStatus === 'Suspended' ? '876000h' : 'none'
+                                }
+                            }
+                        });
+                        if (authBanError) {
+                            console.warn('Could not sync Auth ban status:', authBanError);
+                        }
                         
                         // Show success modal
                         showMngModal({
