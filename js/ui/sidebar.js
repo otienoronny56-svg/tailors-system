@@ -65,7 +65,9 @@ async function updateSidebarBranding(forcedName = null) {
         if (userInfoEl) {
             let roleLabel = USER_PROFILE.role === 'owner' ? 'Owner' :
                             USER_PROFILE.role === 'superadmin' ? 'Superadmin' : 'Manager';
-            userInfoEl.innerHTML = `Logged in as: <strong>${roleLabel}</strong><br><small style="color: var(--brand-gold); font-size: 0.85em; font-weight: 500;">${USER_PROFILE.full_name}</small>`;
+            userInfoEl.innerHTML = USER_PROFILE.role === 'superadmin'
+                ? `<a href="/views/superadmin/superadmin-settings.html" style="color: inherit; text-decoration: none; display: block;">Logged in as: <strong>${roleLabel}</strong><br><small style="color: var(--brand-gold); font-size: 0.85em; font-weight: 500;">${USER_PROFILE.full_name} <i class="fas fa-gear" style="margin-left:4px; opacity:0.8;"></i></small></a>`
+                : `Logged in as: <strong>${roleLabel}</strong><br><small style="color: var(--brand-gold); font-size: 0.85em; font-weight: 500;">${USER_PROFILE.full_name}</small>`;
         }
 
         // Inject Navigation Menu
@@ -80,8 +82,9 @@ async function updateSidebarBranding(forcedName = null) {
                     <a href="/views/superadmin/superadmin-orgs.html" id="nav-orgs"><i class="fas fa-building" style="margin-right: 8px;"></i> Tenants</a>
                     <a href="/views/superadmin/superadmin-users-list.html" id="nav-users"><i class="fas fa-users" style="margin-right: 8px;"></i> Platform Users</a>
                     <a href="/views/superadmin/superadmin-blog.html" id="nav-blog"><i class="fas fa-blog" style="margin-right: 8px;"></i> Blog Management</a>
+                    <a href="/views/superadmin/superadmin-settings.html" id="nav-settings" style="margin-top: 15px;"><i class="fas fa-cog" style="margin-right: 8px;"></i> Settings &amp; Profile</a>
 
-                    <a href="#" id="logout-btn" onclick="handleLogout(); return false;" style="margin-top: 20px;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i> Logout</a>
+                    <a href="#" id="logout-btn" onclick="handleLogout(); return false;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i> Logout</a>
                 `;
             } else if (USER_PROFILE.role === 'owner') {
                 navHtml = `
