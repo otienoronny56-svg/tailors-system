@@ -478,7 +478,7 @@
     <script src="../../js/core/globals.js?v=1788294876558"></script>
     <script src="../../js/core/init.js?v=1788294876558"></script>
     <script src="../../js/core/auth.js?v=1788294876558"></script>
-    <script src="../../js/ui/sidebar.js?v=1788294876560"></script>
+    <script src="../../js/ui/sidebar.js?v=1788294876561"></script>
     <script src="../../js/ui/modals.js?v=1788294876558"></script>
     <script src="../../app.js?v=1788294876558"></script>
     <script src="../../mobile-nav.js"></script>
@@ -868,6 +868,20 @@
 
             renderRecipientList();
             renderToChips();
+
+            // Support pre-fill from Catalog & RFQs ("Reply by Email")
+            const params = new URLSearchParams(window.location.search);
+            const preTo = (params.get('to') || '').trim().toLowerCase();
+            const preSubj = (params.get('subject') || '').trim();
+            if (preTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(preTo)) {
+                const match = allContacts.find(c => c.email.toLowerCase() === preTo);
+                selectedMap.set(preTo, { email: preTo, name: match?.full_name || '', role: match?.role || 'client' });
+                renderRecipientList();
+                renderToChips();
+            }
+            if (preSubj) {
+                document.getElementById('compose-subject').value = preSubj;
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => setTimeout(initComms, 300));

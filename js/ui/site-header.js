@@ -415,7 +415,7 @@
         document.head.appendChild(style);
     }
 
-    const corpActive = isActive('corporate-uniforms.html') ? 'ss-active' : '';
+    const corpActive = isActive('corporate-uniforms.html') || isActive('corporate-catalog.html') ? 'ss-active' : '';
     const pricingActive = isActive('pricing.html') ? 'ss-active' : '';
     const aboutActive = isActive('about.html') ? 'ss-active' : '';
     const blogActive = isActive('blog.html') || isActive('blog-post.html') ? 'ss-active' : '';
@@ -542,9 +542,57 @@
                     </div>
                 </div>
 
-                <a href="${base}corporate-uniforms.html" class="${corpActive}" style="color: var(--ss-gold) !important; font-weight: 700 !important;">
-                    <i class="fas fa-shield-alt" style="margin-right: 3px;"></i> Corporate Uniforms
-                </a>
+                <div class="nav-dropdown-item">
+                    <a href="${base}corporate-catalog.html" class="${corpActive}" style="color: var(--ss-gold) !important; font-weight: 700 !important;">
+                        <i class="fas fa-shield-alt" style="margin-right: 3px;"></i> Corporate &amp; PPE <i class="fas fa-chevron-down chevron-icon"></i>
+                    </a>
+                    <div class="mega-dropdown-menu" style="width: 560px; left: auto; right: -40px;">
+                        <div class="mega-grid">
+                            <a href="${base}corporate-catalog.html?cat=work_uniforms" class="mega-link-card">
+                                <div class="mega-icon-wrap"><i class="fas fa-user-tie"></i></div>
+                                <div>
+                                    <div class="mega-title">Work Uniforms</div>
+                                    <div class="mega-desc">Corporate, hotel, chef, medical, security &amp; school.</div>
+                                </div>
+                            </a>
+                            <a href="${base}corporate-catalog.html?cat=protective_wear" class="mega-link-card">
+                                <div class="mega-icon-wrap"><i class="fas fa-hard-hat"></i></div>
+                                <div>
+                                    <div class="mega-title">Protective Wear</div>
+                                    <div class="mega-desc">Overalls, dust coats, reflector vests, rain &amp; rider suits.</div>
+                                </div>
+                            </a>
+                            <a href="${base}corporate-catalog.html?cat=ppe_safety" class="mega-link-card">
+                                <div class="mega-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+                                <div>
+                                    <div class="mega-title">PPE &amp; Safety Gear</div>
+                                    <div class="mega-desc">Helmets, FFP2 masks, boots, gloves &amp; caution signs.</div>
+                                </div>
+                            </a>
+                            <a href="${base}corporate-catalog.html?cat=branded_merch" class="mega-link-card">
+                                <div class="mega-icon-wrap"><i class="fas fa-tshirt"></i></div>
+                                <div>
+                                    <div class="mega-title">Branded Merch</div>
+                                    <div class="mega-desc">Polos, tees, hoodies, caps, blankets &amp; safari wear.</div>
+                                </div>
+                            </a>
+                            <a href="${base}corporate-catalog.html" class="mega-link-card">
+                                <div class="mega-icon-wrap"><i class="fas fa-th-large"></i></div>
+                                <div>
+                                    <div class="mega-title">Full Price Catalog <span class="mega-badge">New</span></div>
+                                    <div class="mega-desc">Compare Ksh unit &amp; bulk prices and build a quote.</div>
+                                </div>
+                            </a>
+                            <a href="${base}corporate-uniforms.html" class="mega-link-card">
+                                <div class="mega-icon-wrap"><i class="fas fa-images"></i></div>
+                                <div>
+                                    <div class="mega-title">Corporate Lookbook</div>
+                                    <div class="mega-desc">Multi-angle proof of work from Nairobi hubs.</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
                 <a href="${base}pricing.html" class="${pricingActive}">Pricing</a>
                 <a href="${base}index.html#hiw-section">How It Works</a>
             </div>
@@ -573,7 +621,8 @@
     <div class="mobile-drawer ss-unified-drawer" id="mobile-drawer">
         <div class="mobile-drawer-links">
             <a href="${base}index.html" onclick="window.closeDrawer()"><i class="fas fa-home"></i> Home</a>
-            <a href="${base}corporate-uniforms.html" class="${corpActive}" onclick="window.closeDrawer()" style="color: var(--ss-gold); font-weight: 700;"><i class="fas fa-shield-alt"></i> Corporate Uniforms</a>
+            <a href="${base}corporate-catalog.html" class="${corpActive}" onclick="window.closeDrawer()" style="color: var(--ss-gold); font-weight: 700;"><i class="fas fa-shield-alt"></i> Corporate &amp; PPE Catalog</a>
+            <a href="${base}corporate-uniforms.html" onclick="window.closeDrawer()"><i class="fas fa-images"></i> Corporate Lookbook</a>
             <a href="${base}views/client/marketplace.html" onclick="window.closeDrawer()"><i class="fas fa-store"></i> Marketplace</a>
             <a href="${base}views/client/track.html" onclick="window.closeDrawer()"><i class="fas fa-route"></i> Track Order</a>
             <a href="${base}pricing.html" class="${pricingActive}" onclick="window.closeDrawer()"><i class="fas fa-tags"></i> Pricing</a>
