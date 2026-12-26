@@ -121,5 +121,51 @@ window.UNIFORM_GALLERY_ITEMS = [
     images: [
       'corporate/web/pexels-jeimedia-38499734.jpg'
     ]
+  },
+  {
+    id: 'industrial-safety-ppe-kit',
+    cat: 'industrial',
+    sector: 'Industrial',
+    tag: 'Industrial & PPE',
+    title: 'Safety Helmets & Work Gloves Kit',
+    desc: 'Bulk-supplied HDPE industrial hard hats with adjustable ratchet suspension paired with reinforced leather-palm work gloves.',
+    specs: 'EN397 Style HDPE • Bulk Crate Supply • Multiple Colors',
+    span: 'span-5',
+    shape: 'rounded',
+    images: [
+      'corporate/web/ppe-helmets-crate.jpg',
+      'corporate/web/ppe-helmet-gloves.jpg',
+      'corporate/web/ppe-helmet-orange.jpg'
+    ]
+  },
+  {
+    id: 'industrial-marine-reflective-coveralls',
+    cat: 'industrial',
+    sector: 'Industrial',
+    tag: 'Industrial & Marine',
+    title: 'High-Vis Reflective Coveralls Crew',
+    desc: 'Heavy-duty two-tone navy and neon-yellow reflective coveralls worn with safety gloves, helmets, and marine/site PPE.',
+    specs: '280 GSM Cotton-Drill • 2" Reflective Tape • Field & Offshore Ready',
+    span: 'span-4',
+    shape: 'arch',
+    images: [
+      'corporate/web/industrial-marine-crew.jpg'
+    ]
+  },
+  {
+    id: 'sommelier-double-breasted-waistcoat',
+    cat: 'hospitality',
+    sector: 'Hospitality',
+    tag: 'Fine Dining & Events',
+    title: 'Double-Breasted Waiter Waistcoat & Apron',
+    desc: 'Sharp 6-button black waistcoat with crisp poplin dress shirt, matching tie, full waist apron, and white cotton service gloves.',
+    specs: '240 GSM Suiting Twill • White Service Gloves • 3-Angle Detail',
+    span: 'span-3',
+    shape: 'pill',
+    images: [
+      'corporate/web/sommelier-waistcoat-1.jpg',
+      'corporate/web/sommelier-waistcoat-2.jpg',
+      'corporate/web/sommelier-waistcoat-3.jpg'
+    ]
   }
 ];

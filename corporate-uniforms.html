@@ -1593,6 +1593,7 @@
             <button class="gallery-filter-btn" data-filter="corporate" onclick="filterUniformGallery('corporate', this)">Corporate &amp; Firms</button>
             <button class="gallery-filter-btn" data-filter="hospitality" onclick="filterUniformGallery('hospitality', this)">Hotels &amp; Hospitality</button>
             <button class="gallery-filter-btn" data-filter="security" onclick="filterUniformGallery('security', this)">Security &amp; Command</button>
+            <button class="gallery-filter-btn" data-filter="industrial" onclick="filterUniformGallery('industrial', this)">Industrial &amp; PPE</button>
         </div>
 
         <div class="corp-gallery-grid" id="uniform-gallery-grid"></div>
@@ -2086,7 +2087,7 @@
     </div>
 
     <!-- ⚙️ MULTI-ANGLE BENTO LOOKBOOK + CALCULATOR & INTERACTIVE SCRIPT -->
-    <script src="js/features/corporate-gallery-data.js"></script>
+    <script src="js/features/corporate-gallery-data.js?v=2"></script>
     <script>
         const ALL_UNIFORMS = Array.isArray(window.UNIFORM_GALLERY_ITEMS) ? window.UNIFORM_GALLERY_ITEMS : [];
         const GALLERY_PAGE_SIZE = 16;
