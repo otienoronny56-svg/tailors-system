@@ -16,11 +16,12 @@ serve(async (req) => {
     if (!authHeader) throw new Error('No authorization header')
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL') || "https://ouuhirckiavcvgqlpriw.supabase.co"
-    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+    const serviceRoleKey = Deno.env.get('SB_SECRET_KEY') || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
     if (!serviceRoleKey) throw new Error('Service role key not configured')
 
     // 1. Verify caller's auth token — any authenticated user can onboard
-    const anonClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY') ?? '')
+    const anonKey = Deno.env.get('SB_PUBLISHABLE_KEY') || Deno.env.get('SUPABASE_ANON_KEY') || ''
+    const anonClient = createClient(supabaseUrl, anonKey)
     const { data: { user }, error: authErr } = await anonClient.auth.getUser(authHeader.replace('Bearer ', ''))
     if (authErr || !user) throw new Error('Unauthorized: Invalid token')
 

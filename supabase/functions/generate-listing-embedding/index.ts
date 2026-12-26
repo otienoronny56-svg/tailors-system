@@ -26,9 +26,9 @@ serve(async (req) => {
 
     // Initialize Supabase Client with Service Role Key to bypass RLS for updating
     const supabaseUrl = Deno.env.get('SUPABASE_URL') || "https://ouuhirckiavcvgqlpriw.supabase.co";
-    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    const supabaseKey = Deno.env.get('SB_SECRET_KEY') || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
     if (!supabaseKey) {
-      throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set');
+      throw new Error('SB_SECRET_KEY is not set');
     }
 
     const supabase = createClient(supabaseUrl, supabaseKey);
