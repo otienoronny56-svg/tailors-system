@@ -3,391 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings &amp; Profile | Superadmin</title>
+    <title>Settings | Control Centre</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css?v=1788294876558_2">
+    <link rel="stylesheet" href="../../css/superadmin-theme.css?v=1">
     <script src="/js/lib/supabase.min.js"></script>
     <script src="/js/core/offline-store.js?v=1788294876558"></script>
     <script src="/js/ui/offline-ui.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="manifest" href="../../manifest.json">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-        body, .main-content h1, .sidebar-logo, h2, h3, h4 {
-            font-family: 'Inter', sans-serif !important;
-        }
-        .sidebar {
-            background: #ffffff !important;
-            border-right: 1px solid #f1f5f9 !important;
-        }
-        .dark-mode .sidebar {
-            background: #0f172a !important;
-            border-right: 1px solid #1e293b !important;
-        }
-        .sidebar-logo {
-            font-size: 1.2em !important;
-            color: #0f172a !important;
-            letter-spacing: 0px !important;
-        }
-        .dark-mode .sidebar-logo { color: #f8fafc !important; }
-        .sidebar nav a {
-            color: #64748b !important;
-            font-size: 0.95em !important;
-            padding: 12px 15px !important;
-            margin: 4px 15px !important;
-            border-radius: 8px !important;
-            font-weight: 500 !important;
-        }
-        .sidebar nav a:hover {
-            background: #f8fafc !important;
-            color: #3b82f6 !important;
-        }
-        .sidebar nav a.active {
-            background: rgba(59, 130, 246, 0.1) !important;
-            color: #3b82f6 !important;
-            border: none !important;
-            font-weight: 600 !important;
-        }
-        .dark-mode .sidebar nav a { color: #94a3b8 !important; }
-        .dark-mode .sidebar nav a:hover { background: #1e293b !important; color: #60a5fa !important; }
-        .dark-mode .sidebar nav a.active { background: rgba(96, 165, 250, 0.1) !important; color: #60a5fa !important; }
-
-        .dashboard-container { background: #f8fafc !important; min-height: 100vh; }
-        .dark-mode .dashboard-container { background: #0b1120 !important; }
-
-        .main-content {
-            flex-grow: 1;
-            min-width: 0;
-            width: calc(100% - 260px) !important;
-            box-sizing: border-box;
-            padding: 20px 30px 60px !important;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            position: fixed;
-            top: 15px;
-            left: 15px;
-            z-index: 1000;
-            background: #0f172a;
-            color: #d4af37;
-            border: 1px solid #d4af37;
-            border-radius: 8px;
-            padding: 9px 12px;
-            font-size: 1.1em;
-            cursor: pointer;
-        }
-
-        .settings-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .dark-mode .settings-header { border-bottom-color: #1e293b; }
-        .settings-header h1 {
-            margin: 0;
-            font-size: 1.75em;
-            font-weight: 700;
-            color: #0f172a;
-        }
-        .dark-mode .settings-header h1 { color: #f8fafc; }
-        .settings-header p {
-            margin: 4px 0 0;
-            color: #64748b;
-            font-size: 0.92em;
-        }
-        .dark-mode .settings-header p { color: #94a3b8; }
-
-        .settings-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-            max-width: 1120px;
-        }
-        .settings-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-        }
-        .settings-card.span-2 { grid-column: span 2; }
-        .dark-mode .settings-card {
-            background: #1e293b;
-            border-color: #334155;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-        }
-
-        .settings-card-title {
+        .sa-settings-wrap { max-width: 720px; display: flex; flex-direction: column; gap: 18px; }
+        .profile-row {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin: 0 0 6px;
-            font-size: 1.12em;
-            font-weight: 600;
-            color: #0f172a;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--sa-border);
         }
-        .dark-mode .settings-card-title { color: #f8fafc; }
-        .settings-card-desc {
-            margin: 0 0 20px;
-            font-size: 0.88em;
-            color: #64748b;
-            line-height: 1.5;
-        }
-        .dark-mode .settings-card-desc { color: #94a3b8; }
-
-        .profile-hero {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
-            padding: 18px;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            border-radius: 14px;
-            margin-bottom: 22px;
-            color: #f8fafc;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-        }
-        .profile-avatar {
-            width: 64px;
-            height: 64px;
+        .avatar-circle {
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #d4af37, #f5d76e);
-            color: #0f172a;
+            background: var(--sa-ink-btn);
+            color: var(--sa-accent);
+            border: 1.5px solid var(--sa-accent-border);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.55em;
             font-weight: 700;
+            font-size: 1.15rem;
             flex-shrink: 0;
-            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
         }
-        .profile-hero-info { flex: 1; min-width: 180px; }
-        .profile-hero-name { font-size: 1.25em; font-weight: 700; margin: 0; color: #ffffff; }
-        .profile-hero-email { font-size: 0.88em; color: #cbd5e1; margin: 3px 0 8px; word-break: break-all; }
-        .profile-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 0.75em;
-            font-weight: 600;
-            background: rgba(212, 175, 55, 0.18);
-            color: #f5d76e;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            margin-right: 6px;
-            margin-top: 4px;
-        }
-        .profile-pill.green {
-            background: rgba(16, 185, 129, 0.18);
-            color: #6ee7b7;
-            border-color: rgba(16, 185, 129, 0.35);
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-        .form-group { margin-bottom: 16px; }
-        .form-group label {
+        .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .fld { margin-bottom: 14px; }
+        .fld label {
             display: block;
+            font-size: 0.78rem;
+            font-weight: 550;
+            color: var(--sa-muted);
             margin-bottom: 6px;
-            font-size: 0.84em;
-            font-weight: 600;
-            color: #334155;
         }
-        .dark-mode .form-group label { color: #cbd5e1; }
-        .form-group input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 11px 13px;
-            border-radius: 9px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #0f172a;
-            font-size: 0.93em;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .dark-mode .form-group input {
-            background: #0f172a;
-            border-color: #334155;
-            color: #f8fafc;
-        }
-        .form-group input:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
-        }
-        .form-group input[readonly] {
-            opacity: 0.72;
-            cursor: not-allowed;
-        }
-
-        .btn-action {
-            display: inline-flex;
+        .fld input { width: 100%; box-sizing: border-box; }
+        .fld input[readonly] { opacity: 0.72; cursor: not-allowed; }
+        .pref-line {
+            display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: 9px;
-            font-size: 0.88em;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: transform 0.15s, opacity 0.15s, background 0.15s;
-            text-decoration: none;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--sa-border);
         }
-        .btn-action:hover { transform: translateY(-1px); opacity: 0.95; }
-        .btn-action:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .btn-gold { background: linear-gradient(135deg, #d4af37, #b8962e); color: #0f172a; }
-        .btn-blue { background: #2563eb; color: #ffffff; }
-        .btn-emerald { background: #059669; color: #ffffff; }
-        .btn-danger { background: #e11d48; color: #ffffff; }
-        .btn-outline {
-            background: transparent;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-        }
-        .dark-mode .btn-outline { color: #cbd5e1; border-color: #475569; }
-
-        .btn-row {
+        .pref-line:last-child { border-bottom: none; padding-bottom: 0; }
+        .pref-line:first-child { padding-top: 0; }
+        .pref-name { font-size: 0.88rem; font-weight: 550; color: var(--sa-text); }
+        .pref-hint { font-size: 0.78rem; color: var(--sa-muted); margin-top: 2px; }
+        .quiet-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
         }
-
-        .inline-msg {
+        .msg-line {
             display: none;
-            margin-top: 12px;
-            padding: 10px 13px;
-            border-radius: 8px;
-            font-size: 0.86em;
-            font-weight: 500;
-            line-height: 1.4;
-        }
-        .inline-msg.ok {
-            display: block;
-            background: #dcfce7;
-            color: #166534;
-            border: 1px solid #86efac;
-        }
-        .inline-msg.err {
-            display: block;
-            background: #fee2e2;
-            color: #991b1b;
-            border: 1px solid #fca5a5;
-        }
-
-        .meta-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 16px;
-        }
-        .meta-item {
-            padding: 11px 13px;
-            border-radius: 10px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-        }
-        .dark-mode .meta-item {
-            background: #0f172a;
-            border-color: #334155;
-        }
-        .meta-label { font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; font-weight: 700; }
-        .meta-value { font-size: 0.86em; color: #0f172a; font-weight: 600; margin-top: 3px; word-break: break-all; }
-        .dark-mode .meta-value { color: #f1f5f9; }
-
-        .status-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 11px 0;
-            border-bottom: 1px solid #f1f5f9;
-            gap: 10px;
-            font-size: 0.88em;
-        }
-        .status-row:last-child { border-bottom: none; }
-        .dark-mode .status-row { border-bottom-color: #334155; }
-        .status-row span:first-child { color: #334155; font-weight: 500; }
-        .dark-mode .status-row span:first-child { color: #cbd5e1; }
-        .badge-ok { background: rgba(16, 185, 129, 0.12); color: #059669; padding: 3px 10px; border-radius: 999px; font-size: 0.78em; font-weight: 700; white-space: nowrap; }
-        .badge-warn { background: rgba(245, 158, 11, 0.15); color: #d97706; padding: 3px 10px; border-radius: 999px; font-size: 0.78em; font-weight: 700; white-space: nowrap; }
-
-        .quick-links {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
             margin-top: 10px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
         }
-        .quick-link {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-            background: #f8fafc;
-            color: #0f172a;
-            text-decoration: none;
-            font-size: 0.86em;
-            font-weight: 600;
-            transition: border-color 0.15s, transform 0.15s;
-        }
-        .quick-link:hover { border-color: #d4af37; transform: translateY(-1px); }
-        .dark-mode .quick-link { background: #0f172a; border-color: #334155; color: #f1f5f9; }
-        .quick-link i { color: #d4af37; width: 18px; text-align: center; }
-
-        .pref-row {
+        .msg-line.ok { display: block; background: var(--sa-green-soft); color: var(--sa-green); }
+        .msg-line.err { display: block; background: var(--sa-red-soft); color: var(--sa-red); }
+        details.quiet-drawer summary {
+            list-style: none;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.88rem;
+            font-weight: 550;
+            color: var(--sa-text-secondary);
         }
-        .pref-row:last-child { border-bottom: none; }
-        .dark-mode .pref-row { border-bottom-color: #334155; }
-        .pref-title { font-size: 0.9em; font-weight: 600; color: #0f172a; }
-        .dark-mode .pref-title { color: #f8fafc; }
-        .pref-sub { font-size: 0.8em; color: #64748b; margin-top: 2px; }
-        .dark-mode .pref-sub { color: #94a3b8; }
-
-        @media (max-width: 960px) {
-            .settings-grid { grid-template-columns: 1fr; }
-            .settings-card.span-2 { grid-column: span 1; }
-            .form-row, .meta-list, .quick-links { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 768px) {
-            .mobile-menu-btn { display: block; }
-            .sidebar {
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-                position: fixed;
-                z-index: 999;
-                height: 100%;
-                width: 260px;
-            }
-            .sidebar.active { transform: translateX(0); }
-            .main-content {
-                width: 100% !important;
-                padding: 18px 14px 70px !important;
-            }
-            .settings-header { padding-left: 52px; }
-            .settings-header h1 { font-size: 1.4em; }
-        }
+        details.quiet-drawer summary::-webkit-details-marker { display: none; }
+        details.quiet-drawer[open] .drawer-chevron { transform: rotate(180deg); }
+        .drawer-chevron { transition: transform 0.2s ease; color: var(--sa-muted); font-size: 0.8rem; }
+        @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -397,222 +99,140 @@
         }
     </script>
 
-    <div class="mobile-menu-btn" id="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('active')">
+    <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('active')">
         <i class="fas fa-bars"></i>
-    </div>
+    </button>
 
     <div class="dashboard-container">
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-container">
                     <h1 class="sidebar-logo">STITCH &amp; STYLES KENYA</h1>
-                    <span class="sidebar-subtitle">SAAS CONTROL</span>
+                    <span class="sidebar-subtitle">CONTROL CENTRE</span>
                 </div>
             </div>
-            <p id="user-info" style="padding: 10px 15px; font-size: 0.8em; color: #64748b;">Logged in as: Superadmin</p>
+            <p id="user-info">Logged in as: Superadmin</p>
             <nav></nav>
         </aside>
 
         <main class="main-content">
-            <header class="settings-header">
-                <div>
-                    <h1 class="dashboard-main-title">Settings &amp; Profile</h1>
-                    <p>Manage your superadmin account, test Resend email delivery, and review platform status.</p>
-                </div>
-                <div style="display: flex; gap: 10px; align-items: center;">
-                    <a href="superadmin-dashboard.html" class="btn-action btn-outline"><i class="fas fa-arrow-left"></i> Dashboard</a>
-                    <button onclick="toggleTheme()" class="top-right-theme-toggle" title="Toggle Dark Mode"
-                        style="background: transparent; border: 1px solid #cbd5e1; color: #475569; width: 38px; height: 38px; border-radius: 9px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05em;">
+            <header class="sa-page-header">
+                <div class="sa-page-header-row">
+                    <div>
+                        <h1 class="dashboard-main-title">Settings</h1>
+                        <p class="sa-subtitle">Profile, display preferences, and workspace shortcuts.</p>
+                    </div>
+                    <button onclick="toggleTheme()" class="top-right-theme-toggle" title="Toggle theme">
                         <i class="fa-solid fa-moon theme-toggle-icon"></i>
                     </button>
                 </div>
             </header>
 
-            <div class="settings-grid">
-                <!-- Profile Card -->
-                <section class="settings-card span-2">
-                    <div class="profile-hero">
-                        <div class="profile-avatar" id="sa-avatar">SA</div>
-                        <div class="profile-hero-info">
-                            <p class="profile-hero-name" id="sa-hero-name">Loading profile...</p>
-                            <p class="profile-hero-email" id="sa-hero-email">—</p>
-                            <div>
-                                <span class="profile-pill"><i class="fas fa-crown"></i> <span id="sa-hero-role">Superadmin</span></span>
-                                <span class="profile-pill green"><i class="fas fa-shield-halved"></i> <span id="sa-hero-status">Active</span></span>
-                            </div>
+            <div class="sa-settings-wrap">
+                <!-- Clean Profile Card -->
+                <section class="sa-card">
+                    <div class="profile-row">
+                        <div class="avatar-circle" id="sa-avatar">SA</div>
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-size:1.05rem; font-weight:650; color:var(--sa-text);" id="sa-hero-name">Loading...</div>
+                            <div style="font-size:0.83rem; color:var(--sa-muted); margin-top:2px; word-break:break-all;" id="sa-hero-email">—</div>
                         </div>
+                        <span class="badge-premium org-badge">Superadmin</span>
                     </div>
-
-                    <h2 class="settings-card-title"><i class="fas fa-user-cog" style="color: #d4af37;"></i> Profile Details</h2>
-                    <p class="settings-card-desc">Update your display name and phone number shown across the Stitch &amp; Styles SaaS control portal.</p>
 
                     <form id="sa-profile-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="sa-full-name">Full Name</label>
-                                <input type="text" id="sa-full-name" placeholder="Your full name" required>
+                        <div class="two-col">
+                            <div class="fld">
+                                <label for="sa-full-name">Display name</label>
+                                <input type="text" id="sa-full-name" placeholder="Your name" required>
                             </div>
-                            <div class="form-group">
-                                <label for="sa-phone">Phone Number</label>
-                                <input type="tel" id="sa-phone" placeholder="e.g. +254745806488">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="sa-email">Login Email</label>
-                                <input type="email" id="sa-email" readonly>
-                            </div>
-                            <div class="form-group">
-                                <label for="sa-role">Role</label>
-                                <input type="text" id="sa-role" readonly>
+                            <div class="fld">
+                                <label for="sa-phone">Phone number</label>
+                                <input type="tel" id="sa-phone" placeholder="+254 7xx xxx xxx">
                             </div>
                         </div>
-                        <div class="btn-row">
-                            <button type="submit" class="btn-action btn-gold" id="sa-profile-save-btn">
-                                <i class="fas fa-save"></i> Save Profile
-                            </button>
+                        <div class="fld">
+                            <label for="sa-email">Email</label>
+                            <input type="email" id="sa-email" readonly>
                         </div>
-                        <div id="sa-profile-msg" class="inline-msg"></div>
+                        <button type="submit" class="sa-btn sa-btn-primary" id="sa-profile-save-btn">Save changes</button>
+                        <div id="sa-profile-msg" class="msg-line"></div>
                     </form>
+                </section>
 
-                    <div class="meta-list">
-                        <div class="meta-item">
-                            <div class="meta-label">Account ID</div>
-                            <div class="meta-value" id="sa-meta-id">—</div>
+                <!-- Calm Preferences -->
+                <section class="sa-card">
+                    <h2 style="margin-bottom:12px;">Preferences</h2>
+                    <div class="pref-line">
+                        <div>
+                            <div class="pref-name">Appearance</div>
+                            <div class="pref-hint">Switch between light and dark mode.</div>
                         </div>
-                        <div class="meta-item">
-                            <div class="meta-label">Sign-In Method</div>
-                            <div class="meta-value" id="sa-meta-provider">—</div>
+                        <button type="button" class="sa-btn sa-btn-ghost" onclick="toggleTheme()"><i class="fas fa-adjust"></i> Switch theme</button>
+                    </div>
+                    <div class="pref-line">
+                        <div>
+                            <div class="pref-name">Dashboard intro banner</div>
+                            <div class="pref-hint">Optional overview tip shown on the Dashboard.</div>
                         </div>
-                        <div class="meta-item">
-                            <div class="meta-label">Last Sign-In</div>
-                            <div class="meta-value" id="sa-meta-last-signin">—</div>
+                        <button type="button" class="sa-btn sa-btn-ghost" id="sa-guide-btn" onclick="toggleGuidePref()">Hidden</button>
+                    </div>
+                    <div class="pref-line">
+                        <div>
+                            <div class="pref-name">Consoles &amp; shortcuts</div>
+                            <div class="pref-hint">External tools linked to this workspace.</div>
                         </div>
-                        <div class="meta-item">
-                            <div class="meta-label">Email Verified</div>
-                            <div class="meta-value" id="sa-meta-verified">—</div>
-                        </div>
+                    </div>
+                    <div class="quiet-links">
+                        <a class="sa-btn sa-btn-ghost" href="https://supabase.com/dashboard/project/ouuhirckiavcvgqlpriw" target="_blank" rel="noopener">Supabase</a>
+                        <a class="sa-btn sa-btn-ghost" href="https://resend.com/emails" target="_blank" rel="noopener">Resend Emails</a>
+                        <a class="sa-btn sa-btn-ghost" href="https://vercel.com/ronny-winstones-projects/tailors-system" target="_blank" rel="noopener">Vercel</a>
+                        <a class="sa-btn sa-btn-ghost" href="/corporate-uniforms.html" target="_blank" rel="noopener">Corporate Lookbook</a>
+                        <a class="sa-btn sa-btn-ghost" href="/" target="_blank" rel="noopener">Live Site</a>
                     </div>
                 </section>
 
-                <!-- Security, Password & Email Test Card -->
-                <section class="settings-card">
-                    <h2 class="settings-card-title"><i class="fas fa-lock" style="color: #10b981;"></i> Security &amp; Resend Email Test</h2>
-                    <p class="settings-card-desc">Set or rotate your login password, test your new Resend SMTP email sender, or sign out active sessions.</p>
-
-                    <form id="sa-password-form">
-                        <div class="form-group">
-                            <label for="sa-new-password">New Password</label>
-                            <input type="password" id="sa-new-password" minlength="8" placeholder="Minimum 8 characters" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="sa-confirm-password">Confirm New Password</label>
-                            <input type="password" id="sa-confirm-password" minlength="8" placeholder="Re-enter new password" required>
-                        </div>
-                        <div class="btn-row">
-                            <button type="submit" class="btn-action btn-emerald" id="sa-password-btn">
-                                <i class="fas fa-key"></i> Update Password
-                            </button>
-                        </div>
-                        <div id="sa-password-msg" class="inline-msg"></div>
-                    </form>
-
-                    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 22px 0;">
-
-                    <div class="btn-row">
-                        <button type="button" class="btn-action btn-blue" id="sa-test-email-btn" onclick="sendTestResetEmail()">
-                            <i class="fas fa-paper-plane"></i> Send Test Email (Resend)
-                        </button>
-                    </div>
-                    <p style="font-size: 0.78em; color: #64748b; margin: 8px 0 0;">Sends a password-reset email from <strong>notifications@tailors.co.ke</strong> to your own account email so you can confirm Resend SMTP delivery right away.</p>
-                    <div id="sa-email-msg" class="inline-msg"></div>
-
-                    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 22px 0;">
-
-                    <div class="btn-row">
-                        <button type="button" class="btn-action btn-outline" onclick="handleLogout()">
-                            <i class="fas fa-sign-out-alt"></i> Sign Out This Device
-                        </button>
-                        <button type="button" class="btn-action btn-danger" onclick="signOutAllDevices()">
-                            <i class="fas fa-shield-virus"></i> Sign Out All Devices
-                        </button>
-                    </div>
-                </section>
-
-                <!-- Platform Health & Preferences -->
-                <section class="settings-card">
-                    <h2 class="settings-card-title"><i class="fas fa-server" style="color: #3b82f6;"></i> Platform Status &amp; Preferences</h2>
-                    <p class="settings-card-desc">Live checks for your backend connection plus quick console links.</p>
-
-                    <div id="sa-health-rows">
-                        <div class="status-row">
-                            <span>Supabase Connection</span>
-                            <span class="badge-warn" id="hc-db">Checking...</span>
-                        </div>
-                        <div class="status-row">
-                            <span>Corporate Lookbook Table</span>
-                            <span class="badge-warn" id="hc-lookbook">Checking...</span>
-                        </div>
-                        <div class="status-row">
-                            <span>Total Active Tenants</span>
-                            <span class="badge-ok" id="hc-orgs">—</span>
-                        </div>
-                        <div class="status-row">
-                            <span>Security Lockdown Mode</span>
-                            <span class="badge-ok">Hardened</span>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 18px;">
-                        <div class="pref-row">
-                            <div>
-                                <div class="pref-title">Dark / Light Theme</div>
-                                <div class="pref-sub">Switch control centre appearance</div>
+                <!-- Quiet collapsed account & security section -->
+                <section class="sa-card">
+                    <details class="quiet-drawer">
+                        <summary>
+                            <span><i class="fas fa-sliders-h" style="margin-right:8px; color:var(--sa-muted);"></i> Account &amp; email options</span>
+                            <i class="fas fa-chevron-down drawer-chevron"></i>
+                        </summary>
+                        <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--sa-border);">
+                            <div class="pref-line" style="padding-top:0;">
+                                <div>
+                                    <div class="pref-name">Send a test email</div>
+                                    <div class="pref-hint">Verifies your Resend connection (notifications@tailors.co.ke).</div>
+                                </div>
+                                <button type="button" class="sa-btn sa-btn-ghost" id="sa-test-email-btn" onclick="sendTestResetEmail()">Send test</button>
                             </div>
-                            <button type="button" class="btn-action btn-outline" onclick="toggleTheme()">
-                                <i class="fas fa-adjust"></i> Toggle
-                            </button>
-                        </div>
-                        <div class="pref-row">
-                            <div>
-                                <div class="pref-title">Dashboard Guide Banner</div>
-                                <div class="pref-sub">Show or hide the welcome tip box on dashboard</div>
-                            </div>
-                            <button type="button" class="btn-action btn-outline" id="sa-guide-toggle-btn" onclick="toggleDashboardGuide()">
-                                <i class="fas fa-eye"></i> Toggle
-                            </button>
-                        </div>
-                        <div class="pref-row">
-                            <div>
-                                <div class="pref-title">Refresh Cached Profile</div>
-                                <div class="pref-sub">Clear cached browser profile data and reload</div>
-                            </div>
-                            <button type="button" class="btn-action btn-outline" onclick="clearLocalProfileCache()">
-                                <i class="fas fa-broom"></i> Clear Cache
-                            </button>
-                        </div>
-                    </div>
+                            <div id="sa-email-msg" class="msg-line" style="margin-bottom:12px;"></div>
 
-                    <div class="quick-links" style="margin-top: 18px;">
-                        <a class="quick-link" href="https://supabase.com/dashboard/project/ouuhirckiavcvgqlpriw/auth/users" target="_blank" rel="noopener">
-                            <i class="fas fa-users-cog"></i> Supabase Auth
-                        </a>
-                        <a class="quick-link" href="https://supabase.com/dashboard/project/ouuhirckiavcvgqlpriw/settings/api-keys" target="_blank" rel="noopener">
-                            <i class="fas fa-key"></i> API Keys
-                        </a>
-                        <a class="quick-link" href="https://resend.com/emails" target="_blank" rel="noopener">
-                            <i class="fas fa-envelope-open-text"></i> Resend Logs
-                        </a>
-                        <a class="quick-link" href="https://vercel.com/ronny-winstones-projects/tailors-system" target="_blank" rel="noopener">
-                            <i class="fas fa-cloud-upload-alt"></i> Vercel Deploys
-                        </a>
-                        <a class="quick-link" href="/corporate-uniforms.html" target="_blank" rel="noopener">
-                            <i class="fas fa-user-tie"></i> Corporate Lookbook
-                        </a>
-                        <a class="quick-link" href="/" target="_blank" rel="noopener">
-                            <i class="fas fa-globe"></i> Live Website
-                        </a>
-                    </div>
+                            <div class="pref-line" style="display:block;">
+                                <div class="pref-name" style="margin-bottom:10px;">Set or update password <span style="font-weight:400; color:var(--sa-muted); font-size:0.78rem;">(optional)</span></div>
+                                <form id="sa-password-form" class="two-col" style="align-items:end;">
+                                    <input type="password" id="sa-new-password" minlength="8" placeholder="New password (min 8 chars)" required>
+                                    <div style="display:flex; gap:8px;">
+                                        <input type="password" id="sa-confirm-password" minlength="8" placeholder="Confirm" required style="flex:1; min-width:0;">
+                                        <button type="submit" class="sa-btn sa-btn-ghost" id="sa-password-btn">Update</button>
+                                    </div>
+                                </form>
+                                <div id="sa-password-msg" class="msg-line"></div>
+                            </div>
+
+                            <div class="pref-line">
+                                <div>
+                                    <div class="pref-name">Session</div>
+                                    <div class="pref-hint" id="sa-session-meta">Signed in</div>
+                                </div>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                    <button type="button" class="sa-btn sa-btn-ghost" onclick="clearProfileCache()">Refresh cache</button>
+                                    <button type="button" class="sa-btn sa-btn-danger" onclick="signOutAllDevices()">Sign out all devices</button>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
                 </section>
             </div>
         </main>
@@ -624,34 +244,49 @@
     <script src="../../js/core/globals.js?v=1788294876558"></script>
     <script src="../../js/core/init.js?v=1788294876558"></script>
     <script src="../../js/core/auth.js?v=1788294876558"></script>
-    <script src="../../js/ui/sidebar.js?v=1788294876559"></script>
+    <script src="../../js/ui/sidebar.js?v=1788294876560"></script>
     <script src="../../js/ui/modals.js?v=1788294876558"></script>
     <script src="../../app.js?v=1788294876558"></script>
     <script src="../../mobile-nav.js"></script>
     <script>
         let currentSaUser = null;
 
-        function setMsg(id, text, type) {
+        function showMsg(id, text, type) {
             const el = document.getElementById(id);
-            if (!el) return;
-            el.className = 'inline-msg ' + (type === 'ok' ? 'ok' : 'err');
+            el.className = 'msg-line ' + (type === 'ok' ? 'ok' : 'err');
             el.textContent = text;
         }
 
-        function getInitials(name, email) {
-            const src = (name || email || 'SA').trim();
-            const parts = src.split(/\s+/).filter(Boolean);
-            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-            return src.slice(0, 2).toUpperCase();
+        function initialsOf(name, email) {
+            const s = (name || email || 'SA').trim();
+            const parts = s.split(/\s+/).filter(Boolean);
+            return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : s.slice(0, 2).toUpperCase();
         }
 
-        async function loadSuperadminSettings() {
-            if (!window.supabaseClient) return;
-            const { data: { user }, error } = await window.supabaseClient.auth.getUser();
-            if (error || !user) {
-                window.location.replace('/login.html');
-                return;
+        function refreshGuideLabel() {
+            const on = localStorage.getItem('guide_visible_superadmin-guide') === 'true';
+            document.getElementById('sa-guide-btn').textContent = on ? 'Visible' : 'Hidden';
+        }
+
+        function toggleGuidePref() {
+            const on = localStorage.getItem('guide_visible_superadmin-guide') === 'true';
+            localStorage.setItem('guide_visible_superadmin-guide', on ? 'false' : 'true');
+            refreshGuideLabel();
+        }
+
+        function clearProfileCache() {
+            if (currentSaUser?.id) {
+                sessionStorage.removeItem('USER_PROFILE_' + currentSaUser.id);
+                localStorage.removeItem('USER_PROFILE_' + currentSaUser.id);
             }
+            localStorage.removeItem('USER_PROFILE');
+            location.reload();
+        }
+
+        async function loadSettings() {
+            if (!window.supabaseClient) return;
+            const { data: { user } } = await window.supabaseClient.auth.getUser();
+            if (!user) return window.location.replace('/login.html');
             currentSaUser = user;
 
             const { data: profile } = await window.supabaseClient
@@ -661,69 +296,24 @@
                 .maybeSingle();
 
             if (!profile || profile.role !== 'superadmin') {
-                alert('Superadmin access required.');
-                window.location.replace('/views/admin/admin-dashboard.html');
-                return;
+                return window.location.replace('/views/admin/admin-dashboard.html');
             }
 
             window.USER_PROFILE = profile;
             if (typeof updateSidebarBranding === 'function') updateSidebarBranding();
 
-            const displayName = profile.full_name || user.user_metadata?.full_name || 'Superadmin';
-            document.getElementById('sa-avatar').textContent = getInitials(displayName, user.email);
-            document.getElementById('sa-hero-name').textContent = displayName;
-            document.getElementById('sa-hero-email').textContent = user.email || '—';
-            document.getElementById('sa-hero-role').textContent = (profile.role || 'superadmin').toUpperCase();
-            document.getElementById('sa-hero-status').textContent = profile.status || 'Active';
-
+            const name = profile.full_name || user.user_metadata?.full_name || 'Superadmin';
+            document.getElementById('sa-avatar').textContent = initialsOf(name, user.email);
+            document.getElementById('sa-hero-name').textContent = name;
+            document.getElementById('sa-hero-email').textContent = user.email || '';
             document.getElementById('sa-full-name').value = profile.full_name || '';
             document.getElementById('sa-phone').value = profile.phone || '';
             document.getElementById('sa-email').value = user.email || '';
-            document.getElementById('sa-role').value = profile.role || 'superadmin';
 
-            document.getElementById('sa-meta-id').textContent = user.id;
-            const provider = user.app_metadata?.provider || 'email';
-            document.getElementById('sa-meta-provider').textContent = provider.charAt(0).toUpperCase() + provider.slice(1);
-            document.getElementById('sa-meta-last-signin').textContent = user.last_sign_in_at
-                ? new Date(user.last_sign_in_at).toLocaleString()
-                : '—';
-            document.getElementById('sa-meta-verified').textContent = user.email_confirmed_at
-                ? 'Yes (' + new Date(user.email_confirmed_at).toLocaleDateString() + ')'
-                : 'Pending';
-
-            updateGuideButtonLabel();
-            runHealthChecks();
-        }
-
-        async function runHealthChecks() {
-            const dbEl = document.getElementById('hc-db');
-            const lbEl = document.getElementById('hc-lookbook');
-            const orgEl = document.getElementById('hc-orgs');
-
-            try {
-                const { count, error } = await window.supabaseClient
-                    .from('organizations')
-                    .select('id', { count: 'exact', head: true });
-                if (error) throw error;
-                dbEl.className = 'badge-ok';
-                dbEl.textContent = 'Connected';
-                orgEl.textContent = String(count ?? 0);
-            } catch (e) {
-                dbEl.className = 'badge-warn';
-                dbEl.textContent = 'Error';
-            }
-
-            try {
-                const { error } = await window.supabaseClient
-                    .from('corporate_lookbook')
-                    .select('id', { count: 'exact', head: true });
-                if (error) throw error;
-                lbEl.className = 'badge-ok';
-                lbEl.textContent = 'Ready';
-            } catch (e) {
-                lbEl.className = 'badge-warn';
-                lbEl.textContent = 'Unavailable';
-            }
+            const prov = user.app_metadata?.provider || 'email';
+            const last = user.last_sign_in_at ? new Date(user.last_sign_in_at).toLocaleString() : '—';
+            document.getElementById('sa-session-meta').textContent = `Signed in with ${prov} · Last login ${last}`;
+            refreshGuideLabel();
         }
 
         document.getElementById('sa-profile-form').addEventListener('submit', async (e) => {
@@ -732,9 +322,8 @@
             const btn = document.getElementById('sa-profile-save-btn');
             const fullName = document.getElementById('sa-full-name').value.trim();
             const phone = document.getElementById('sa-phone').value.trim();
-
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            btn.textContent = 'Saving...';
             try {
                 const { data, error } = await window.supabaseClient
                     .from('user_profiles')
@@ -743,51 +332,38 @@
                     .select()
                     .single();
                 if (error) throw error;
-
                 window.USER_PROFILE = data;
                 sessionStorage.setItem('USER_PROFILE_' + currentSaUser.id, JSON.stringify(data));
                 localStorage.setItem('USER_PROFILE_' + currentSaUser.id, JSON.stringify(data));
                 localStorage.setItem('USER_PROFILE', JSON.stringify(data));
-
                 document.getElementById('sa-hero-name').textContent = fullName;
-                document.getElementById('sa-avatar').textContent = getInitials(fullName, currentSaUser.email);
+                document.getElementById('sa-avatar').textContent = initialsOf(fullName, currentSaUser.email);
                 if (typeof updateSidebarBranding === 'function') updateSidebarBranding();
-                setMsg('sa-profile-msg', 'Profile updated successfully.', 'ok');
+                showMsg('sa-profile-msg', 'Saved.', 'ok');
             } catch (err) {
-                setMsg('sa-profile-msg', 'Could not update profile: ' + err.message, 'err');
+                showMsg('sa-profile-msg', err.message, 'err');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-save"></i> Save Profile';
+                btn.textContent = 'Save changes';
             }
         });
 
         document.getElementById('sa-password-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const newPassword = document.getElementById('sa-new-password').value;
-            const confirmPassword = document.getElementById('sa-confirm-password').value;
+            const p1 = document.getElementById('sa-new-password').value;
+            const p2 = document.getElementById('sa-confirm-password').value;
+            if (p1 !== p2) return showMsg('sa-password-msg', 'Passwords do not match.', 'err');
             const btn = document.getElementById('sa-password-btn');
-
-            if (newPassword !== confirmPassword) {
-                setMsg('sa-password-msg', 'Passwords do not match.', 'err');
-                return;
-            }
-            if (newPassword.length < 8) {
-                setMsg('sa-password-msg', 'Password must be at least 8 characters.', 'err');
-                return;
-            }
-
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
             try {
-                const { error } = await window.supabaseClient.auth.updateUser({ password: newPassword });
+                const { error } = await window.supabaseClient.auth.updateUser({ password: p1 });
                 if (error) throw error;
                 document.getElementById('sa-password-form').reset();
-                setMsg('sa-password-msg', 'Password updated successfully.', 'ok');
+                showMsg('sa-password-msg', 'Password updated.', 'ok');
             } catch (err) {
-                setMsg('sa-password-msg', 'Could not update password: ' + err.message, 'err');
+                showMsg('sa-password-msg', err.message, 'err');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-key"></i> Update Password';
             }
         });
 
@@ -795,58 +371,29 @@
             if (!currentSaUser?.email) return;
             const btn = document.getElementById('sa-test-email-btn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.textContent = 'Sending...';
             try {
                 const { error } = await window.supabaseClient.auth.resetPasswordForEmail(currentSaUser.email, {
                     redirectTo: window.location.origin + '/views/superadmin/superadmin-settings.html'
                 });
                 if (error) throw error;
-                setMsg('sa-email-msg', 'Test email sent to ' + currentSaUser.email + ' via Resend SMTP! Check your inbox (and spam).', 'ok');
+                showMsg('sa-email-msg', `Sent to ${currentSaUser.email}.`, 'ok');
             } catch (err) {
-                setMsg('sa-email-msg', 'Could not send test email: ' + err.message, 'err');
+                showMsg('sa-email-msg', err.message, 'err');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Test Email (Resend)';
+                btn.textContent = 'Send test';
             }
         }
 
         async function signOutAllDevices() {
-            if (!confirm('Sign out of Stitch & Styles across ALL devices and browsers?')) return;
-            try {
-                await window.supabaseClient.auth.signOut({ scope: 'global' });
-                localStorage.removeItem('USER_PROFILE');
-                window.location.replace('/login.html');
-            } catch (err) {
-                alert('Sign out failed: ' + err.message);
-            }
-        }
-
-        function updateGuideButtonLabel() {
-            const btn = document.getElementById('sa-guide-toggle-btn');
-            const isVisible = localStorage.getItem('guide_visible_superadmin-guide') !== 'false';
-            btn.innerHTML = isVisible
-                ? '<i class="fas fa-eye"></i> Visible'
-                : '<i class="fas fa-eye-slash"></i> Hidden';
-        }
-
-        function toggleDashboardGuide() {
-            const isVisible = localStorage.getItem('guide_visible_superadmin-guide') !== 'false';
-            localStorage.setItem('guide_visible_superadmin-guide', isVisible ? 'false' : 'true');
-            updateGuideButtonLabel();
-        }
-
-        function clearLocalProfileCache() {
-            if (currentSaUser?.id) {
-                sessionStorage.removeItem('USER_PROFILE_' + currentSaUser.id);
-                localStorage.removeItem('USER_PROFILE_' + currentSaUser.id);
-            }
+            if (!confirm('Sign out across all devices?')) return;
+            await window.supabaseClient.auth.signOut({ scope: 'global' });
             localStorage.removeItem('USER_PROFILE');
-            location.reload();
+            window.location.replace('/login.html');
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(loadSuperadminSettings, 350);
-        });
+        document.addEventListener('DOMContentLoaded', () => setTimeout(loadSettings, 300));
     </script>
 </body>
 </html>

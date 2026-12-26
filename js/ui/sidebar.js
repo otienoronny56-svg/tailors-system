@@ -54,7 +54,7 @@ async function updateSidebarBranding(forcedName = null) {
         // Title and subtitle rules based on role
         if (USER_PROFILE.role === 'superadmin') {
             mainTitle = "STITCH & STYLES KENYA";
-            subTitle = "SAAS CONTROL";
+            subTitle = "CONTROL CENTRE";
         } else if (USER_PROFILE.role === 'owner') {
             subTitle = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.appSubtitle) ? APP_CONFIG.appSubtitle : "BY RONNY";
         } else {
@@ -76,15 +76,20 @@ async function updateSidebarBranding(forcedName = null) {
 
             if (USER_PROFILE.role === 'superadmin') {
                 navHtml = `
-                    <a href="/views/superadmin/superadmin-dashboard.html" id="nav-dashboard"><i class="fas fa-chart-pie" style="margin-right: 8px;"></i> Dashboard</a>
-                    <a href="/views/superadmin/superadmin-enterprise.html" id="nav-enterprise"><i class="fas fa-industry" style="margin-right: 8px;"></i> Corporate &amp; Hubs</a>
-                    <a href="/views/superadmin/superadmin-ledger.html" id="nav-ledger"><i class="fas fa-file-invoice-dollar" style="margin-right: 8px;"></i> Financial Ledger</a>
-                    <a href="/views/superadmin/superadmin-orgs.html" id="nav-orgs"><i class="fas fa-building" style="margin-right: 8px;"></i> Tenants</a>
-                    <a href="/views/superadmin/superadmin-users-list.html" id="nav-users"><i class="fas fa-users" style="margin-right: 8px;"></i> Platform Users</a>
-                    <a href="/views/superadmin/superadmin-blog.html" id="nav-blog"><i class="fas fa-blog" style="margin-right: 8px;"></i> Blog Management</a>
-                    <a href="/views/superadmin/superadmin-settings.html" id="nav-settings" style="margin-top: 15px;"><i class="fas fa-cog" style="margin-right: 8px;"></i> Settings &amp; Profile</a>
+                    <div class="sa-nav-group">Overview</div>
+                    <a href="/views/superadmin/superadmin-dashboard.html" id="nav-dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+                    <a href="/views/superadmin/superadmin-comms.html" id="nav-comms"><i class="far fa-envelope"></i> Communications</a>
 
-                    <a href="#" id="logout-btn" onclick="handleLogout(); return false;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i> Logout</a>
+                    <div class="sa-nav-group">Platform</div>
+                    <a href="/views/superadmin/superadmin-orgs.html" id="nav-orgs"><i class="fas fa-building"></i> Tenants</a>
+                    <a href="/views/superadmin/superadmin-users-list.html" id="nav-users"><i class="fas fa-users"></i> Platform Users</a>
+                    <a href="/views/superadmin/superadmin-enterprise.html" id="nav-enterprise"><i class="fas fa-industry"></i> Corporate &amp; Hubs</a>
+                    <a href="/views/superadmin/superadmin-ledger.html" id="nav-ledger"><i class="fas fa-receipt"></i> Financial Ledger</a>
+                    <a href="/views/superadmin/superadmin-blog.html" id="nav-blog"><i class="fas fa-feather-alt"></i> Blog</a>
+
+                    <div class="sa-nav-group">Account</div>
+                    <a href="/views/superadmin/superadmin-settings.html" id="nav-settings"><i class="fas fa-sliders-h"></i> Settings</a>
+                    <a href="#" id="logout-btn" onclick="handleLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
                 `;
             } else if (USER_PROFILE.role === 'owner') {
                 navHtml = `

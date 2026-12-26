@@ -5,63 +5,63 @@
 
 async function loadSuperadminDashboard() {
     try {
-        let authUsersCount = 0;
-        try {
-            const adminClient = getAdminClient();
-            if (adminClient) {
-                const { data } = await adminClient.auth.admin.listUsers();
-                if (data && data.users) authUsersCount = data.users.length;
-            }
-        } catch(e) {
-            console.warn("Could not fetch exact auth users, falling back to profiles.");
-        }
-
-        const [{ data: orgs }, { data: profiles }, { count: trackingViewsCount }] = await Promise.all([
+        const [{ data: orgs }, { data: profiles }, { count: trackingViewsCount }, { count: shopsCount }, { count: ordersCount }, { count: clientsCount }] = await Promise.all([
             supabaseClient.from('organizations').select('*').order('created_at', { ascending: true }),
             supabaseClient.from('user_profiles').select('*'),
-            supabaseClient.from('tracking_logs').select('*', { count: 'exact', head: true })
+            supabaseClient.from('tracking_logs').select('*', { count: 'exact', head: true }),
+            supabaseClient.from('shops').select('id', { count: 'exact', head: true }),
+            supabaseClient.from('orders').select('id', { count: 'exact', head: true }),
+            supabaseClient.from('clients').select('id', { count: 'exact', head: true })
         ]);
 
         const totalOrgs = orgs?.length || 0;
-        const totalUsers = authUsersCount || profiles?.length || 0;
+        const totalUsers = profiles?.length || 0;
         const totalTrackingViews = trackingViewsCount || 0;
-        
-        // Calculate Online Now (within 5 mins)
+
         const onlineNow = profiles?.filter(p => {
             if (!p.last_seen_at) return false;
             return (new Date() - new Date(p.last_seen_at)) < 5 * 60 * 1000;
         }).length || 0;
 
-        // Calculate SaaS Metrics
-        const projectedMRR = totalOrgs * 500;
-        
+        const mrrMap = { 'Free': 0, 'Basic': 1500, 'Premium': 4500 };
+        const projectedMRR = (orgs || []).reduce((acc, o) => {
+            const tier = o.subscription_tier || 'Free';
+            const mapped = mrrMap[tier] !== undefined ? mrrMap[tier] : 500;
+            return acc + mapped;
+        }, 0) || (totalOrgs * 500);
+
         const thirtyDaysAgo = new Date();
         thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
         const recentOrgs = orgs?.filter(o => new Date(o.created_at) > thirtyDaysAgo).length || 0;
 
-        // Update KPI Cards
         const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-        setEl('total-orgs', totalOrgs);
-        setEl('total-users', totalUsers);
+        setEl('total-orgs', totalOrgs.toLocaleString());
+        setEl('total-users', totalUsers.toLocaleString());
         setEl('projected-mrr', `Ksh ${projectedMRR.toLocaleString()}`);
         setEl('org-growth-text', `+${recentOrgs}`);
-        setEl('total-tracking-views', totalTrackingViews.toLocaleString());        // --- Growth Pulse Chart ---
+        setEl('total-tracking-views', totalTrackingViews.toLocaleString());
+        setEl('total-shops', (shopsCount ?? 0).toLocaleString());
+        setEl('total-orders', (ordersCount ?? 0).toLocaleString());
+        setEl('total-clients', (clientsCount ?? 0).toLocaleString());
+        setEl('online-now', onlineNow.toLocaleString());
+
+        const isDark = document.body.classList.contains('dark-mode');
+        const gridColor = isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(15, 23, 42, 0.055)';
+        const tickColor = isDark ? '#94a3b8' : '#64748b';
+        const surfaceColor = isDark ? '#111827' : '#ffffff';
+        const tooltipBg = isDark ? '#0f172a' : '#0f172a';
+        const fontFamily = "'Inter', -apple-system, sans-serif";
+
+        if (!window.superadminCharts) window.superadminCharts = {};
+
+        // --- Growth Pulse Chart ---
         const canvas = document.getElementById('growthPulseChart');
         let currentGrowthFilter = 'monthly';
-        
+
         window.setGrowthFilter = function(filter) {
             currentGrowthFilter = filter;
-            // Update UI buttons
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                if (btn.innerText.toLowerCase() === filter) {
-                    btn.classList.add('active');
-                    btn.style.background = document.body.classList.contains('dark-mode') ? '#1e293b' : '#ffffff';
-                    btn.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
-                } else {
-                    btn.classList.remove('active');
-                    btn.style.background = 'transparent';
-                    btn.style.boxShadow = 'none';
-                }
+            document.querySelectorAll('.chart-filters .filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.innerText.toLowerCase() === filter);
             });
             renderGrowthPulse();
         };
@@ -69,110 +69,84 @@ async function loadSuperadminDashboard() {
         function renderGrowthPulse() {
             if (!canvas || !orgs) return;
             const ctx = canvas.getContext('2d');
-            
             let labels = [];
             let dataPoints = [];
-            let base = orgs.length > 0 ? orgs.length : 10; // Use actual length for stepSize scaling
-            
-            // Helper: Count orgs created on or before a given date
-            const countOrgsUpTo = (dateObj) => {
-                const targetTime = dateObj.getTime();
-                return orgs.filter(o => new Date(o.created_at).getTime() <= targetTime).length;
+            const base = orgs.length > 0 ? orgs.length : 10;
+
+            const countOrgsUpTo = (d) => {
+                const t = d.getTime();
+                return orgs.filter(o => new Date(o.created_at).getTime() <= t).length;
             };
 
             if (currentGrowthFilter === 'monthly') {
-                // Last 30 days, step by 3 days
-                for(let i=30; i>=0; i-=3) {
-                    let d = new Date(); 
-                    d.setDate(d.getDate() - i);
+                for (let i = 30; i >= 0; i -= 3) {
+                    const d = new Date(); d.setDate(d.getDate() - i);
                     labels.push(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
-                    dataPoints.push(countOrgsUpTo(d)); 
+                    dataPoints.push(countOrgsUpTo(d));
                 }
             } else if (currentGrowthFilter === 'quarterly') {
-                // Last 12 weeks, step by 1 week
-                for(let i=12; i>=0; i--) {
-                    let d = new Date(); 
-                    d.setDate(d.getDate() - (i*7));
+                for (let i = 12; i >= 0; i--) {
+                    const d = new Date(); d.setDate(d.getDate() - (i * 7));
                     labels.push(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
                     dataPoints.push(countOrgsUpTo(d));
                 }
             } else {
-                // Last 12 months, step by 1 month
-                for(let i=11; i>=0; i--) {
-                    let d = new Date(); 
-                    d.setMonth(d.getMonth() - i);
-                    // End of month approximation
-                    d.setDate(28); 
+                for (let i = 11; i >= 0; i--) {
+                    const d = new Date(); d.setMonth(d.getMonth() - i); d.setDate(28);
                     labels.push(d.toLocaleDateString(undefined, { month: 'short', year: '2-digit' }));
                     dataPoints.push(countOrgsUpTo(d));
                 }
             }
+            dataPoints[dataPoints.length - 1] = orgs.length;
 
-            // Always ensure the final point accurately reflects right now
-            dataPoints[dataPoints.length-1] = orgs.length;
+            if (window.superadminCharts.growthPulse) window.superadminCharts.growthPulse.destroy();
 
-            if (window.superadminCharts && window.superadminCharts.growthPulse) {
-                window.superadminCharts.growthPulse.destroy();
-            }
-            if (!window.superadminCharts) window.superadminCharts = {};
-
-            // Create gradient
-            let gradient = ctx.createLinearGradient(0, 0, 0, 300);
-            gradient.addColorStop(0, 'rgba(16, 185, 129, 0.4)');
-            gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+            const grad = ctx.createLinearGradient(0, 0, 0, 260);
+            grad.addColorStop(0, isDark ? 'rgba(212, 175, 55, 0.22)' : 'rgba(184, 146, 42, 0.16)');
+            grad.addColorStop(1, 'rgba(184, 146, 42, 0)');
 
             window.superadminCharts.growthPulse = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: labels,
+                    labels,
                     datasets: [{
-                        label: 'Total Organizations',
+                        label: 'Organizations',
                         data: dataPoints,
-                        borderColor: '#10b981',
-                        backgroundColor: gradient,
+                        borderColor: isDark ? '#d4af37' : '#b8922a',
+                        backgroundColor: grad,
                         fill: true,
-                        tension: 0.4,
-                        borderWidth: 3,
-                        pointRadius: 4,
-                        pointBackgroundColor: '#10b981',
-                        pointBorderColor: '#ffffff',
-                        pointHoverRadius: 6
+                        tension: 0.38,
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        pointHoverRadius: 5,
+                        pointHoverBackgroundColor: isDark ? '#d4af37' : '#0f172a',
+                        pointHoverBorderColor: surfaceColor,
+                        pointHoverBorderWidth: 2
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
                     scales: {
-                        x: { 
-                            type: 'category',
+                        x: {
                             grid: { display: false },
-                            ticks: { 
-                                autoSkip: true, 
-                                maxRotation: 0,
-                                font: { size: 10 },
-                                color: document.body.classList.contains('dark-mode') ? '#94a3b8' : '#64748b'
-                            }
+                            border: { display: false },
+                            ticks: { autoSkip: true, maxRotation: 0, color: tickColor, font: { family: fontFamily, size: 11 } }
                         },
-                        y: { 
-                            beginAtZero: true, 
-                            grid: {
-                                color: document.body.classList.contains('dark-mode') ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
-                                drawBorder: false
-                            },
-                            ticks: {
-                                stepSize: Math.ceil(base/4) || 1,
-                                color: document.body.classList.contains('dark-mode') ? '#94a3b8' : '#64748b'
-                            }
+                        y: {
+                            beginAtZero: true,
+                            border: { display: false },
+                            grid: { color: gridColor },
+                            ticks: { stepSize: Math.ceil(base / 4) || 1, color: tickColor, font: { family: fontFamily, size: 11 }, padding: 8 }
                         }
                     },
                     plugins: {
                         legend: { display: false },
-                        tooltip: { 
-                            mode: 'index', 
-                            intersect: false,
-                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                            titleFont: { size: 13 },
-                            bodyFont: { size: 13 },
+                        tooltip: {
+                            backgroundColor: tooltipBg,
+                            titleFont: { family: fontFamily, size: 12, weight: '600' },
+                            bodyFont: { family: fontFamily, size: 12 },
                             padding: 10,
                             cornerRadius: 8,
                             displayColors: false
@@ -181,134 +155,111 @@ async function loadSuperadminDashboard() {
                 }
             });
         }
-        
-        // Initial render
         renderGrowthPulse();
 
-        // --- Subscription Tier Distribution Chart ---
+        // --- Subscription Tiers ---
         const tierCanvas = document.getElementById('tierDistributionChart');
         if (tierCanvas && orgs) {
-            const tierCtx = tierCanvas.getContext('2d');
-            
-            // Calculate distribution
             const tiers = { 'Free': 0, 'Basic': 0, 'Premium': 0 };
             orgs.forEach(o => {
                 const t = o.subscription_tier || 'Free';
-                if (tiers[t] !== undefined) tiers[t]++;
-                else tiers[t] = 1;
+                tiers[t] = (tiers[t] || 0) + 1;
             });
-
-            if (window.superadminCharts && window.superadminCharts.tierDist) {
-                window.superadminCharts.tierDist.destroy();
-            }
-
-            window.superadminCharts.tierDist = new Chart(tierCtx, {
+            if (window.superadminCharts.tierDist) window.superadminCharts.tierDist.destroy();
+            window.superadminCharts.tierDist = new Chart(tierCanvas.getContext('2d'), {
                 type: 'doughnut',
                 data: {
                     labels: Object.keys(tiers),
                     datasets: [{
                         data: Object.values(tiers),
-                        backgroundColor: [
-                            'rgba(136, 146, 176, 0.8)', // Free (Slate)
-                            'rgba(56, 189, 248, 0.8)',  // Basic (Blue)
-                            'rgba(212, 175, 55, 0.8)'   // Premium (Gold)
-                        ],
-                        borderColor: document.body.classList.contains('dark-mode') ? '#1e293b' : '#ffffff',
-                        borderWidth: 2
+                        backgroundColor: [isDark ? '#475569' : '#cbd5e1', '#3b82f6', isDark ? '#d4af37' : '#b8922a'],
+                        borderColor: surfaceColor,
+                        borderWidth: 3,
+                        hoverOffset: 4
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    cutout: '72%',
                     plugins: {
                         legend: {
-                            position: 'right',
-                            labels: {
-                                color: document.body.classList.contains('dark-mode') ? '#e2e8f0' : '#475569'
-                            }
-                        }
+                            position: 'bottom',
+                            labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 16, color: tickColor, font: { family: fontFamily, size: 12 } }
+                        },
+                        tooltip: { backgroundColor: tooltipBg, padding: 10, cornerRadius: 8 }
                     }
                 }
             });
         }
-        // --- Revenue by Tier (Bar Chart) ---
+
+        // --- Revenue by Tier ---
         const revCanvas = document.getElementById('revenueByTierChart');
         if (revCanvas && orgs) {
-            const revCtx = revCanvas.getContext('2d');
             const revData = { 'Free': 0, 'Basic': 0, 'Premium': 0 };
-            const mrrMap = { 'Free': 0, 'Basic': 1500, 'Premium': 4500 }; // Mock pricing
-            
             orgs.forEach(o => {
                 const t = o.subscription_tier || 'Free';
-                if (revData[t] !== undefined) revData[t] += mrrMap[t];
+                if (revData[t] !== undefined) revData[t] += (mrrMap[t] || 0);
             });
-
-            if (window.superadminCharts && window.superadminCharts.revTier) {
-                window.superadminCharts.revTier.destroy();
-            }
-
-            window.superadminCharts.revTier = new Chart(revCtx, {
+            if (window.superadminCharts.revTier) window.superadminCharts.revTier.destroy();
+            window.superadminCharts.revTier = new Chart(revCanvas.getContext('2d'), {
                 type: 'bar',
                 data: {
                     labels: ['Free', 'Basic', 'Premium'],
                     datasets: [{
                         label: 'MRR (Ksh)',
                         data: [revData['Free'], revData['Basic'], revData['Premium']],
-                        backgroundColor: [
-                            'rgba(136, 146, 176, 0.7)', 
-                            'rgba(56, 189, 248, 0.7)',  
-                            'rgba(212, 175, 55, 0.7)'   
-                        ],
+                        backgroundColor: [isDark ? '#334155' : '#e2e8f0', '#3b82f6', isDark ? '#d4af37' : '#b8922a'],
                         borderRadius: 6,
-                        borderWidth: 0
+                        barThickness: 18
                     }]
                 },
                 options: {
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
+                    plugins: { legend: { display: false }, tooltip: { backgroundColor: tooltipBg, padding: 10, cornerRadius: 8 } },
                     scales: {
-                        x: { grid: { display: false }, ticks: { color: document.body.classList.contains('dark-mode') ? '#94a3b8' : '#64748b' } },
-                        y: { grid: { display: false }, ticks: { color: document.body.classList.contains('dark-mode') ? '#94a3b8' : '#64748b' } }
+                        x: { border: { display: false }, grid: { color: gridColor }, ticks: { color: tickColor, font: { family: fontFamily, size: 11 } } },
+                        y: { border: { display: false }, grid: { display: false }, ticks: { color: tickColor, font: { family: fontFamily, size: 12, weight: '500' } } }
                     }
                 }
             });
         }
 
-        // --- Tenant Health (Doughnut Chart) ---
+        // --- Tenant Health ---
         const healthCanvas = document.getElementById('tenantHealthChart');
         if (healthCanvas && orgs) {
-            const healthCtx = healthCanvas.getContext('2d');
             const healthStats = { 'Active': 0, 'Pending': 0, 'Suspended': 0 };
-            
             orgs.forEach(o => {
-                const status = o.status || 'Active';
-                if (healthStats[status] !== undefined) healthStats[status]++;
-                else healthStats['Suspended']++; // Treat unhandled as suspended for demo
+                const st = (o.subscription_status || o.status || 'Active');
+                if (healthStats[st] !== undefined) healthStats[st]++;
+                else if (String(st).toLowerCase() === 'pending') healthStats['Pending']++;
+                else healthStats['Suspended']++;
             });
-
-            if (window.superadminCharts && window.superadminCharts.healthDist) {
-                window.superadminCharts.healthDist.destroy();
-            }
-
-            window.superadminCharts.healthDist = new Chart(healthCtx, {
+            if (window.superadminCharts.healthDist) window.superadminCharts.healthDist.destroy();
+            window.superadminCharts.healthDist = new Chart(healthCanvas.getContext('2d'), {
                 type: 'doughnut',
                 data: {
                     labels: ['Active', 'Pending', 'Suspended'],
                     datasets: [{
                         data: [healthStats['Active'], healthStats['Pending'], healthStats['Suspended']],
                         backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
-                        borderWidth: 2,
-                        borderColor: document.body.classList.contains('dark-mode') ? '#1e293b' : '#ffffff',
+                        borderWidth: 3,
+                        borderColor: surfaceColor,
+                        hoverOffset: 4
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    cutout: '75%',
+                    cutout: '72%',
                     plugins: {
-                        legend: { position: 'bottom', labels: { color: document.body.classList.contains('dark-mode') ? '#e2e8f0' : '#475569' } }
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 14, color: tickColor, font: { family: fontFamily, size: 12 } }
+                        },
+                        tooltip: { backgroundColor: tooltipBg, padding: 10, cornerRadius: 8 }
                     }
                 }
             });
@@ -318,85 +269,63 @@ async function loadSuperadminDashboard() {
         const activityFeed = document.getElementById('platform-activity-feed');
         if (activityFeed) {
             let realEvents = [];
-
-            // 1. Organization Events
             if (orgs) {
                 orgs.forEach(o => {
-                    // Registration
                     realEvents.push({
-                        icon: 'fa-building', color: '#10b981', 
-                        text: `New tenant registered: ${o.name}`, 
+                        icon: 'fa-building', color: '#059669',
+                        text: `New tenant: ${o.name}`,
                         timestamp: new Date(o.created_at)
                     });
-                    
-                    // Suspended
-                    if (o.status && o.status.toLowerCase() === 'suspended') {
+                    const st = o.subscription_status || o.status || '';
+                    if (st.toLowerCase() === 'suspended') {
                         realEvents.push({
-                            icon: 'fa-ban', color: '#ef4444', 
-                            text: `${o.name} was suspended`, 
-                            timestamp: new Date(o.updated_at || o.created_at)
-                        });
-                    }
-                    
-                    // Upgraded Tier
-                    if (o.subscription_tier && o.subscription_tier.toLowerCase() !== 'free') {
-                        realEvents.push({
-                            icon: 'fa-arrow-up', color: '#38bdf8', 
-                            text: `${o.name} upgraded to ${o.subscription_tier} Tier`, 
+                            icon: 'fa-ban', color: '#dc2626',
+                            text: `Suspended: ${o.name}`,
                             timestamp: new Date(o.updated_at || o.created_at)
                         });
                     }
                 });
             }
-
-            // 2. Profile Events
             if (profiles) {
                 profiles.forEach(p => {
                     if (p.role === 'owner' || p.role === 'admin') {
                         realEvents.push({
-                            icon: 'fa-user-tie', color: '#8b5cf6', 
-                            text: `New admin account: ${p.full_name || 'User'}`, 
+                            icon: 'fa-user', color: '#b8922a',
+                            text: `Owner joined: ${p.full_name || p.email || 'User'}`,
                             timestamp: new Date(p.created_at)
                         });
                     }
                 });
             }
-
-            // Sort descending by date
             realEvents.sort((a, b) => b.timestamp - a.timestamp);
-            
-            // Take top 15
-            realEvents = realEvents.slice(0, 15);
+            realEvents = realEvents.slice(0, 12);
 
-            // TimeAgo helper
             const timeAgo = (date) => {
-                const seconds = Math.floor((new Date() - date) / 1000);
-                if (seconds < 60) return "Just now";
-                const minutes = Math.floor(seconds / 60);
-                if (minutes < 60) return minutes + " mins ago";
-                const hours = Math.floor(minutes / 60);
-                if (hours < 24) return hours + " hours ago";
-                const days = Math.floor(hours / 24);
-                return days + " days ago";
+                const sec = Math.floor((new Date() - date) / 1000);
+                if (sec < 60) return 'Just now';
+                const min = Math.floor(sec / 60);
+                if (min < 60) return min + 'm ago';
+                const hr = Math.floor(min / 60);
+                if (hr < 24) return hr + 'h ago';
+                return Math.floor(hr / 24) + 'd ago';
             };
 
-            if (realEvents.length === 0) {
-                activityFeed.innerHTML = '<div style="text-align: center; color: #94a3b8; margin-top: 50px;">No recent activity found.</div>';
+            if (!realEvents.length) {
+                activityFeed.innerHTML = '<div style="text-align:center;color:var(--sa-muted);font-size:0.82rem;margin-top:40px;">No recent activity yet.</div>';
             } else {
                 activityFeed.innerHTML = realEvents.map(ev => `
-                    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 10px; background: rgba(148, 163, 184, 0.05); border-radius: 8px;">
-                        <div style="background: ${ev.color}20; color: ${ev.color}; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <div style="display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--sa-border);">
+                        <div style="background:${ev.color}18;color:${ev.color};width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">
                             <i class="fas ${ev.icon}"></i>
                         </div>
-                        <div>
-                            <div style="font-size: 0.9em; font-weight: 500; color: var(--brand-slate);">${ev.text}</div>
-                            <div style="font-size: 0.75em; color: #94a3b8; margin-top: 4px;">${timeAgo(ev.timestamp)}</div>
+                        <div style="min-width:0;flex:1;">
+                            <div style="font-size:0.82rem;font-weight:500;color:var(--sa-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ev.text}</div>
                         </div>
+                        <div style="font-size:0.72rem;color:var(--sa-muted);white-space:nowrap;">${timeAgo(ev.timestamp)}</div>
                     </div>
                 `).join('');
             }
         }
-
     } catch (err) {
         console.error("Superadmin Dashboard Error:", err);
     }

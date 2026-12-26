@@ -16,6 +16,7 @@
     <title>Enterprise Hub & Corporate Contracts | Superadmin</title>
     <link rel="icon" type="image/png" href="../../logo.jpeg">
     <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../css/superadmin-theme.css?v=1">
     <script src="/js/lib/supabase.min.js"></script>
     <script src="/js/core/offline-store.js?v=1788294876558"></script>
     <script src="/js/ui/offline-ui.js"></script>
@@ -275,13 +276,20 @@
 
             <p id="user-info" style="padding: 10px 15px; font-size: 0.8em; color: #64748b;">Logged in as: Superadmin</p>
             <nav>
-                <a href="/views/superadmin/superadmin-dashboard.html" id="nav-dashboard"><i class="fas fa-chart-pie" style="margin-right: 8px;"></i> Dashboard</a>
-                <a href="/views/superadmin/superadmin-enterprise.html" id="nav-enterprise" class="active" style="background: rgba(212, 175, 55, 0.12); color: #d4af37;"><i class="fas fa-industry" style="margin-right: 8px;"></i> Corporate &amp; Hubs</a>
-                <a href="/views/superadmin/superadmin-ledger.html" id="nav-ledger"><i class="fas fa-file-invoice-dollar" style="margin-right: 8px;"></i> Financial Ledger</a>
-                <a href="/views/superadmin/superadmin-orgs.html" id="nav-orgs"><i class="fas fa-building" style="margin-right: 8px;"></i> Tenants</a>
-                <a href="/views/superadmin/superadmin-users-list.html" id="nav-users"><i class="fas fa-users" style="margin-right: 8px;"></i> Platform Users</a>
-                <a href="/views/superadmin/superadmin-blog.html" id="nav-blog"><i class="fas fa-blog" style="margin-right: 8px;"></i> Blog Management</a>
-                <a href="#" id="logout-btn" onclick="handleLogout(); return false;" style="margin-top: 20px;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i> Logout</a>
+                <div class="sa-nav-group">Overview</div>
+                <a href="/views/superadmin/superadmin-dashboard.html" id="nav-dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="/views/superadmin/superadmin-comms.html" id="nav-comms"><i class="far fa-envelope"></i> Communications</a>
+
+                <div class="sa-nav-group">Platform</div>
+                <a href="/views/superadmin/superadmin-orgs.html" id="nav-orgs"><i class="fas fa-building"></i> Tenants</a>
+                <a href="/views/superadmin/superadmin-users-list.html" id="nav-users"><i class="fas fa-users"></i> Platform Users</a>
+                <a href="/views/superadmin/superadmin-enterprise.html" id="nav-enterprise" class="active"><i class="fas fa-industry"></i> Corporate &amp; Hubs</a>
+                <a href="/views/superadmin/superadmin-ledger.html" id="nav-ledger"><i class="fas fa-receipt"></i> Financial Ledger</a>
+                <a href="/views/superadmin/superadmin-blog.html" id="nav-blog"><i class="fas fa-feather-alt"></i> Blog</a>
+
+                <div class="sa-nav-group">Account</div>
+                <a href="/views/superadmin/superadmin-settings.html" id="nav-settings"><i class="fas fa-sliders-h"></i> Settings</a>
+                <a href="#" id="logout-btn" onclick="handleLogout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
             </nav>
         </aside>
 

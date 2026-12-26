@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communications | Control Centre</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <link rel="icon" type="image/png" href="../../logo.jpeg">
+    <link rel="stylesheet" href="../../styles.css?v=1788294876558_2">
+    <link rel="stylesheet" href="../../css/superadmin-theme.css?v=1">
+    <script src="/js/lib/supabase.min.js"></script>
+    <script src="/js/core/offline-store.js?v=1788294876558"></script>
+    <script src="/js/ui/offline-ui.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="../../manifest.json">
+    <style>
+        .comms-tabs {
+            display: inline-flex;
+            background: var(--sa-surface-subtle);
+            border: 1px solid var(--sa-border);
+            padding: 3px;
+            border-radius: 9px;
+            gap: 2px;
+        }
+        .comms-tab {
+            border: none;
+            background: transparent;
+            color: var(--sa-muted);
+            padding: 6px 14px;
+            border-radius: 7px;
+            font-size: 0.82rem;
+            font-weight: 550;
+            cursor: pointer;
+        }
+        .comms-tab.active {
+            background: var(--sa-surface);
+            color: var(--sa-text);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+
+        .comms-layout {
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .audience-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .aud-pill {
+            border: 1px solid var(--sa-border);
+            background: var(--sa-bg);
+            color: var(--sa-text-secondary);
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 550;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .aud-pill.active {
+            background: var(--sa-ink-btn);
+            color: var(--sa-ink-btn-text);
+            border-color: var(--sa-ink-btn);
+        }
+
+        .recipient-list {
+            max-height: 360px;
+            overflow-y: auto;
+            border: 1px solid var(--sa-border);
+            border-radius: 10px;
+            background: var(--sa-bg);
+            margin-top: 10px;
+        }
+        .rec-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 11px;
+            border-bottom: 1px solid var(--sa-border);
+            cursor: pointer;
+            transition: background 0.12s ease;
+        }
+        .rec-row:last-child { border-bottom: none; }
+        .rec-row:hover { background: var(--sa-surface-subtle); }
+        .rec-row input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: #b8922a;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .rec-info { min-width: 0; flex: 1; }
+        .rec-name {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--sa-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rec-sub {
+            font-size: 0.73rem;
+            color: var(--sa-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rec-role {
+            font-size: 0.66rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--sa-surface-subtle);
+            color: var(--sa-muted);
+            text-transform: capitalize;
+        }
+
+        .chips-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 10px;
+            border: 1px solid var(--sa-border);
+            border-radius: 9px;
+            background: var(--sa-bg);
+            min-height: 40px;
+            align-items: center;
+        }
+        .to-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--sa-accent-soft);
+            color: var(--sa-text);
+            font-size: 0.76rem;
+            font-weight: 550;
+            border: 1px solid var(--sa-accent-border);
+        }
+        .to-chip button {
+            border: none;
+            background: transparent;
+            color: var(--sa-muted);
+            cursor: pointer;
+            padding: 0;
+            font-size: 0.85em;
+            line-height: 1;
+        }
+        .to-chip button:hover { color: var(--sa-red); }
+
+        .template-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 16px;
+        }
+        .tpl-chip {
+            border: 1px solid var(--sa-border);
+            background: var(--sa-bg);
+            color: var(--sa-text-secondary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 550;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .tpl-chip:hover { border-color: var(--sa-accent-border); color: var(--sa-text); }
+        .tpl-chip.active {
+            background: var(--sa-accent-soft);
+            border-color: var(--sa-accent-border);
+            color: var(--sa-text);
+        }
+
+        .editor-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 8px;
+            border: 1px solid var(--sa-border);
+            border-bottom: none;
+            border-radius: 9px 9px 0 0;
+            background: var(--sa-surface-subtle);
+            flex-wrap: wrap;
+        }
+        .tb-btn {
+            border: none;
+            background: transparent;
+            color: var(--sa-text-secondary);
+            width: 30px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tb-btn:hover { background: var(--sa-surface); color: var(--sa-text); }
+
+        #compose-editor {
+            min-height: 220px;
+            max-height: 420px;
+            overflow-y: auto;
+            padding: 14px;
+            border: 1px solid var(--sa-border);
+            border-radius: 0 0 9px 9px;
+            background: var(--sa-bg);
+            color: var(--sa-text);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            outline: none;
+        }
+        #compose-editor:focus {
+            border-color: var(--sa-accent);
+            box-shadow: 0 0 0 3px var(--sa-accent-soft);
+        }
+        #compose-editor:empty:before {
+            content: attr(data-placeholder);
+            color: var(--sa-muted);
+            pointer-events: none;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--sa-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-banner {
+            display: none;
+            margin-top: 14px;
+            padding: 11px 14px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 500;
+        }
+        .status-banner.ok {
+            display: block;
+            background: var(--sa-green-soft);
+            color: var(--sa-green);
+            border: 1px solid rgba(5, 150, 105, 0.25);
+        }
+        .status-banner.err {
+            display: block;
+            background: var(--sa-red-soft);
+            color: var(--sa-red);
+            border: 1px solid rgba(220, 38, 38, 0.25);
+        }
+
+        /* Preview Modal */
+        .preview-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .preview-overlay.open { display: flex; }
+        .preview-box {
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #f6f7f9;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+        .preview-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+
+        @media (max-width: 1020px) {
+            .comms-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+
+    <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('active')">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <h1 class="sidebar-logo">STITCH &amp; STYLES KENYA</h1>
+                    <span class="sidebar-subtitle">CONTROL CENTRE</span>
+                </div>
+            </div>
+            <p id="user-info">Logged in as: Superadmin</p>
+            <nav></nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="sa-page-header">
+                <div class="sa-page-header-row">
+                    <div>
+                        <h1 class="dashboard-main-title">Communications</h1>
+                        <p class="sa-subtitle">Email shop owners, managers, or clients directly from <strong>notifications@tailors.co.ke</strong> — no coding required.</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <div class="comms-tabs">
+                            <button type="button" class="comms-tab active" id="tab-compose" onclick="switchCommsTab('compose')">Compose</button>
+                            <button type="button" class="comms-tab" id="tab-history" onclick="switchCommsTab('history')">Sent History</button>
+                        </div>
+                        <button onclick="toggleTheme()" class="top-right-theme-toggle" title="Toggle theme">
+                            <i class="fa-solid fa-moon theme-toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- COMPOSE VIEW -->
+            <div id="view-compose" class="comms-layout">
+                <!-- Left: Audience Picker -->
+                <section class="sa-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h2 style="margin:0;">Recipients</h2>
+                        <span class="sa-chip-muted" id="selected-count-badge">0 selected</span>
+                    </div>
+
+                    <div class="audience-pills">
+                        <button type="button" class="aud-pill active" data-filter="owner" onclick="setAudienceFilter('owner')">Shop Owners</button>
+                        <button type="button" class="aud-pill" data-filter="manager" onclick="setAudienceFilter('manager')">Managers</button>
+                        <button type="button" class="aud-pill" data-filter="client" onclick="setAudienceFilter('client')">Clients</button>
+                        <button type="button" class="aud-pill" data-filter="all" onclick="setAudienceFilter('all')">Everyone</button>
+                    </div>
+
+                    <input type="search" id="recipient-search" placeholder="Search name, email, or shop..." style="width:100%; box-sizing:border-box;" oninput="renderRecipientList()">
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                        <button type="button" class="sa-btn sa-btn-ghost" style="padding:5px 10px !important; font-size:0.75rem !important;" onclick="selectAllVisible()">Select all shown</button>
+                        <button type="button" class="sa-btn sa-btn-ghost" style="padding:5px 10px !important; font-size:0.75rem !important;" onclick="clearSelected()">Clear</button>
+                    </div>
+
+                    <div class="recipient-list" id="recipient-list">
+                        <div style="padding:24px; text-align:center; color:var(--sa-muted); font-size:0.84rem;">Loading contacts...</div>
+                    </div>
+
+                    <div style="margin-top:14px;">
+                        <label class="field-label" for="custom-email-input">Add any other email</label>
+                        <div style="display:flex; gap:6px;">
+                            <input type="email" id="custom-email-input" placeholder="name@company.com" style="flex:1; min-width:0;" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomEmail();}">
+                            <button type="button" class="sa-btn sa-btn-ghost" onclick="addCustomEmail()">Add</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right: Gmail-style Composer -->
+                <section class="sa-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                        <h2 style="margin:0;">New Email</h2>
+                        <span style="font-size:0.76rem; color:var(--sa-muted);">From: <strong style="color:var(--sa-text);">Tailors.co.ke &lt;notifications@tailors.co.ke&gt;</strong></span>
+                    </div>
+
+                    <span class="field-label">Quick Sample Templates</span>
+                    <div class="template-strip" id="template-strip"></div>
+
+                    <div style="margin-bottom:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <label class="field-label" style="margin:0;">To</label>
+                            <button type="button" class="sa-btn sa-btn-ghost" style="padding:3px 9px !important; font-size:0.72rem !important;" onclick="sendToMyself()">Send only to myself</button>
+                        </div>
+                        <div class="chips-wrap" id="to-chips">
+                            <span style="color:var(--sa-muted); font-size:0.82rem;">Pick contacts on the left or add an email address</span>
+                        </div>
+                        <div style="font-size:0.73rem; color:var(--sa-muted); margin-top:4px;">Sent privately to each person individually (like BCC — recipients never see each other's email).</div>
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <label class="field-label" for="compose-subject">Subject</label>
+                        <input type="text" id="compose-subject" placeholder="Write a clear subject line..." style="width:100%; box-sizing:border-box;">
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <label class="field-label">Message</label>
+                        <div class="editor-toolbar">
+                            <button type="button" class="tb-btn" title="Bold" onclick="fmt('bold')"><i class="fas fa-bold"></i></button>
+                            <button type="button" class="tb-btn" title="Italic" onclick="fmt('italic')"><i class="fas fa-italic"></i></button>
+                            <button type="button" class="tb-btn" title="Underline" onclick="fmt('underline')"><i class="fas fa-underline"></i></button>
+                            <button type="button" class="tb-btn" title="Bullet list" onclick="fmt('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+                            <button type="button" class="tb-btn" title="Numbered list" onclick="fmt('insertOrderedList')"><i class="fas fa-list-ol"></i></button>
+                            <button type="button" class="tb-btn" title="Insert link" onclick="insertEditorLink()"><i class="fas fa-link"></i></button>
+                            <button type="button" class="tb-btn" title="Clear formatting" onclick="fmt('removeFormat')"><i class="fas fa-remove-format"></i></button>
+                        </div>
+                        <div id="compose-editor" contenteditable="true" data-placeholder="Type your message just like Gmail... Each person automatically gets a personal greeting if we have their name."></div>
+                    </div>
+
+                    <details style="margin-bottom:18px; border:1px solid var(--sa-border); border-radius:10px; padding:10px 14px; background:var(--sa-bg);">
+                        <summary style="cursor:pointer; font-size:0.82rem; font-weight:550; color:var(--sa-text-secondary);">Optional action button at the bottom of the email</summary>
+                        <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:10px; margin-top:12px;">
+                            <input type="text" id="compose-cta-label" placeholder="e.g. Open Dashboard">
+                            <input type="url" id="compose-cta-url" placeholder="https://www.tailors.co.ke/login.html">
+                        </div>
+                    </details>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <button type="button" class="sa-btn sa-btn-ghost" onclick="openPreviewModal()">
+                            <i class="far fa-eye"></i> Preview Email
+                        </button>
+                        <button type="button" class="sa-btn sa-btn-primary" id="btn-send-email" onclick="sendCommsEmail()" style="padding:10px 22px !important;">
+                            <i class="fas fa-paper-plane"></i> Send Email
+                        </button>
+                    </div>
+
+                    <div id="comms-status" class="status-banner"></div>
+                </section>
+            </div>
+
+            <!-- SENT HISTORY VIEW -->
+            <div id="view-history" style="display:none;">
+                <section class="sa-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <h2 style="margin:0;">Sent History</h2>
+                        <button type="button" class="sa-btn sa-btn-ghost" onclick="loadSentHistory()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Subject</th>
+                                    <th>Audience</th>
+                                    <th>Recipients</th>
+                                    <th>Template</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody">
+                                <tr><td colspan="5" style="text-align:center; color:var(--sa-muted); padding:28px;">Loading history...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Email Preview Modal -->
+    <div class="preview-overlay" id="preview-modal" onclick="if(event.target===this)closePreviewModal()">
+        <div class="preview-box">
+            <div class="preview-head">
+                <strong style="font-size:0.95rem;">Email Preview</strong>
+                <button type="button" class="sa-btn sa-btn-ghost" style="background:#ffffff !important; color:#0f172a !important; padding:5px 10px !important;" onclick="closePreviewModal()">Close</button>
+            </div>
+            <div id="preview-frame-body" style="background:#ffffff; border:1px solid #e6e9ef; border-radius:12px; overflow:hidden;"></div>
+        </div>
+    </div>
+
+    <script src="../../js/core/config.js?v=1788294876558"></script>
+    <script src="../../js/utils/helpers.js?v=1788294876558"></script>
+    <script src="../../js/ui/theme.js?v=1788294876558"></script>
+    <script src="../../js/core/globals.js?v=1788294876558"></script>
+    <script src="../../js/core/init.js?v=1788294876558"></script>
+    <script src="../../js/core/auth.js?v=1788294876558"></script>
+    <script src="../../js/ui/sidebar.js?v=1788294876560"></script>
+    <script src="../../js/ui/modals.js?v=1788294876558"></script>
+    <script src="../../app.js?v=1788294876558"></script>
+    <script src="../../mobile-nav.js"></script>
+    <script>
+        const EMAIL_TEMPLATES = [
+            {
+                id: 'welcome',
+                label: 'Welcome & Check-In',
+                subject: 'Checking in from Stitch & Styles Kenya',
+                body: `<p>Hope business is going well this week.</p><p>We're reaching out to make sure everything on your Stitch &amp; Styles dashboard is running smoothly and to see if you need help with listings, orders, or staff setup.</p><p>Just reply directly to this email anytime — we're always happy to help.</p><p>Warm regards,<br><strong>Stitch &amp; Styles Team</strong></p>`,
+                ctaLabel: 'Open Dashboard',
+                ctaUrl: 'https://www.tailors.co.ke/login.html'
+            },
+            {
+                id: 'update',
+                label: 'Platform Update',
+                subject: 'Important update on Tailors.co.ke',
+                body: `<p>We've completed a platform and security upgrade on <strong>www.tailors.co.ke</strong> to keep your shop, orders, and client data even safer.</p><ul><li>Faster pages and updated corporate uniform showcase</li><li>Stronger account protection and verified email sign-in</li><li>More reliable order and message notifications</li></ul><p>No action is required on your part — simply sign in as usual.</p><p>Thank you for building with us,<br><strong>Stitch &amp; Styles Team</strong></p>`,
+                ctaLabel: 'Visit Tailors.co.ke',
+                ctaUrl: 'https://www.tailors.co.ke'
+            },
+            {
+                id: 'billing',
+                label: 'Billing Reminder',
+                subject: 'Friendly reminder: Keep your Stitch & Styles workspace active',
+                body: `<p>This is a quick reminder that your Stitch &amp; Styles subscription is coming up for renewal.</p><p>Keeping your workspace active ensures uninterrupted access to order tracking, client records, and your marketplace storefront.</p><p>Reply to this email or contact us on WhatsApp if you need any assistance.</p><p>Best regards,<br><strong>Stitch &amp; Styles Kenya</strong></p>`,
+                ctaLabel: 'View Pricing & Plans',
+                ctaUrl: 'https://www.tailors.co.ke/pricing.html'
+            },
+            {
+                id: 'feature',
+                label: 'New Feature',
+                subject: 'New on Tailors.co.ke: Corporate Uniform Lookbook & Bulk Orders',
+                body: `<p>We've launched our upgraded <strong>Corporate Uniforms Lookbook</strong> on Tailors.co.ke, helping organizations discover verified tailoring hubs across Nairobi for bulk uniform orders.</p><p>If your workshop has capacity for hotel, corporate, school, or security uniform batches, apply to become a verified hub today.</p><p>Cheers,<br><strong>Stitch &amp; Styles Team</strong></p>`,
+                ctaLabel: 'Apply as a Hub',
+                ctaUrl: 'https://www.tailors.co.ke/enterprise-hub-apply.html'
+            },
+            {
+                id: 'corporate',
+                label: 'Corporate Opportunity',
+                subject: 'Bulk uniform production opportunity — Stitch & Styles Kenya',
+                body: `<p>We're matching upcoming corporate and hospitality uniform tenders with verified workshops in our network.</p><p>Please reply with your current weekly unit capacity and the garment types your team specializes in (e.g., suits, waistcoats, chef coats, security gear).</p><p>Looking forward to working together,<br><strong>Ronny &amp; The Stitch &amp; Styles Team</strong></p>`,
+                ctaLabel: 'Explore Corporate Lookbook',
+                ctaUrl: 'https://www.tailors.co.ke/corporate-uniforms.html'
+            },
+            {
+                id: 'blank',
+                label: 'Blank Email',
+                subject: '',
+                body: '',
+                ctaLabel: '',
+                ctaUrl: ''
+            }
+        ];
+
+        let allContacts = [];
+        let selectedMap = new Map(); // email -> { email, name, role }
+        let currentFilter = 'owner';
+        let activeTemplateId = 'blank';
+        let meUser = null;
+
+        function escapeHtml(s) {
+            return String(s || '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function setBanner(text, type) {
+            const el = document.getElementById('comms-status');
+            el.className = 'status-banner ' + (type === 'ok' ? 'ok' : 'err');
+            el.textContent = text;
+        }
+
+        function switchCommsTab(tab) {
+            document.getElementById('tab-compose').classList.toggle('active', tab === 'compose');
+            document.getElementById('tab-history').classList.toggle('active', tab === 'history');
+            document.getElementById('view-compose').style.display = tab === 'compose' ? 'grid' : 'none';
+            document.getElementById('view-history').style.display = tab === 'history' ? 'block' : 'none';
+            if (tab === 'history') loadSentHistory();
+        }
+
+        function renderTemplateChips() {
+            const strip = document.getElementById('template-strip');
+            strip.innerHTML = EMAIL_TEMPLATES.map(t => `
+                <button type="button" class="tpl-chip ${activeTemplateId === t.id ? 'active' : ''}" onclick="applyTemplate('${t.id}')">${escapeHtml(t.label)}</button>
+            `).join('');
+        }
+
+        function applyTemplate(id) {
+            const tpl = EMAIL_TEMPLATES.find(t => t.id === id);
+            if (!tpl) return;
+            activeTemplateId = id;
+            document.getElementById('compose-subject').value = tpl.subject;
+            document.getElementById('compose-editor').innerHTML = tpl.body;
+            document.getElementById('compose-cta-label').value = tpl.ctaLabel;
+            document.getElementById('compose-cta-url').value = tpl.ctaUrl;
+            renderTemplateChips();
+        }
+
+        function fmt(cmd) {
+            document.getElementById('compose-editor').focus();
+            document.execCommand(cmd, false, null);
+        }
+
+        function insertEditorLink() {
+            const url = prompt('Paste the link URL (starting with https://):', 'https://www.tailors.co.ke');
+            if (!url || !/^https?:\/\//i.test(url.trim())) return;
+            document.getElementById('compose-editor').focus();
+            document.execCommand('createLink', false, url.trim());
+        }
+
+        function setAudienceFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.aud-pill').forEach(p => {
+                p.classList.toggle('active', p.dataset.filter === filter);
+            });
+            renderRecipientList();
+        }
+
+        function getFilteredContacts() {
+            const q = (document.getElementById('recipient-search').value || '').trim().toLowerCase();
+            return allContacts.filter(c => {
+                if (currentFilter !== 'all' && c.role !== currentFilter) return false;
+                if (!q) return true;
+                return (c.full_name || '').toLowerCase().includes(q)
+                    || (c.email || '').toLowerCase().includes(q)
+                    || (c.org_name || '').toLowerCase().includes(q);
+            });
+        }
+
+        function renderRecipientList() {
+            const listEl = document.getElementById('recipient-list');
+            const rows = getFilteredContacts();
+            if (!rows.length) {
+                listEl.innerHTML = `<div style="padding:22px; text-align:center; color:var(--sa-muted); font-size:0.82rem;">No matching contacts found.</div>`;
+                return;
+            }
+            listEl.innerHTML = rows.map(c => {
+                const em = c.email.toLowerCase();
+                const checked = selectedMap.has(em) ? 'checked' : '';
+                const sub = c.org_name ? `${c.email} · ${c.org_name}` : c.email;
+                return `
+                    <label class="rec-row">
+                        <input type="checkbox" ${checked} onchange="toggleContact('${escapeHtml(em)}', this.checked)">
+                        <div class="rec-info">
+                            <div class="rec-name">${escapeHtml(c.full_name || c.email)}</div>
+                            <div class="rec-sub">${escapeHtml(sub)}</div>
+                        </div>
+                        <span class="rec-role">${escapeHtml(c.role || 'user')}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function toggleContact(email, isChecked) {
+            const em = email.toLowerCase();
+            if (isChecked) {
+                const c = allContacts.find(x => x.email.toLowerCase() === em);
+                selectedMap.set(em, {
+                    email: em,
+                    name: c?.full_name || '',
+                    role: c?.role || 'custom'
+                });
+            } else {
+                selectedMap.delete(em);
+            }
+            renderToChips();
+        }
+
+        function selectAllVisible() {
+            getFilteredContacts().forEach(c => {
+                const em = c.email.toLowerCase();
+                selectedMap.set(em, { email: em, name: c.full_name || '', role: c.role || 'user' });
+            });
+            renderRecipientList();
+            renderToChips();
+        }
+
+        function clearSelected() {
+            selectedMap.clear();
+            renderRecipientList();
+            renderToChips();
+        }
+
+        function addCustomEmail() {
+            const input = document.getElementById('custom-email-input');
+            const em = input.value.trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+                setBanner('Please enter a valid email address.', 'err');
+                return;
+            }
+            selectedMap.set(em, { email: em, name: '', role: 'custom' });
+            input.value = '';
+            renderRecipientList();
+            renderToChips();
+        }
+
+        function removeChip(email) {
+            selectedMap.delete(email.toLowerCase());
+            renderRecipientList();
+            renderToChips();
+        }
+
+        function sendToMyself() {
+            if (!meUser?.email) return;
+            selectedMap.clear();
+            selectedMap.set(meUser.email.toLowerCase(), {
+                email: meUser.email.toLowerCase(),
+                name: window.USER_PROFILE?.full_name || 'Ronny',
+                role: 'superadmin'
+            });
+            renderRecipientList();
+            renderToChips();
+        }
+
+        function renderToChips() {
+            const wrap = document.getElementById('to-chips');
+            const badge = document.getElementById('selected-count-badge');
+            const items = Array.from(selectedMap.values());
+            badge.textContent = `${items.length} selected`;
+            if (!items.length) {
+                wrap.innerHTML = `<span style="color:var(--sa-muted); font-size:0.82rem;">Pick contacts on the left or add an email address</span>`;
+                return;
+            }
+            wrap.innerHTML = items.slice(0, 25).map(it => `
+                <span class="to-chip">
+                    ${escapeHtml(it.name || it.email)}
+                    <button type="button" onclick="removeChip('${escapeHtml(it.email)}')" title="Remove">&times;</button>
+                </span>
+            `).join('') + (items.length > 25 ? `<span class="sa-chip-muted">+${items.length - 25} more</span>` : '');
+        }
+
+        function openPreviewModal() {
+            const subject = document.getElementById('compose-subject').value.trim() || '(No subject)';
+            const bodyHtml = document.getElementById('compose-editor').innerHTML || '<p style="color:#94a3b8;">Your message will appear here...</p>';
+            const ctaLabel = document.getElementById('compose-cta-label').value.trim();
+            const ctaUrl = document.getElementById('compose-cta-url').value.trim();
+            const firstRec = Array.from(selectedMap.values())[0];
+            const greeting = firstRec?.name ? `<p style="margin:0 0 14px;color:#0f172a;font-size:15px;">Hello <strong>${escapeHtml(firstRec.name)}</strong>,</p>` : '';
+            const ctaHtml = ctaLabel && /^https?:\/\//i.test(ctaUrl)
+                ? `<div style="margin:24px 0 4px;"><a href="${escapeHtml(ctaUrl)}" target="_blank" style="display:inline-block;background:#0f172a;color:#f5d76e;text-decoration:none;font-weight:600;font-size:14px;padding:11px 22px;border-radius:8px;">${escapeHtml(ctaLabel)} →</a></div>`
+                : '';
+
+            document.getElementById('preview-frame-body').innerHTML = `
+                <div style="background:#0f172a;padding:18px 24px;border-bottom:2px solid #d4af37;">
+                    <div style="font-size:15px;font-weight:700;letter-spacing:0.06em;color:#f8fafc;">STITCH &amp; STYLES <span style="color:#d4af37;">KENYA</span></div>
+                    <div style="font-size:10px;letter-spacing:0.12em;color:#94a3b8;text-transform:uppercase;margin-top:2px;">www.tailors.co.ke</div>
+                </div>
+                <div style="padding:24px;font-size:14px;line-height:1.65;color:#334155;">
+                    <h2 style="margin:0 0 14px;font-size:18px;font-weight:700;color:#0f172a;">${escapeHtml(subject)}</h2>
+                    ${greeting}
+                    <div>${bodyHtml}</div>
+                    ${ctaHtml}
+                </div>
+                <div style="background:#f8fafc;padding:14px 24px;border-top:1px solid #e6e9ef;font-size:11px;color:#64748b;">
+                    Sent by Stitch &amp; Styles Kenya (tailors.co.ke) · From: notifications@tailors.co.ke
+                </div>
+            `;
+            document.getElementById('preview-modal').classList.add('open');
+        }
+
+        function closePreviewModal() {
+            document.getElementById('preview-modal').classList.remove('open');
+        }
+
+        async function sendCommsEmail() {
+            const recipients = Array.from(selectedMap.values());
+            const subject = document.getElementById('compose-subject').value.trim();
+            const bodyHtml = document.getElementById('compose-editor').innerHTML.trim();
+            const bodyText = document.getElementById('compose-editor').innerText.trim();
+            const ctaLabel = document.getElementById('compose-cta-label').value.trim();
+            const ctaUrl = document.getElementById('compose-cta-url').value.trim();
+
+            if (!recipients.length) return setBanner('Please select or add at least one recipient.', 'err');
+            if (!subject) return setBanner('Please enter a subject line.', 'err');
+            if (!bodyText) return setBanner('Please write a message first.', 'err');
+            if (!confirm(`Send this email to ${recipients.length} recipient${recipients.length === 1 ? '' : 's'}?`)) return;
+
+            const btn = document.getElementById('btn-send-email');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            document.getElementById('comms-status').className = 'status-banner';
+
+            const tplObj = EMAIL_TEMPLATES.find(t => t.id === activeTemplateId);
+            const audLabel = recipients.length === 1 ? recipients[0].email : currentFilter;
+
+            try {
+                const { data, error } = await window.supabaseClient.functions.invoke('admin-email', {
+                    body: {
+                        recipients,
+                        subject,
+                        bodyHtml,
+                        bodyText,
+                        ctaLabel,
+                        ctaUrl,
+                        audienceLabel: audLabel,
+                        templateName: tplObj?.label || 'Custom'
+                    }
+                });
+                if (error) throw error;
+                if (data?.error) throw new Error(data.error);
+
+                // Save local fallback copy so history works even before optional SQL table runs
+                const localLog = JSON.parse(localStorage.getItem('sa_sent_emails_log') || '[]');
+                localLog.unshift({
+                    created_at: new Date().toISOString(),
+                    subject,
+                    audience_label: audLabel,
+                    recipient_count: data?.sent || recipients.length,
+                    template_name: tplObj?.label || 'Custom'
+                });
+                localStorage.setItem('sa_sent_emails_log', JSON.stringify(localLog.slice(0, 50)));
+
+                setBanner(`Sent successfully to ${data?.sent || recipients.length} recipient${recipients.length === 1 ? '' : 's'} via Tailors.co.ke.`, 'ok');
+            } catch (err) {
+                const msg = String(err?.message || err);
+                if (msg.includes('Failed to send a request') || msg.includes('404') || msg.includes('NOT_FOUND')) {
+                    setBanner('The admin-email sender needs one quick deploy in PowerShell before sending. Check my latest message for the 1-line command.', 'err');
+                } else {
+                    setBanner('Could not send email: ' + msg, 'err');
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Email';
+            }
+        }
+
+        async function loadSentHistory() {
+            const tbody = document.getElementById('history-tbody');
+            let rows = [];
+            try {
+                const { data, error } = await window.supabaseClient
+                    .from('admin_email_logs')
+                    .select('created_at, subject, audience_label, recipient_count, template_name')
+                    .order('created_at', { ascending: false })
+                    .limit(50);
+                if (!error && Array.isArray(data)) rows = data;
+            } catch (_e) {}
+
+            if (!rows.length) {
+                rows = JSON.parse(localStorage.getItem('sa_sent_emails_log') || '[]');
+            }
+
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--sa-muted); padding:28px;">No emails sent yet. Send your first message from the Compose tab.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(r => `
+                <tr>
+                    <td>${new Date(r.created_at).toLocaleString()}</td>
+                    <td style="font-weight:600; color:var(--sa-text);">${escapeHtml(r.subject)}</td>
+                    <td style="text-transform:capitalize;">${escapeHtml(r.audience_label || 'Custom')}</td>
+                    <td><span class="sa-chip-muted">${Number(r.recipient_count || 0)}</span></td>
+                    <td>${escapeHtml(r.template_name || 'Custom')}</td>
+                </tr>
+            `).join('');
+        }
+
+        async function initComms() {
+            renderTemplateChips();
+            if (!window.supabaseClient) return;
+            const { data: { user } } = await window.supabaseClient.auth.getUser();
+            if (!user) return window.location.replace('/login.html');
+            meUser = user;
+
+            const [{ data: profile }, { data: profiles }, { data: orgs }] = await Promise.all([
+                window.supabaseClient.from('user_profiles').select('*').eq('id', user.id).maybeSingle(),
+                window.supabaseClient.from('user_profiles').select('id, full_name, email, role, organization_id').order('created_at', { ascending: false }),
+                window.supabaseClient.from('organizations').select('id, name')
+            ]);
+
+            if (!profile || profile.role !== 'superadmin') {
+                alert('Superadmin access required.');
+                return window.location.replace('/views/admin/admin-dashboard.html');
+            }
+
+            window.USER_PROFILE = profile;
+            if (typeof updateSidebarBranding === 'function') updateSidebarBranding();
+
+            const orgMap = {};
+            (orgs || []).forEach(o => { orgMap[o.id] = o.name; });
+
+            allContacts = (profiles || [])
+                .filter(p => p.email && p.email.includes('@'))
+                .map(p => ({ ...p, org_name: p.organization_id ? (orgMap[p.organization_id] || '') : '' }));
+
+            renderRecipientList();
+            renderToChips();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => setTimeout(initComms, 300));
+    </script>
+</body>
+</html>
