@@ -138,7 +138,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '5–10 days',
         description: 'Breathable hospital scrubs tailored for clinics, dental practices, pharmacies, and nursing teams.',
         specs: 'Anti-fade cotton-poly · Multiple utility pockets · All colors',
-        image_url: '',
+        image_url: '/assets/catalog/wu_medical_scrubs.jpg',
         icon: 'fa-user-doctor',
         badge: 'Popular'
     },
@@ -195,7 +195,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '5–10 days',
         description: 'Full-body cotton-drill coverall with reflective tape for construction, workshops, logistics, and mechanics.',
         specs: '100% Cotton Drill 280 GSM · 2" Reflective tape · Concealed zip',
-        image_url: '',
+        image_url: '/assets/catalog/pw_overalls.jpg',
         icon: 'fa-screwdriver-wrench',
         badge: 'Best Seller'
     },
@@ -214,7 +214,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '3–6 days',
         description: 'Knee-length protective work coat for engineers, warehouse staff, plant supervisors, and garages.',
         specs: 'Poly-Cotton Drill · Chest & hip pockets · Embroidery ready',
-        image_url: '',
+        image_url: '/assets/catalog/pw_dust_coat.jpg',
         icon: 'fa-vest-patches',
         badge: null
     },
@@ -233,7 +233,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '1–3 days',
         description: 'Lightweight neon reflector vest with dual silver strips and optional front/back company logo printing.',
         specs: 'Breathable polyester mesh · Zip or Velcro · Yellow / Orange',
-        image_url: '',
+        image_url: '/assets/catalog/pw_reflector_vest.jpg',
         icon: 'fa-vest',
         badge: 'Fast Dispatch'
     },
@@ -252,7 +252,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '2–5 days',
         description: 'Seam-sealed PVC/polyester rain coat built for field staff, delivery teams, and rainy-season site operations.',
         specs: 'Waterproof welded seams · Drawstring hood · Reflective band',
-        image_url: '',
+        image_url: '/assets/catalog/pw_rain_coat.jpg',
         icon: 'fa-cloud-rain',
         badge: null
     },
@@ -271,7 +271,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '7–14 days',
         description: 'Windproof reflective two-piece rider suit tailored in company colors for courier fleets and logistics brands.',
         specs: 'Water-resistant outer · High-vis panels · Branded back panel',
-        image_url: '',
+        image_url: '/assets/catalog/pw_rider_suit.jpg',
         icon: 'fa-motorcycle',
         badge: 'Fleet Favorite'
     },
@@ -310,7 +310,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '1–3 days',
         description: 'Impact-resistant HDPE safety helmet with adjustable ratchet suspension for construction and site engineers.',
         specs: 'EN397 style · Ratchet headband · White / Yellow / Blue / Red',
-        image_url: '',
+        image_url: '/assets/catalog/ppe_hard_hat.jpg',
         icon: 'fa-hard-hat',
         badge: 'In Stock'
     },
@@ -383,7 +383,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '1–3 days',
         description: 'Clear wrap-around polycarbonate goggles shielding against flying debris, dust, and chemical splashes.',
         specs: 'Anti-fog coating · Elastic fit strap · Clear lens',
-        image_url: '',
+        image_url: '/assets/catalog/ppe_safety_goggles.jpg',
         icon: 'fa-glasses',
         badge: null
     },
@@ -440,7 +440,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '3–7 days',
         description: 'Soft round-neck promotional tee for launches, NGOs, marathons, activations, and campaign distributions.',
         specs: '180 GSM Cotton · Screen print / DTF ready · S–3XL',
-        image_url: '',
+        image_url: '/assets/catalog/bm_tshirt_crew.jpg',
         icon: 'fa-tshirt',
         badge: 'Campaign Ready'
     },
@@ -459,7 +459,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '7–12 days',
         description: 'Plush brushed-fleece pullover hoodie for tech teams, universities, corporate retreats, and retail merch.',
         specs: 'Cotton Fleece 320 GSM · Kangaroo pocket · Embroidery/DTF',
-        image_url: '',
+        image_url: '/assets/catalog/bm_hoodie.jpg',
         icon: 'fa-mitten',
         badge: 'Trending'
     },
@@ -478,7 +478,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '3–7 days',
         description: '6-panel brushed cotton cap with 3D front logo embroidery for corporate giveaways and outdoor staff.',
         specs: 'Heavy brushed cotton · Metal clasp · 12+ colors',
-        image_url: '',
+        image_url: '/assets/catalog/bm_baseball_cap.jpg',
         icon: 'fa-hat-cowboy',
         badge: 'Bulk Deal'
     },
@@ -497,7 +497,7 @@ window.CORPORATE_CATALOG_ITEMS = [
         lead_time: '5–10 days',
         description: 'Soft anti-pill fleece throw ideal for hospitality, travel gifts, Sacco events, and year-end corporate gifting.',
         specs: '280 GSM Polar Fleece · Whip-stitched edge · Custom embroidery',
-        image_url: '',
+        image_url: '/assets/catalog/bm_fleece_blanket.jpg',
         icon: 'fa-layer-group',
         badge: null
     },
